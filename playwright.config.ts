@@ -6,6 +6,6 @@ export default defineConfig({
   fullyParallel: true,
   workers: 3,
   timeout: 40_000,
-  use: { baseURL: "http://localhost:4173", viewport: { width: 1360, height: 860 } },
+  use: { channel: "msedge", baseURL: "http://localhost:4173", viewport: { width: 1360, height: 860 } },
   webServer: { command: "npm run preview -- --port 4173 --strictPort", url: "http://localhost:4173", reuseExistingServer: false },
 });

@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { parseManuscript, type Manuscript } from "../src/model/manuscript";
+import { ManuscriptState } from "../src/model/state";
+import { raw, withFourthPiece } from "./data";
+
+const settle = (s: ManuscriptState) => { for (let i = 0; i < 500 && !s.atRest; i++) s.tick(0.05); expect(s.atRest).toBe(true); };
+const make = (m: Manuscript = parseManuscript(raw())) => new ManuscriptState(m);
+
+describe("state", () => {
+  it("starts on the recto with the section in place", () => {
+    const s = make();
+    expect(s.position).toBe(0);
+    expect(s.reachable().map((p) => p.id)).toEqual(["A"]);
+    expect(s.canTurn(-1)).toBe(false);
+    expect(s.lift("B")).toBe(false);
+  });
+  it("lifts and lowers", () => {
+    const s = make();
+    expect(s.lift("A")).toBe(true); settle(s); expect(s.get("A")).toBe(1);
+    s.lift("A"); settle(s); expect(s.get("A")).toBe(0);
+  });
+  it("lowers a lifted section before the leaf moves", () => {
+    const s = make();
+    s.lift("A"); settle(s); s.turn(1);
+    while (s.get("A") > 0) { expect(s.get("leaf1")).toBe(0); s.tick(0.05); }
+    settle(s);
+    expect(s.get("leaf1")).toBe(1);
+    expect(s.reachable().map((p) => p.id)).toEqual(["B"]);
+  });
+  it("never has a section up while a leaf moves, whatever the order of requests", () => {
+    const s = make(parseManuscript(withFourthPiece()));
+    let seed = 7;
+    const rnd = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+    for (let i = 0; i < 4000; i++) {
+      const act = rnd(40), id = ["A", "B", "C", "leaf1"][rnd(4)]!;
+      if (act === 0) s.turn(1); else if (act === 1) s.turn(-1); else if (act < 5) s.lift(id);
+      else if (act === 5) s.hold(id); else if (act < 9) s.drag(rnd(101) / 100); else if (act === 9) s.release();
+      s.tick(0.07);
+      const l = s.get("leaf1"), up = ["A", "B", "C"].filter((q) => s.get(q) > 0);
+      if (l > 0 && l < 1) expect(up).toEqual([]);
+      if (l === 1) expect(up.filter((q) => q !== "B")).toEqual([]);
+      if (l === 0) expect(up).not.toContain("B");
+      if (s.get("A") > 0) expect(s.get("C")).toBe(1);
+    }
+    s.release(); settle(s);
+  });
+  it("can be dragged, and falls to the nearer side when let go", () => {
+    const s = make();
+    expect(s.hold("A")).toBe(true); s.drag(0.7); s.tick(0.1); expect(s.get("A")).toBe(0.7);
+    s.release(); settle(s); expect(s.get("A")).toBe(1);
+    expect(s.hold("leaf1")).toBe(false);
+  });
+  it("shows a section on the other page", () => {
+    const s = make();
+    expect(s.show("B", true)).toBe(true); settle(s);
+    expect([s.get("leaf1"), s.get("B")]).toEqual([1, 1]);
+    s.show("A", false); settle(s);
+    expect([s.get("leaf1"), s.get("A"), s.get("B")]).toEqual([0, 0, 0]);
+  });
+});
+
+describe("manuscript file", () => {
+  it("accepts the real file and a fourth piece", () => {
+    expect(parseManuscript(raw()).pieces).toHaveLength(3);
+    expect(parseManuscript(withFourthPiece()).pieces).toHaveLength(4);
+  });
+  it("lists every problem at once", () => {
+    const m = raw();
+    m.format = 2; m.pieces[1].attach.to = "leaf9"; m.pieces[2].outline = [[0, 0]]; delete m.pieces[0].label.en;
+    m.about.stages[2].show.highlight = "red";
+    let message = "";
+    try { parseManuscript(m); } catch (e) { message = (e as Error).message; }
+    for (const part of ["format", "piece A: attach.to", "piece B: outline", "piece leaf1: label", "stage 3 shows an unknown highlight"]) expect(message).toContain(part);
+    expect(message.split("\n")).toHaveLength(6);
+  });
+  it.each([null, 3, "x", {}, { pieces: [null] }, { pieces: {}, about: null }, { about: { stages: 4 } }])("rejects %j with a readable error", (m) => {
+    expect(() => parseManuscript(m)).toThrow(/^Invalid manuscript file/);
+  });
+});

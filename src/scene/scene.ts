@@ -142,11 +142,16 @@ export class ManuscriptScene {
     return { angles: [Math.PI - a, Math.PI - b], offset, z: mix(left, right, l) };
   }
 
+  /** A section behind its leaf gets no outline; the line would show through the paper. */
+  private facing({ id, attach }: Piece): boolean {
+    return !!attach && (this.state.get(id) > 0 || (this.state.get(attach.to) < 0.5) === (attach.side === "recto"));
+  }
+
   private place(): void {
     for (const s of this.sheets.values()) {
       const pose = this.pose(s.piece);
       s.update(pose, (pose.angles[0] + pose.angles[1]) / 2 < Math.PI / 2);
-      s.outline.visible = s.piece.kind === "pasted" && (this.marked || this.pointed.has(s.piece.id));
+      s.outline.visible = this.facing(s.piece) && (this.marked || this.pointed.has(s.piece.id));
     }
   }
 

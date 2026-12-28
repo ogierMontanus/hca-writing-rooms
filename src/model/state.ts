@@ -67,11 +67,13 @@ export class ManuscriptState {
 
   lift(id: string, up = this.goal(id) === 0): boolean {
     const p = this.reachable().find((q) => q.id === id);
-    if (!p) return false;
+    if (!p || this.leafHeld) return false;
     this.target.set(id, up ? 1 : 0);
     for (const q of this.neighbours(p, up)) this.target.set(q.id, up ? 1 : 0);
     return true;
   }
+
+  private get leafHeld(): boolean { return this.leaves.some((l) => l.id === this.held); }
 
   /** May this piece be moved right now? Its neighbours and the leaf must be at rest and out of the way. */
   free(id: string): boolean {
@@ -81,10 +83,10 @@ export class ManuscriptState {
       const otherMoving = this.leaves.some((l) => l.id !== id && this.get(l.id) !== 0 && this.get(l.id) !== 1);
       const next = this.get(id) < 1 ? this.leaves.slice(0, leaf).every((l) => this.get(l.id) === 1)
         : this.leaves.slice(leaf + 1).every((l) => this.get(l.id) === 0);
-      return !otherMoving && next && this.pasted.every((p) => this.get(p.id) === 0);
+      return !otherMoving && next && this.pasted.every((p) => this.get(p.id) === 0 && p.id !== this.held);
     }
     const p = this.pasted.find((q) => q.id === id);
-    if (!p || leafMoving) return false;
+    if (!p || leafMoving || this.leafHeld) return false;
     // Going down is always allowed: a leaf that is waiting to turn depends on it.
     const goingDown = this.goal(id) === 0 && this.get(id) > 0;
     if (!goingDown && (!this.reachable().includes(p) || this.leaves.some((l) => this.get(l.id) !== this.goal(l.id)))) return false;
@@ -103,6 +105,9 @@ export class ManuscriptState {
   release(): void {
     if (this.held) this.target.set(this.held, this.get(this.held) > 0.5 ? 1 : 0);
     this.held = null;
+    // A leaf let go on the other side takes the request to lift a section on the old page with it.
+    const open = this.reachable();
+    for (const p of this.pasted) if (!open.includes(p)) this.target.set(p.id, 0);
   }
 
   /** Moves everything that may move towards its goal. Returns true if something changed. */

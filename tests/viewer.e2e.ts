@@ -12,7 +12,7 @@ async function open(page: Page, query = ""): Promise<void> {
   problems.set(page, list);
   page.on("pageerror", (e) => list.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") list.push(m.text()); });
-  await page.goto(`/${query}`);
+  await page.goto(`/manuscript.html${query}`);
   await page.evaluate(() => (window as any).viewer.ready);
 }
 test.afterEach(async ({ page }) => { expect(problems.get(page) ?? []).toEqual([]); });
@@ -157,13 +157,13 @@ test("a fourth piece needs nothing but the data file, and layers never cut throu
 });
 
 test("missing data gives a message, not an empty page", async ({ page }) => {
-  await page.goto("/?ms=findes-ikke");
+  await page.goto("/manuscript.html?ms=findes-ikke");
   await expect(page.getByRole("alert")).toHaveText("Kladden kunne ikke hentes. Kontrollér forbindelsen, og indlæs siden igen.");
 });
 
 test("a missing image is named", async ({ page }) => {
   await page.route("**/B-back.jpg", (r) => r.abort());
-  await page.goto("/");
+  await page.goto("/manuscript.html");
   await expect(page.getByRole("alert")).toHaveText("Et af billederne kunne ikke hentes: B-back.jpg");
   await expect(act(page, "next")).toBeVisible();
 });

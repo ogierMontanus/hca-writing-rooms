@@ -1,18 +1,51 @@
-# Manuscript viewer: "Iisjomfruen", leaf 1
+# H.C. Andersen's writing rooms
 
-A structural 3D model of leaf 1 of H.C. Andersen's draft of "Iisjomfruen" (Royal Danish Library, Collin 36, 4°, III, no. 82) with its two pasted sections. The reader can turn the leaf, find the sections and lift them. This is phase 1, structure only: no folds, relief or paper texture.
+A web page with two rooms in 3D. The visitor walks around, finds the desk and opens a manuscript from it: leaf 1 of the draft of "Iisjomfruen" (Royal Danish Library, Collin 36, 4°, III, no. 82), with two pasted sections that can be lifted. Danish and English. Live: <https://ogiermontanus.github.io/hca-writing-rooms/>
+
+| Address | Shows |
+|---|---|
+| `index.html` | Entrance with both rooms |
+| `index.html#rolighed` | The sitting room at Rolighed |
+| `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
+| `manuscript.html` | The manuscript alone |
+
+Add `?lang=en` before the `#` for English.
 
 ## Run
 
 ```
 npm install
-npm run dev          # opens a local server; add ?lang=en for English
+npm run dev          # opens a local server
 npm run build        # static files in dist/
-npm test             # rules, data file, sizes, geometry
+npm test             # rules, data file, sizes, geometry, walking
 npm run test:e2e     # after a build; uses the Microsoft Edge installed on the computer
 ```
 
-Drag the paper to turn or lift it, or click a section. Drag the table to rotate; scroll or use the + and − buttons or keys to zoom. Other keys: ← → turn, ↑ ↓ lift and lower.
+**In a room:** click the floor to walk, drag to look around, click a thing to read about it. Arrow keys walk and turn, A and D step sideways. Enter opens the manuscript at the desk, Esc closes it.
+**Manuscript:** drag the paper to turn or lift it, or click a section. Drag the table to rotate; scroll or use the + and − buttons or keys to zoom. Other keys: ← → turn, ↑ ↓ lift and lower.
+
+# The rooms
+
+Everything in the rooms is drawn in code. No photograph from a museum or publisher is used; pictures on the walls are only suggested. "Show certainty" colours each thing as *shown in the source*, *conjecture* or *added*. The mark is about whether a thing was there, not about its exact size or colour.
+
+| | Rolighed | Nyhavn room |
+|---|---|---|
+| Source | Woodcut in *Illustreret Tidende*, 15 August 1875 (HCA/1969/204) | The museum's photographs of the room, and its object pages |
+| Scale | Desk set to 75 cm high (assumed) | Desk HCA/XIII-10, 86 × 131 × 67 cm |
+| Room, calculated | 3.42 × 6.1 m, 2.92 m high | 4.15 × 6 m, 3.1 m high |
+| Conjecture | All colours, the depth of the room, the rear wall and door, everything hidden in the woodcut | Sizes of all furniture except the desk; the view from the windows is simplified |
+| Added | Manuscript; inkwell and pen HCA/XIII-25, after the cover of the 2025 anthology, sizes estimated | Manuscript |
+
+- **Depth at Rolighed.** One drawing does not show how far away the rear of the picture is. The model assumes a horizontal angle of view of 48°. Another angle would make the room shorter or longer.
+- **Chair at Rolighed.** The woodcut shows no rails in the back of the desk chair; they are added.
+- **"Iisjomfruen"** was written in neither room. A note at the desk says so.
+- **Date of the Nyhavn desk.** The museum's sources disagree: given to Andersen on 2 April 1867 (HCA X page) or 1872 (object page). The text by the desk gives both.
+
+Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`.
+
+# The manuscript
+
+A structural model: no folds, relief or paper texture yet.
 
 ## Embed
 
@@ -34,7 +67,9 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 | Explanation | `forside.docx`; piece descriptions from the msDesc |
 | Blue edits | Readings marked `wit="beta"` in the edition, checked against the colour in photograph 0001 |
 
-Check the library's terms before the images are published.
+`HCA-a4-2.pdf` and `forside.docx` are kept in `input/`, which is not in the repository.
+
+**Rights are not confirmed** for the library's photographs in `public/manuscripts/iisjomfruen/`. Check the library's terms.
 
 ## Accuracy
 

@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 /** Straight views from above for tools/check_position.py, which measures them against the photos. */
 test("views from above in four states", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/manuscript.html");
   await page.evaluate(() => (window as any).viewer.ready);
   const shots = await page.evaluate(() => {
     const s = (window as any).viewer.scene, v: Map<string, number> = s.state.value, h = s.hingeX, out: Record<string, unknown> = { hinge: h };

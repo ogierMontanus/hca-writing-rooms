@@ -113,6 +113,16 @@ export class ManuscriptScene {
     this.invalidate();
   }
 
+  /** Moves the camera towards (factor > 1) or away from the point it looks at, within the same limits as the wheel. */
+  zoom(factor: number): void {
+    const { target, minDistance, maxDistance } = this.controls;
+    const offset = this.camera.position.clone().sub(target);
+    offset.setLength(THREE.MathUtils.clamp(offset.length() / factor, minDistance, maxDistance));
+    this.camera.position.copy(target).add(offset);
+    this.controls.update();
+    this.invalidate();
+  }
+
   turn(direction: 1 | -1): boolean { const ok = this.state.turn(direction); if (ok) this.changed(); return ok; }
   lift(id: string, up?: boolean): boolean { const ok = this.state.lift(id, up); if (ok) this.changed(); return ok; }
   show(id: string, lifted: boolean): boolean { const ok = this.state.show(id, lifted); if (ok) this.changed(); return ok; }

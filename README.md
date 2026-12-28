@@ -12,7 +12,7 @@ npm test             # rules, data file, sizes, geometry
 npm run test:e2e     # after a build; uses the Microsoft Edge installed on the computer
 ```
 
-Drag the paper to turn or lift it, or click a section. Drag the table to rotate, scroll to zoom. Keys: ← → turn, ↑ ↓ lift and lower.
+Drag the paper to turn or lift it, or click a section. Drag the table to rotate; scroll or use the + and − buttons or keys to zoom. Other keys: ← → turn, ↑ ↓ lift and lower.
 
 ## Embed
 

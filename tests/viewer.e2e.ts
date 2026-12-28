@@ -112,6 +112,18 @@ test("rotating the table leaves the paper alone", async ({ page }) => {
   reset.forEach((v: number, i: number) => expect(v).toBeCloseTo(before[i], 3));
 });
 
+test("zoom buttons and keys move the camera closer and back", async ({ page }) => {
+  await open(page);
+  const distance = () => page.evaluate(() => { const s = (window as any).viewer.scene; return s.camera.position.distanceTo(s.controls.target); });
+  const start = await distance();
+  await act(page, "zoom-in").click();
+  expect(await distance()).toBeCloseTo(start / 1.3, 1);
+  await act(page, "zoom-out").click();
+  expect(await distance()).toBeCloseTo(start, 1);
+  await stage(page).press("+");
+  expect(await distance()).toBeLessThan(start);
+});
+
 test("a fourth piece needs nothing but the data file, and layers never cut through each other", async ({ page }) => {
   await page.route("**/manuscript.json", (r) => r.fulfill({ json: withFourthPiece() }));
   await open(page);

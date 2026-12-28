@@ -151,7 +151,9 @@ export class ManuscriptViewer extends EventTarget {
       h("div", { class: "mv-group" }, this.button("previous", t.previous, () => scene.turn(-1)), this.button("next", t.next, () => scene.turn(1)), ...lifts),
       h("div", { class: "mv-group" }, this.button("mark", t.mark, () => this.setMarked(!this.marked), { class: "mv-toggle" }), ...highlights,
         this.button("plain", t.plain, () => this.setPlain(!this.plain), { class: "mv-toggle" })),
-      h("div", { class: "mv-group" }, this.button("reset", t.reset, () => scene.resetView()),
+      h("div", { class: "mv-group" }, this.button("zoom-in", "+", () => scene.zoom(1.3), { "aria-label": t.zoomIn, title: t.zoomIn }),
+        this.button("zoom-out", "−", () => scene.zoom(1 / 1.3), { "aria-label": t.zoomOut, title: t.zoomOut }),
+        this.button("reset", t.reset, () => scene.resetView()),
         this.button("language", TEXTS[other].language, () => this.setLanguage(other), { lang: other }),
         ...(this.options.closable ? [this.button("close", t.close, () => this.close())] : [])),
     );
@@ -236,6 +238,8 @@ export class ManuscriptViewer extends EventTarget {
     else if (e.key === "ArrowLeft") s.turn(-1);
     else if (e.key === "ArrowUp") { const p = open.find((q) => !s.state.goal(q.id)); if (p) s.lift(p.id, true); }
     else if (e.key === "ArrowDown") { const p = open.findLast((q) => s.state.goal(q.id)); if (p) s.lift(p.id, false); }
+    else if (e.key === "+") s.zoom(1.3);
+    else if (e.key === "-") s.zoom(1 / 1.3);
     else return;
     e.preventDefault();
   };

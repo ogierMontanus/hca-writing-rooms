@@ -11,6 +11,8 @@
   "lower": "Lower pasted section",
   "mark": "Show pasted sections",
   "plain": "Shape only",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
   "reset": "Reset view",
   "close": "Close",
   "loading": "Loading the draft …",

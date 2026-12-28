@@ -1,0 +1,117 @@
+/** The manuscript as data. All lengths are millimetres; see README, "The data file". */
+
+export type Lang = "da" | "en";
+export type Text = Record<Lang, string>;
+export type Point = [number, number];
+export type Box = [number, number, number, number];
+export type Certainty = "measured" | "derived" | "assumed";
+
+export interface Side { image: string; photo?: number }
+export interface HighlightEntry { text: string; boxes: Box[] }
+export interface Highlight { id: string; label: Text; side: "front" | "back"; image: string; entries: HighlightEntry[] }
+
+export interface Piece {
+  id: string;
+  kind: "leaf" | "pasted";
+  label: Text;
+  description?: Text;
+  /** Closed outline on the recto side of the leaf: origin at its top left corner, y pointing down. */
+  outline: Point[];
+  /** Area covered by the images, in the same coordinates. */
+  box: Box;
+  front: Side;
+  back: Side;
+  attach?: { to: string; side: "recto" | "verso"; layer: number; hinge: "spine" };
+  documentedSize?: { width: Point; height: Point; source: string };
+  status: { outline: Certainty; position: Certainty; order: Certainty };
+  highlights?: Highlight[];
+}
+
+/** What the model shows when the reader chooses a stage. */
+export interface View { piece: string; lifted: boolean; marked?: boolean; highlight?: string }
+export interface Stage { title: Text; place: Text; text: Text; show?: View }
+/** Explanation for the reader. Optional, and without influence on the model. */
+export interface About {
+  work: Text;
+  paragraphs: Text[];
+  stages: Stage[];
+  notes: Text[];
+  more?: { text: Text; url: string; label: string };
+  credit?: Text;
+}
+
+export interface Manuscript {
+  format: 1;
+  id: string;
+  title: Text;
+  shelfmark: string;
+  units: "mm";
+  thickness: { value: number; status: Certainty };
+  about?: About;
+  pieces: Piece[];
+}
+
+const isPair = (v: unknown): v is Point =>
+  Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === "number" && Number.isFinite(n));
+const isBox = (v: unknown): v is Box =>
+  Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === "number" && Number.isFinite(n)) && v[0] < v[2] && v[1] < v[3];
+const isText = (v: any): v is Text => typeof v?.da === "string" && typeof v?.en === "string";
+const CERTAINTY = ["measured", "derived", "assumed"];
+
+/** Returns the manuscript, or throws one error that lists everything wrong with the file. */
+export function parseManuscript(raw: unknown): Manuscript {
+  const m = raw as any;
+  const problems: string[] = [];
+  const need = (ok: boolean, message: string) => { if (!ok) problems.push(message); };
+
+  need(m?.format === 1, "format must be 1");
+  need(m?.units === "mm", 'units must be "mm"');
+  need(isText(m?.title), "title needs da and en");
+  need(m?.thickness?.value > 0, "thickness.value must be positive");
+  const pieces: any[] = Array.isArray(m?.pieces) ? m.pieces : [];
+  need(pieces.some((p) => p?.kind === "leaf"), "at least one piece must be a leaf");
+
+  const ids = new Set<string>();
+  for (const [i, p] of pieces.entries()) {
+    const at = `piece ${p?.id ?? i}`;
+    need(typeof p?.id === "string" && !ids.has(p.id), `${at}: id is missing or used twice`);
+    ids.add(p?.id);
+    need(p?.kind === "leaf" || p?.kind === "pasted", `${at}: kind must be leaf or pasted`);
+    need(isText(p?.label), `${at}: label needs da and en`);
+    need(Array.isArray(p?.outline) && p.outline.length >= 4 && p.outline.every(isPair), `${at}: outline needs four or more points`);
+    need(isBox(p?.box), `${at}: box must be [x0, y0, x1, y1]`);
+    for (const side of ["front", "back"]) need(typeof p?.[side]?.image === "string", `${at}: ${side}.image is missing`);
+    for (const key of ["outline", "position", "order"])
+      need(CERTAINTY.includes(p?.status?.[key]), `${at}: status.${key} must be ${CERTAINTY.join(", ")}`);
+    if (p?.kind === "pasted") {
+      const to = pieces.find((q) => q?.id === p.attach?.to);
+      need(to?.kind === "leaf", `${at}: attach.to must name a leaf`);
+      need(["recto", "verso"].includes(p.attach?.side), `${at}: attach.side must be recto or verso`);
+      need(Number.isInteger(p.attach?.layer) && p.attach.layer >= 1, `${at}: attach.layer must be 1 or more`);
+      need(p.attach?.hinge === "spine", `${at}: only hinge "spine" is supported`);
+    }
+    need(p?.description === undefined || isText(p.description), `${at}: description needs da and en`);
+    for (const h of p?.highlights ?? [])
+      need(typeof h?.image === "string" && Array.isArray(h?.entries) && isText(h?.label), `${at}: highlight ${h?.id} needs label, image and entries`);
+  }
+  const about = m?.about;
+  if (about !== undefined) {
+    const texts = [about?.work, ...(about?.paragraphs ?? [null]), ...(about?.notes ?? [null])];
+    need(texts.every(isText), "about: work, paragraphs and notes need da and en");
+    for (const [i, s] of (Array.isArray(about?.stages) ? about.stages : [null]).entries()) {
+      need(isText(s?.title) && isText(s?.place) && isText(s?.text), `about: stage ${i + 1} needs title, place and text in da and en`);
+      const shown = s?.show && pieces.find((p) => p?.id === s.show.piece);
+      need(!s?.show || !!shown, `about: stage ${i + 1} shows an unknown piece`);
+      need(!s?.show?.highlight || pieces.some((p) => p?.highlights?.some((h: any) => h?.id === s.show.highlight)),
+        `about: stage ${i + 1} shows an unknown highlight`);
+    }
+  }
+  if (problems.length) throw new Error(`Invalid manuscript file:\n- ${problems.join("\n- ")}`);
+  return m as Manuscript;
+}
+
+export async function loadManuscript(url: string): Promise<Manuscript> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status} ${res.statusText}`);
+  return parseManuscript(await res.json());
+}

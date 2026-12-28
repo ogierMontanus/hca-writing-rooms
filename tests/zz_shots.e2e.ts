@@ -1,0 +1,13 @@
+import { test } from "@playwright/test";
+const out = "C:/Users/nh/AppData/Local/Temp/claude/s/679277062354/scratchpad/shots/";
+const go = async (page: any, q = "") => { page.on("console", (m: any) => ["error", "warning"].includes(m.type()) && console.log(m.text())); page.on("pageerror", (e: any) => console.log("PAGEERROR", e.message)); await page.goto("/" + q); await page.evaluate(() => (window as any).viewer.ready); };
+const rest = (page: any) => page.waitForFunction(() => (window as any).viewer.scene.state.atRest);
+const at = async (page: any, id: string, v: number) => { await page.evaluate(([id, v]: any) => { const s = (window as any).viewer.scene; s.state.value.set(id, v); s.state.held = id; s.invalidate(); }, [id, v]); await page.waitForTimeout(400); };
+test("recto", async ({ page }) => { await go(page); await page.waitForTimeout(500); await page.screenshot({ path: out + "1.png" });
+  await at(page, "A", .5); await page.screenshot({ path: out + "2.png" });
+  await at(page, "A", 1); await page.screenshot({ path: out + "3.png" }); });
+test("verso", async ({ page }) => { await go(page, "?lang=en"); await page.click('[data-action=mark]'); await at(page, "leaf1", .5); await page.screenshot({ path: out + "4.png" });
+  await page.evaluate(() => { const s = (window as any).viewer.scene; s.state.held = null; }); await page.click('[data-action=next]'); await rest(page); await page.waitForTimeout(300); await page.screenshot({ path: out + "5.png" });
+  await at(page, "B", .5); await page.screenshot({ path: out + "6.png" }); });
+test("blue and mobile", async ({ page }) => { await go(page); await page.click('[data-action="highlight:blue-edits"]'); await page.waitForTimeout(400); await page.screenshot({ path: out + "7.png" });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(600); await page.screenshot({ path: out + "8.png" }); });

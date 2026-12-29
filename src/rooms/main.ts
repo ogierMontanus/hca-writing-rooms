@@ -32,7 +32,8 @@ function home(): HTMLElement {
     h("header", {}, h("h1", {}, t.title), h("button", { type: "button", lang: other, "data-action": "language", onclick: () => { lang = other; remember(); show(); app.querySelector("button")?.focus(); } }, ROOM_TEXTS[other].language)),
     h("p", { class: "lead" }, t.lead),
     h("ul", { class: "home-rooms" }, ...ROOMS.map((r) => h("li", {}, h("a", { href: `#${r.id}` }, h("img", { src: `rooms/${r.id}.jpg`, alt: "" }), h("h2", {}, r.title[lang]), h("p", { class: "quiet" }, r.place[lang]), h("p", { class: "go" }, t.enter))))),
-    h("section", { class: "home-ms" }, h("h2", {}, t.manuscript), h("p", { class: "quiet" }, t.manuscriptText), h("p", {}, h("a", { class: "go", href: `manuscript.html${lang === "en" ? "?lang=en" : ""}` }, t.manuscriptOpen))));
+    h("section", { class: "home-ms" }, h("h2", {}, t.manuscript), h("p", { class: "quiet" }, t.manuscriptText), h("p", {}, h("a", { class: "go", href: `manuscript.html${lang === "en" ? "?lang=en" : ""}` }, t.manuscriptOpen))),
+    h("footer", {}, h("p", { class: "quiet" }, t.copyright)));
 }
 addEventListener("hashchange", show);
 show();

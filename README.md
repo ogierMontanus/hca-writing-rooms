@@ -78,7 +78,15 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 
 `HCA-a4-2.pdf` and `forside.docx` are kept in `input/`, which is not in the repository.
 
-**Rights are not confirmed** for the library's photographs in `public/manuscripts/iisjomfruen/`. Check the library's terms.
+## Rights
+
+© 2026 Holger Berg. Copyright and licences for individual images are stated separately:
+
+| Images | Rights |
+|---|---|
+| `public/manuscripts/iisjomfruen/` (Royal Danish Library) | CC0. Photo: Maja Atterstig |
+| `public/rooms/rolighed-1875-*.jpg` | Out of copyright (1875) |
+| Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy
 

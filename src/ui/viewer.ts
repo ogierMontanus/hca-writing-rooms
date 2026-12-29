@@ -178,6 +178,7 @@ export class ManuscriptViewer extends EventTarget {
       ...all(a?.notes ?? []),
       ...(a?.more ? [h("p", {}, `${this.say(a.more.text)} `, h("a", { href: a.more.url }, a.more.label))] : []),
       ...(a?.credit ? [h("p", { class: "mv-credit" }, this.say(a.credit))] : []),
+      h("p", { class: "mv-credit" }, t.copyright),
     );
     this.refresh();
   }

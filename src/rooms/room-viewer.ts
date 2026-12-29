@@ -108,7 +108,8 @@ export class RoomViewer extends EventTarget {
       ...(def.pictures.shown ? [h("h2", {}, t.sources), h("button", { type: "button", class: "rv-thumbs", "aria-label": t.source1, onclick: () => this.showSource() }, ...def.pictures.photos.map((p) => h("img", { src: p.src, alt: "" })))] : []), ...(def.pictures.shown ? all(def.sources) : []),
       h("h2", {}, t.things), h("p", {}, t.seeThing),
       h("ul", { class: "rv-things" }, ...[...scene.room.things.values()].map(({ thing }) => h("li", {}, this.button(`thing:${thing.id}`, this.say(thing.label), () => this.visit(thing.id)), ...(thing.evidence === "source" ? [] : [h("span", { class: "rv-mark" }, t[thing.evidence])])))),
-      ...(def.pictures.shown ? [] : [h("h2", {}, t.sources), ...all(def.sources)]));
+      ...(def.pictures.shown ? [] : [h("h2", {}, t.sources), ...all(def.sources)]),
+      h("p", { class: "mv-credit" }, t.copyright));
     this.refresh();
   }
   private refresh(): void {

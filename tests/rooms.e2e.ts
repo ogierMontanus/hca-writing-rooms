@@ -130,3 +130,20 @@ test("Rolighed is grey apart from what was added, and shows its source", async (
   await act(page, "pictures").click(); await expect(gallery(page).locator("img")).toHaveCount(2); await expect(gallery(page)).toContainText("15. august 1875, s. 442");
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>(".rv-gallery img")].every((i) => i.naturalWidth > 1000))).toBe(true); expect(asked).toEqual([]);
 });
+
+test("the view over the Sound shows the poem", async ({ page }) => {
+  await page.goto("/#rolighed");
+  await page.waitForFunction(() => (window as any).room?.scene);
+  await page.evaluate(() => (window as any).room.ready);
+  await page.locator('[data-action="source"]').click();
+  const c = (await page.locator("canvas").first().boundingBox())!;
+  const [x, y] = await page.evaluate(() => { const s = (window as any).room.scene; s.camera.updateMatrixWorld(); const v = s.camera.position.clone().set(1.75, 1.45, -.6).project(s.camera); return [(v.x + 1) / 2, (1 - v.y) / 2]; }) as [number, number];
+  await page.mouse.click(c.x + x * c.width, c.y + y * c.height);
+  const poem = page.locator("dialog.rv-poem");
+  await expect(poem).toContainText("Mit Hjem i Hjemmet, hvor bag Hyldens Hang");
+  await expect(poem.locator("p:not(.rv-credit)")).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(poem).toHaveCount(0);
+  await page.locator('[data-action="read"]').click();
+  await expect(poem).toBeVisible();
+});

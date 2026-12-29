@@ -4,7 +4,7 @@ import { h } from "../ui/dom";
 import "../ui/viewer.css";
 import "./rooms.css";
 import { EVIDENCE_COLOUR, RoomScene } from "./room-scene";
-import { showGallery } from "./gallery";
+import { showGallery, showReading } from "./gallery";
 import { ROOM_TEXTS } from "./texts";
 import type { Evidence, Photo, RoomDef } from "./types";
 
@@ -48,7 +48,7 @@ export class RoomViewer extends EventTarget {
     await new Promise((r) => setTimeout(r));                // lets the message appear before the room is built
     try {
       await new Promise<void>((done) => {
-        this.scene = new RoomScene(this.def, this.stage, { select: (id) => this.select(id), hover: (id) => this.hover(id), atDesk: (yes) => { this.atDesk = yes; if (yes) this.chosen = "manuscript"; this.refresh(); }, open: () => this.openManuscript() },
+        this.scene = new RoomScene(this.def, this.stage, { select: (id) => this.select(id), hover: (id) => this.hover(id), read: () => this.showReading(), atDesk: (yes) => { this.atDesk = yes; if (yes) this.chosen = "manuscript"; this.refresh(); }, open: () => this.openManuscript() },
           done, (url) => { this.failed = url; });
       });
       this.message.hidden = !this.failed; if (this.failed) this.message.textContent = this.t.imageError + this.failed.split("/").pop();
@@ -69,6 +69,7 @@ export class RoomViewer extends EventTarget {
     const photos = this.photos(), thing = this.scene?.room.things.get(this.chosen ?? "")?.thing;
     if (thing && photos.length) showGallery(this.root, this.say(thing.label), photos, this.lang, this.t.photoCredit);
   }
+  showReading(): void { if (this.def.reading) showReading(this.root, this.def.reading, this.lang); }
   showSource(): void { showGallery(this.root, `${this.t.sources}: ${this.say(this.def.title)}`, this.def.pictures.photos, this.lang, this.say(this.def.pictures.credit)); }
   /** Selects a thing and walks over to it. */
   visit(id: string): void { this.select(id); this.scene?.lookAt(id); }
@@ -116,7 +117,9 @@ export class RoomViewer extends EventTarget {
     const { t, scene } = this; if (!scene || !this.buttons.size) return;
     const thing = this.chosen ? scene.room.things.get(this.chosen)?.thing : null, over = this.hovered ? scene.room.things.get(this.hovered)?.thing : null;
     const box = thing ? [h("strong", {}, this.say(thing.label)), h("span", { class: "rv-mark" }, t[thing.evidence]), ...(thing.note ? [h("span", { class: "rv-note" }, this.say(thing.note))] : [])] : [h("span", { class: "rv-note" }, this.say(this.def.place))], count = this.photos().length;
-    this.card.replaceChildren(...(count ? [this.button("photos", "", () => this.showPhotos())] : box)); if (count) this.buttons.get("photos")!.append(...box, h("span", { class: "rv-photos" }, t.photos(count)));
+    const reading = thing && this.def.reading?.thing === thing.id ? this.def.reading : null;
+    this.card.replaceChildren(...(reading ? [this.button("read", "", () => this.showReading())] : count ? [this.button("photos", "", () => this.showPhotos())] : box)); if (reading) this.buttons.get("read")!.append(...box, h("span", { class: "rv-photos" }, this.say(reading.button)));
+    else if (count) this.buttons.get("photos")!.append(...box, h("span", { class: "rv-photos" }, t.photos(count)));
     this.tip.hidden = false; this.tip.textContent = over ? this.say(over.label) : this.atDesk ? t.atDesk : t.hint;
     this.legend.hidden = !this.evidence;
     this.buttons.get("evidence")!.setAttribute("aria-pressed", String(this.evidence));

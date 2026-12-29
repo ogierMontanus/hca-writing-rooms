@@ -10,7 +10,7 @@ const angles = (at: P3, look: P3): [yaw: number, pitch: number] => { const d = l
 const ease = (t: number) => t * t * (3 - 2 * t);
 const near = (a: number, b: number) => b + Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
-export interface RoomEvents { select(id: string): void; hover(id: string | null): void; atDesk(yes: boolean): void; open(): void }
+export interface RoomEvents { select(id: string): void; hover(id: string | null): void; atDesk(yes: boolean): void; open(): void; read(): void }
 
 /** Draws a room and moves the visitor through it. */
 export class RoomScene {
@@ -223,7 +223,7 @@ export class RoomScene {
     if (!p) {
       if (e.pointerType !== "mouse" || this.tour) return;
       const h = this.hit(e), floor = !!h && this.onFloor(h); this.marker.visible = floor; if (floor) this.marker.position.set(h.point.x, .016, h.point.z);
-      this.canvas.style.cursor = h?.id === "manuscript" || floor ? "pointer" : ""; this.on.hover(floor ? null : h?.id ?? null); this.invalidate(); return;
+      this.canvas.style.cursor = h?.id === "manuscript" || h?.id === this.def.reading?.thing || floor ? "pointer" : ""; this.on.hover(floor ? null : h?.id ?? null); this.invalidate(); return;
     }
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     if (!p.moved && Math.hypot(dx, dy) < 5) return;
@@ -233,7 +233,8 @@ export class RoomScene {
   private up = (e: PointerEvent) => {
     const p = this.press; this.press = null; if (!p || p.moved) return;
     const h = this.hit(e); if (!h) return;
-    if (h.id === "manuscript") this.on.open(); else if (this.onFloor(h)) { this.marker.visible = false; this.walk([h.point.x, h.point.z], null, false); } else this.on.select(h.id);
+    if (h.id === this.def.reading?.thing) { this.on.select(h.id); this.on.read(); }
+    else if (h.id === "manuscript") this.on.open(); else if (this.onFloor(h)) { this.marker.visible = false; this.walk([h.point.x, h.point.z], null, false); } else this.on.select(h.id);
   };
   private wheel = (e: WheelEvent) => {
     e.preventDefault(); this.tour = null; this.leaveDesk();

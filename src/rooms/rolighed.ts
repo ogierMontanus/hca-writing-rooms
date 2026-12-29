@@ -97,6 +97,28 @@ function shell(room: Room): void {
   room.place("outside", "Udsigt over Øresund", "View over the Sound", "source", v, { note: ["Skibe, kyst og træer efter træsnittet, frit gengivet.", "Ships, coast and trees after the woodcut, freely rendered."] });
 }
 
+/** A newspaper lying on the round table (radius R, height TH) with its lower end over the edge, along the folds of the cloth. */
+function newspaper(R: number, TH: number): Kit {
+  const front = painted(768, 1024, (g, r) => {
+    g.fillStyle = "#e6dfca"; g.fillRect(0, 0, 768, 1024); g.fillStyle = g.strokeStyle = "#1d1a16"; g.textAlign = "center";
+    g.font = "bold 76px Georgia, 'Times New Roman', serif"; g.fillText("Illustreret Tidende", 384, 100, 720); g.fillRect(28, 126, 712, 5); g.fillRect(28, 138, 712, 2);
+    g.lineWidth = 3; g.strokeRect(210, 170, 348, 250); g.globalAlpha = .45; for (let i = 0; i < 240; i++) g.fillRect(216 + r() * 310, 176 + r() * 232, 6 + r() * 26, 3);
+    g.globalAlpha = .6; for (const x of [36, 280, 524]) for (let y = 180; y < 990; y += 15) if (x !== 280 || y > 440) g.fillRect(x, y, 208 - (r() < .12 ? r() * 120 : 0), 5);
+  });
+  const w = .27, d = .37, turn = -.34, cx = -.01, cz = .38, top = TH + .012;
+  const g = new THREE.PlaneGeometry(w, d, 40, 60), p = g.getAttribute("position");
+  for (let i = 0; i < p.count; i++) {
+    const px = p.getX(i), pz = -p.getY(i), x = cx + px * Math.cos(turn) + pz * Math.sin(turn), z = cz - px * Math.sin(turn) + pz * Math.cos(turn);
+    const rho = Math.hypot(x, z), a = Math.atan2(z, x), drop = rho - R;
+    if (drop <= 0) { p.setXYZ(i, x, top, z); continue; }
+    const corner = Math.abs(Math.sin(2 * a)) ** 4, v = drop / (.43 + .24 * corner), out = R + v * (.05 + .035 * Math.sin(a * 11) * v + .2 * corner * v) + .007;
+    p.setXYZ(i, Math.cos(a) * out, top - drop, Math.sin(a) * out);
+  }
+  g.computeVertexNormals();
+  const k = new Kit(); k.add(g, new THREE.MeshStandardMaterial({ map: front, roughness: .95, side: THREE.DoubleSide }));
+  return k;
+}
+
 function furniture(room: Room): void {
   const rug = new Kit(), rm = painted(512, 768, (g, r) => { g.fillStyle = "#4e2a2a"; g.fillRect(0, 0, 512, 768); g.fillStyle = "#2f3a34"; g.fillRect(22, 22, 468, 724); g.fillStyle = "#6a3a33"; g.fillRect(84, 84, 344, 600); for (let i = 0; i < 520; i++) { const e = i % 2, x = e ? 100 + r() * 312 : r() > .5 ? 30 + r() * 46 : 436 + r() * 46, y = e ? 100 + r() * 568 : 30 + r() * 708; g.fillStyle = ["#a98a55", "#87908a", "#b56f55", "#c9b48a"][Math.floor(r() * 4)]!; g.globalAlpha = .55; g.beginPath(); g.ellipse(x, y, 3 + r() * 8, 2 + r() * 5, r() * 3, 0, 7); g.fill(); } });
   rug.box(1.85, .012, 2.7, new THREE.MeshStandardMaterial({ map: rm, roughness: 1 }), [1.02, .006, 2.55], [0, 0, 0], 0);
@@ -110,11 +132,12 @@ function furniture(room: Room): void {
   t.cyl(R + .002, R, .012, cloth("#3f2b3a"), [0, TH, 0], [0, 0, 0], 80); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .5; t.tube([[Math.cos(a) * .3, .5, Math.sin(a) * .3], [Math.cos(a) * .33, .34, Math.sin(a) * .33], [Math.cos(a) * .27, .14, Math.sin(a) * .27], [Math.cos(a) * .36, .015, Math.sin(a) * .36]], .026, dark); }
   const TX = 1.4, TZ = 1.63;
   room.place("table", "Rundt bord med dug", "Round table with cloth", "source", t, { at: [TX, 0, TZ], solid: true });
+  room.place("newspaper", "Illustreret Tidende", "Illustreret Tidende (newspaper)", "source", newspaper(R, TH), { at: [TX, 0, TZ], note: ["Træsnittet viser et ark, der hænger ud over bordkanten. At det er avisen Illustreret Tidende, er tilføjet.", "The woodcut shows a sheet hanging over the edge of the table. That it is the newspaper Illustreret Tidende is our addition."] });
   const v = new Kit(); v.turned([[0, 0], [.036, 0], [.026, .008], [.014, .02], [.05, .08], [.052, .11], [.028, .2], [.034, .215]], M.glass, [0, 0, 0]); v.foliage([.13, .12, .13], 190, .05, M.leaf, [0, .33, 0], room.rnd); v.foliage([.14, .13, .14], 90, .042, plain("#d9a6a0", .8), [0, .34, 0], room.rnd); v.foliage([.13, .13, .13], 60, .04, M.white, [0, .35, 0], room.rnd); for (let i = 0; i < 6; i++) v.tube([[0, .03, 0], [0, .15, 0], [Math.cos(i) * .06, .3, Math.sin(i) * .06]], .002, M.leaf);
   room.place("vase", "Vase med blomster", "Vase of flowers", "source", v, { at: [TX, TH + .006, TZ - .1] });
-  const o = new Kit(), y = TH + .008; for (const s of [-1, 1]) { o.box(.125, .014, .19, M.paper, [-.29 + s * .06, .01, .05], [0, .35, s * -.1], .003); } o.box(.26, .004, .2, dark, [-.29, .002, .05], [0, .35, 0], 0); o.box(.19, .001, .28, M.paper, [-.03, .002, .28], [0, -.5, 0], 0); o.book(.17, .025, .11, 3, [.27, .013, .06], -.35); o.book(.16, .022, .11, 0, [.29, .037, .05], .1);
+  const o = new Kit(), y = TH + .008; for (const s of [-1, 1]) { o.box(.125, .014, .19, M.paper, [-.29 + s * .06, .01, .05], [0, .35, s * -.1], .003); } o.box(.26, .004, .2, dark, [-.29, .002, .05], [0, .35, 0], 0); o.book(.17, .025, .11, 3, [.27, .013, .06], -.35); o.book(.16, .022, .11, 0, [.29, .037, .05], .1);
   o.turned([[0, .004], [.033, .004], [.036, .09], [.034, .09], [.031, .01]], M.glass, [-.15, 0, -.16]);
-  room.place("tablethings", "Opslået bog, papir, glas og bøger", "Open book, paper, glass and books", "source", o, { at: [TX, y, TZ] });
+  room.place("tablethings", "Opslået bog, glas og bøger", "Open book, glass and books", "source", o, { at: [TX, y, TZ] });
 
   // Seats on the left
   const a = new Kit(); a.box(.62, .2, .6, deep, [0, .34, 0], [0, 0, 0], .06); a.plate([[-.25, .3], [.25, .3], [.27, .7], [.25, 1.0], [.14, 1.14], [0, 1.18], [-.14, 1.14], [-.25, 1.0], [-.27, .7]], .1, deep, [0, 0, -.27], [-.16, 0, 0], true, .035); for (const s of [-1, 1]) { a.plate([[-.25, .35], [.28, .35], [.3, .55], [.2, .62], [-.25, .72]], .07, deep, [s * .32, 0, 0], [0, -1.571, 0], false, .03); for (const z of [-.24, .24]) a.turned([[.012, 0], [.02, .06], [.014, .09], [.026, .13], [.026, .24]], dark, [s * .27, 0, z], 12); }
@@ -193,17 +216,32 @@ function turtle(): Kit {
 export const rolighed: RoomDef = {
   id: "rolighed",
   title: { da: "Rolighed", en: "Rolighed" },
-  place: { da: "Dagligstuen på landstedet Rolighed, Østerbro", en: "The sitting room at the country house Rolighed, Østerbro, Copenhagen" },
+  place: { da: "Altanværelset på landstedet Rolighed, Østerbro", en: "The balcony room at the country house Rolighed, Østerbro, Copenhagen" },
   intro: [
-    { da: "Stuen findes ikke længere. Den er bygget efter træsnittet ”H.C. Andersen i sin Dagligstue paa ’Rolighed’” fra 1875. H.C. Andersen var gæst hos familien Melchior på Rolighed og døde her den 4. august 1875. I 1867 skrev han blandt andet ”De smaa Grønne” på stedet.", en: "The room no longer exists. It is modelled on the woodcut “H.C. Andersen i sin Dagligstue paa ‘Rolighed’” from 1875. Andersen was a guest of the Melchior family at Rolighed and died there on 4 August 1875. In 1867 he wrote “De smaa Grønne”, among other works, at the house." },
-    { da: "Rummet er gråt som træsnittet; stuens farver kendes ikke. Kun det tilføjede har farver: manuskriptet, blækhuset og pennen. Træsnittet viser stuen fra ét sted, så mål, bagvæg og alt, hvad der er skjult, er skønnet.", en: "The room is grey like the woodcut; its real colours are not known. Only what was added has colour: the manuscript, the inkwell and the pen. The woodcut shows the room from one spot, so measurements, the rear wall and everything hidden are conjecture." },
+    { da: "Værelset findes ikke længere. Det er bygget efter træsnittet ”H.C. Andersen i sin Dagligstue paa ’Rolighed’” fra 1875. H.C. Andersen var gæst hos familien Melchior på Rolighed og døde her den 4. august 1875. I 1867 skrev han blandt andet ”De smaa Grønne” på stedet.", en: "The balcony room no longer exists. It is modelled on the woodcut “H.C. Andersen i sin Dagligstue paa ‘Rolighed’” from 1875. Andersen was a guest of the Melchior family at Rolighed and died there on 4 August 1875. In 1867 he wrote “De smaa Grønne”, among other works, at the house." },
+    { da: "H.C. Andersen havde to værelser på 1. sal, et altanværelse og et soveværelse. Nicolaj Bøgh skriver i Illustreret Tidende 1875, at Andersen i sin sidste tid tog til Rolighed, ”hvor de to smukke Værelser paa 1ste Sal, med Verandaen udenfor og Udsigten over Øresund, der altid vare ham overladte, stode færdige til at modtage ham” (se også Niels Oxenvads indledning til brevvekslingen med familien Melchior og Elith Reumert, H.C. Andersen og det Melchior’ske Hjem, 1925). Klik på udsigten for at læse digtet ”Rolighed”. Rummet er gråt som træsnittet; værelsets farver kendes ikke. Kun det tilføjede har farver: manuskriptet, blækhuset og pennen. Træsnittet viser værelset fra ét sted, så mål, bagvæg og alt, hvad der er skjult, er skønnet.", en: "Andersen had two rooms on the first floor, the balcony room and a bedroom. Nicolaj Bøgh writes in Illustreret Tidende, 1875, that in his last illness Andersen went to Rolighed, where “the two handsome rooms on the first floor, with the veranda outside and the view over the Sound, which were always given to him, stood ready to receive him” (see also Niels Oxenvad’s introduction to the correspondence with the Melchior family and Elith Reumert, H.C. Andersen og det Melchior’ske Hjem, 1925). Click the view to read the poem “Rolighed”. The room is grey like the woodcut; its real colours are not known. Only what was added has colour: the manuscript, the inkwell and the pen. The woodcut shows the room from one spot, so measurements, the rear wall and everything hidden are conjecture." },
   ],
-  sources: [{ da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Stuen er formentlig tegnet af Knud Gamborg (Museum Odense, HCA/1969/204).", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The room was probably drawn by Knud Gamborg (Museum Odense, HCA/1969/204)." }],
-  pictures: { shown: true, credit: { da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Ophavsretten til træsnittene er udløbet. Stuen: Museum Odense, HCA/1969/204.", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The woodcuts are out of copyright. The room: Museum Odense, HCA/1969/204." }, photos: [
-    { src: "rooms/rolighed-1875-stuen.jpg", title: { da: "”H.C. Andersen i sin Dagligstue paa ’Rolighed’”", en: "“H.C. Andersen in his sitting room at Rolighed”" }, no: "HCA/1969/204", link: "https://samlinger.museumodense.dk/HCA/1969/204" },
+  sources: [{ da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Værelset er formentlig tegnet af Knud Gamborg (Museum Odense, HCA/1969/204).", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The room was probably drawn by Knud Gamborg (Museum Odense, HCA/1969/204)." }],
+  pictures: { shown: true, credit: { da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Ophavsretten til træsnittene er udløbet. Værelset: Museum Odense, HCA/1969/204.", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The woodcuts are out of copyright. The room: Museum Odense, HCA/1969/204." }, photos: [
+    { src: "rooms/rolighed-1875-stuen.jpg", title: { da: "”H.C. Andersen i sin Dagligstue paa ’Rolighed’”", en: "“H.C. Andersen in his sitting room (dagligstue) at Rolighed”" }, no: "HCA/1969/204", link: "https://samlinger.museumodense.dk/HCA/1969/204" },
     { src: "rooms/rolighed-1875-huset.jpg", title: { da: "”Grosserer M.G. Melchiors Landsted ’Rolighed’, i hvilket H.C. Andersen døde den 4de August 1875”", en: "“The merchant M.G. Melchior's country house Rolighed, in which H.C. Andersen died on 4 August 1875”" } },
   ] },
   photos: (thing) => thing.id === "inkset" ? [{ src: "https://images.obm.dk/40389_download.jpg?height=900", title: thing.label, no: "HCA/XIII-25", link: "https://samlinger.museumodense.dk/HCA/XIII-25" }] : [],
+  reading: {
+    thing: "outside", title: "Rolighed", lang: "da", button: { da: "Læs digtet", en: "Read the poem (in Danish)" },
+    stanzas: [
+      ["Det gamle Kjøbenhavn groer over Volden,", "Det kneiser ungt ud mod de aabne Søer,", "Hvor “Rosenvænget” naaer til Øresund,", "Og Konstner-Navne lyse ud i Verden."],
+      ["Her trives Roserne. Det vilde Vinløv", "Udfolder Efteraarets Farvepragt,", "Mens bag Kastanietræer og Hyld og Popler", "Et Hjem sig løfter, minderigt fra Fortid.", "Her Sangen lød: “Eleonora Ulfeldt”,", "Her Tænkeren sad under Poppelpilen", "Og lyttede til Aanden i Naturen."],
+      ["Det Hjem er nu et lille “Rosenborg”,", "Med Taarn og med Altaner ud mod Sundet,", "Hvor Malmø og Landskrona sees i Solskin", "Og Tycho Brahes Ø og Gyldenlund.", "I Karavane Skibe gaae forbi,", "Slig Svaneflok, saa stor, kun sees i Sundet."],
+      ["Naar saa i Aftnen Himlens Stjerner blinke,", "Og Fyret fra “Trekroner” lyser vidt om,", "Hvert Fartøi ude tænder sin Lanterne,", "Troer man at see et festbelyst Venedig,", "En svømmende, illumineret By.", "Dog skjønnest er her inden fire Vægge,", "I Gjestfrihedens lykkelige Hjem."],
+      ["Johannes Ewald sang udødeligt", "Rungsteds Lyksalighed. O, havde han", "I vor Tid levet og i dette Hjem,", "I dette Hjertelag, hos disse Venner,", "Han havde sjunget da en deilig Sang", "Om “Rolighed” og Rosenvængets Roser."],
+      ["Mit Hjem i Hjemmet, hvor bag Hyldens Hang", "Mit Liv fik Solskin og min Harpe Klang,", "Dig bringer jeg taknemlig, glad min Sang!"],
+    ],
+    source: {
+      da: "H.C. Andersen, Kjøbenhavn 1872: tilegnelsesdigt til familien Melchior. Teksten her følger Illustreret Tidende nr. 829, 15. august 1875, s. 440, med en trykfejl (»skjønncst«) rettet.",
+      en: "Hans Christian Andersen, Copenhagen 1872: dedication poem to the Melchior family. The text follows Illustreret Tidende no. 829, 15 August 1875, p. 440, with one misprint (“skjønncst”) corrected.",
+    },
+  },
   grey: true,
   size: { w: W, l: L, h: H },
   start: { at: [1.75, 1.62, 5.2], look: [1.8, 1.25, 0] },

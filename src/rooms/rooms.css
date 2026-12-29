@@ -12,6 +12,8 @@
 .rv-gallery header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .rv-gallery h2 { margin: 0; font: 600 1.3rem/1.25 Georgia, "Times New Roman", serif; }
 .rv-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin: 1rem 0; }
+.rv-gallery.rv-poem { width: min(34rem, 94vw); font: 1.05rem/1.6 Georgia, "Times New Roman", serif; }
+.rv-poem .rv-credit { font: .875rem/1.5 "Segoe UI", system-ui, sans-serif; }
 .rv-gallery figure { margin: 0; }
 .rv-gallery img { display: block; width: 100%; height: min(20rem, 45vh); object-fit: contain; background: #e6e9e9; }
 .rv-gallery .rv-single img { height: min(38rem, 62vh); }

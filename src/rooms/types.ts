@@ -6,6 +6,8 @@ export type Evidence = "source" | "guess" | "added";
 /** `no` is the inventory number, `link` the page to read more on. */
 export interface Photo { src: string; title: Text; no?: string; link?: string }
 export interface Thing { id: string; label: Text; note?: Text; evidence: Evidence }
+/** A text that can be read by clicking a thing. It stays in its own language. */
+export interface Reading { thing: string; title: string; lang: "da"; stanzas: string[][]; button: Text; source: Text }
 export interface Rect { x0: number; z0: number; x1: number; z1: number }
 export type P3 = [number, number, number];
 /** `shift` moves the picture off the line of sight, as in a drawing whose vanishing point is not in the middle; in picture heights. */
@@ -22,6 +24,7 @@ export interface RoomDef {
   pictures: { photos: Photo[]; credit: Text; shown: boolean };
   /** Photographs of a thing in the room, if there are any. */
   photos?(thing: Thing): Photo[];
+  reading?: Reading;
   /** Black and white, like a print. Things that were added keep their colours. */
   grey?: boolean;
   size: { w: number; l: number; h: number };

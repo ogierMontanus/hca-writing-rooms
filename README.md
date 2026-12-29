@@ -5,7 +5,7 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | Address | Shows |
 |---|---|
 | `index.html` | Entrance with both rooms |
-| `index.html#rolighed` | The sitting room at Rolighed |
+| `index.html#rolighed` | The balcony room at Rolighed |
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
 | `manuscript.html` | The manuscript alone |
 
@@ -49,6 +49,8 @@ In the Nyhavn room, clicking a thing, or resting the pointer on it, fills the bo
 The museum's photographs are **not** in this repository. The visitor's browser fetches them from Museum Odense's servers, and only when the box is opened. Numbers and addresses are in `src/rooms/nyhavn-photos.ts`; if the museum moves its files, the page shows a message and the link. No licence was found on the museum's pages: ask Museum Odense before relying on this.
 
 The two woodcuts in `public/rooms/rolighed-1875-*.jpg` are from 1875 and out of copyright.
+
+At Rolighed, clicking the view over the Sound shows Andersen's poem "Rolighed" (1872; public domain), in the wording of *Illustreret Tidende* no. 829, p. 440, with one misprint corrected. The same issue prints the woodcut (p. 442) but no description of the room. That the rooms were on the first floor with a balcony comes from Nicolaj Bøgh, "H.C. Andersens sidste Dage" (nos. 830–831), Niels Oxenvad's introduction on andersen.sdu.dk, and Elith Reumert, *H.C. Andersen og det Melchior'ske Hjem* (1925), which reproduces the woodcut as "Andersen i sit Altanværelse". The sheet hanging over the round table is in the woodcut; making it *Illustreret Tidende* is an addition.
 
 Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`.
 

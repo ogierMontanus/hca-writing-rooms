@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withFourthPiece } from "./data";
+import { withExtraPiece } from "./data";
 
 const WORDS = {
-  da: { recto: "Blad 1, forside", verso: "Blad 1, bagside", up: "løftet", down: "ligger på", A: "Overklæbning på 1 recto", B: "Overklæbning på 1 verso", lift: "Løft overklæbning", lower: "Læg overklæbning ned" },
-  en: { recto: "Leaf 1, front", verso: "Leaf 1, back", up: "lifted", down: "in place", A: "Section pasted over 1 recto", B: "Section pasted over 1 verso", lift: "Lift pasted section", lower: "Lower pasted section" },
+  da: { recto: "Blad 1, forside", verso: "Blad 1, bagside", up: "løftet", down: "ligger på", A: "2. overklæbning på 1 recto", strip: "1. overklæbning på 1 recto (strimmel)", now: "Nu på blad 14 recto", liftOne: "Løft", lowerOne: "Læg ned", B: "Overklæbning på 1 verso", lift: "Løft overklæbning", lower: "Læg overklæbning ned" },
+  en: { recto: "Leaf 1, front", verso: "Leaf 1, back", up: "lifted", down: "in place", A: "2nd section pasted over 1 recto", strip: "1st section pasted over 1 recto (strip)", now: "Now on leaf 14 recto", liftOne: "Lift", lowerOne: "Lower", B: "Section pasted over 1 verso", lift: "Lift pasted section", lower: "Lower pasted section" },
 };
 const problems = new WeakMap<Page, string[]>();
 
@@ -38,15 +38,15 @@ for (const lang of ["da", "en"] as const) {
   const w = WORDS[lang];
   test(`mouse, ${lang}: find, lift and turn`, async ({ page }) => {
     await open(page, `?lang=${lang}`);
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}. ${w.strip}: ${w.down}`);
     const a = await at(page, 120, 120);
     await page.mouse.move(a.x, a.y);
     await expect(page.locator(".mv-tip")).toHaveText(w.A);
     await page.mouse.click(a.x, a.y);
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}`);
-    await expect(act(page, "lift:A")).toHaveText(w.lower);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}. ${w.strip}: ${w.down}`);
+    await expect(act(page, "lift:A")).toHaveText(`${w.lowerOne}: ${w.A}`);
     await drag(page, await at(page, -190, 120), await at(page, 190, 120));
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}. ${w.strip}: ${w.down}`);
     await act(page, "next").click();
     await expect(status(page)).toHaveText(`${w.verso}. ${w.B}: ${w.down}`);
     await drag(page, await at(page, -180, 230), await at(page, 180, 230));
@@ -54,7 +54,7 @@ for (const lang of ["da", "en"] as const) {
     await act(page, "lift:B").click();
     await expect(status(page)).toHaveText(`${w.verso}. ${w.B}: ${w.down}`);
     await drag(page, await at(page, -180, 60), await at(page, 180, 60));       // the leaf itself
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}. ${w.strip}: ${w.down}`);
   });
 
   test(`keyboard, ${lang}: everything without a mouse`, async ({ page }) => {
@@ -62,18 +62,18 @@ for (const lang of ["da", "en"] as const) {
     await page.keyboard.press("Tab");
     await expect(stage(page)).toBeFocused();
     await page.keyboard.press("ArrowUp");
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}. ${w.strip}: ${w.down}`);
     await page.keyboard.press("ArrowRight");                                     // lowers first, then turns
     await expect(status(page)).toHaveText(`${w.verso}. ${w.B}: ${w.down}`);
     expect(await value(page, "A")).toBe(0);
     await page.keyboard.press("ArrowUp");
     await expect(status(page)).toHaveText(`${w.verso}. ${w.B}: ${w.up}`);
     await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowLeft");
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}. ${w.strip}: ${w.down}`);
     await act(page, "lift:A").focus();
     await page.waitForFunction(() => (window as any).viewer.scene.sheets.get("A").outline.visible);   // focus outlines the section
     await page.keyboard.press("Enter");
-    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}`);
+    await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}. ${w.strip}: ${w.down}`);
   });
 }
 
@@ -82,21 +82,47 @@ test("the stages, the marks and the language switch", async ({ page }) => {
   await act(page, "next").click();
   await expect(status(page)).toContainText("bagside");
   await act(page, "highlight:blue-edits").click();
-  await expect(status(page)).toHaveText("Blad 1, forside. Overklæbning på 1 recto: ligger på");
+  await expect(status(page)).toHaveText("Blad 1, forside. 2. overklæbning på 1 recto: ligger på. 1. overklæbning på 1 recto (strimmel): ligger på");
   await expect(act(page, "highlight:blue-edits")).toHaveAttribute("aria-pressed", "true");
   await act(page, "stage:0").click();
-  await expect(status(page)).toContainText("løftet");
+  await expect(status(page)).toHaveText("Blad 1, forside. 2. overklæbning på 1 recto: løftet. 1. overklæbning på 1 recto (strimmel): løftet");
   await expect(act(page, "highlight:blue-edits")).toHaveAttribute("aria-pressed", "false");
   await act(page, "stage:1").click();
-  await expect(status(page)).toContainText("ligger på");
-  await expect(act(page, "mark")).toHaveAttribute("aria-pressed", "true");
+  await expect(status(page)).toHaveText("Blad 1, forside. 2. overklæbning på 1 recto: løftet. 1. overklæbning på 1 recto (strimmel): ligger på");
   await act(page, "stage:2").click();
+  await expect(status(page)).toHaveText("Blad 1, forside. 2. overklæbning på 1 recto: ligger på. 1. overklæbning på 1 recto (strimmel): ligger på");
+  await expect(act(page, "mark")).toHaveAttribute("aria-pressed", "true");
+  await act(page, "stage:3").click();
   await expect(act(page, "highlight:blue-edits")).toHaveAttribute("aria-pressed", "true");
   await act(page, "language").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(act(page, "language")).toBeFocused();
   await expect(act(page, "highlight:blue-edits")).toHaveText("Blue edits");
   expect(page.url()).toContain("lang=en");
+});
+
+for (const lang of ["da", "en"] as const) test(`the strip, ${lang}: says that it is on leaf 14 today, and shows the photo`, async ({ page }) => {
+  const w = WORDS[lang], tag = page.locator(".mv-today");
+  await open(page, `?lang=${lang}`);
+  await expect(tag).toBeHidden();
+  await expect(page.locator('[data-piece="strip"] .mv-now')).toContainText(w.now);
+  await act(page, "lift:A").click();
+  await expect(tag).toContainText(w.now);
+  const p = await at(page, 100, 30);
+  await page.waitForFunction(() => (window as any).viewer.scene.state.atRest);
+  await page.mouse.move(p.x, p.y);
+  await expect(page.locator(".mv-tip")).toHaveText(w.strip);
+  await page.mouse.click(p.x, p.y);
+  await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.up}. ${w.strip}: ${w.up}`);
+  await expect(tag).toBeVisible();
+  await act(page, "today").click();
+  const photo = page.locator("dialog.mv-photo img");
+  await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(500);
+  await page.keyboard.press("Escape");
+  await expect(photo).toHaveCount(0);
+  await act(page, "lift:A").click();                                             // the strip goes down first
+  await expect(status(page)).toHaveText(`${w.recto}. ${w.A}: ${w.down}. ${w.strip}: ${w.down}`);
+  await expect(tag).toBeHidden();
 });
 
 test("rotating the table leaves the paper alone", async ({ page }) => {
@@ -124,17 +150,17 @@ test("zoom buttons and keys move the camera closer and back", async ({ page }) =
   expect(await distance()).toBeLessThan(start);
 });
 
-test("a fourth piece needs nothing but the data file, and layers never cut through each other", async ({ page }) => {
-  await page.route("**/manuscript.json", (r) => r.fulfill({ json: withFourthPiece() }));
+test("an extra piece needs nothing but the data file, and layers never cut through each other", async ({ page }) => {
+  await page.route("**/manuscript.json", (r) => r.fulfill({ json: withExtraPiece() }));
   await open(page);
-  await expect(act(page, "lift:C")).toHaveText("Løft overklæbning: Prøvestykke");
+  await expect(act(page, "lift:C")).toHaveText("Løft: Prøvestykke");
   const p = await at(page, 100, 110);
   await page.mouse.move(p.x, p.y);
   await expect(page.locator(".mv-tip")).toHaveText("Prøvestykke");
   await act(page, "lift:A").click();                                             // the piece on top has to come along
-  await expect(status(page)).toHaveText("Blad 1, forside. Prøvestykke: løftet. Overklæbning på 1 recto: løftet");
+  await expect(status(page)).toHaveText("Blad 1, forside. Prøvestykke: løftet. 2. overklæbning på 1 recto: løftet. 1. overklæbning på 1 recto (strimmel): ligger på");
   await act(page, "lift:C").click();                                             // and it cannot go down under A
-  await expect(status(page)).toHaveText("Blad 1, forside. Prøvestykke: ligger på. Overklæbning på 1 recto: ligger på");
+  await expect(status(page)).toHaveText("Blad 1, forside. Prøvestykke: ligger på. 2. overklæbning på 1 recto: ligger på. 1. overklæbning på 1 recto (strimmel): ligger på");
 
   const crossings = await page.evaluate(() => {
     const s = (window as any).viewer.scene, v: Map<string, number> = s.state.value, hinge = s.hingeX, bad: string[] = [];
@@ -150,7 +176,7 @@ test("a fourth piece needs nothing but the data file, and layers never cut throu
           for (let i = 0; i < q.count; i++) if ((q.getX(i) - hinge) * side > 0.3 && q.getZ(i) <= top) { bad.push(`${moving} ${t.toFixed(2)}`); break; } }
       }
     };
-    run("C", {}, ["leaf1", "A"]); run("A", { C: 1 }, ["leaf1", "B"]); run("B", { leaf1: 1 }, ["leaf1", "A"]); run("leaf1", {}, []);
+    run("C", {}, ["leaf1", "strip", "A"]); run("A", { C: 1 }, ["leaf1", "strip", "C"]); run("strip", { C: 1, A: 1 }, ["leaf1", "A", "C"]); run("B", { leaf1: 1 }, ["leaf1", "A"]); run("leaf1", {}, []);
     return bad;
   });
   expect(crossings.length ? crossings : []).toEqual([]);

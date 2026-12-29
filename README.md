@@ -1,6 +1,6 @@
 # H.C. Andersen's writing rooms
 
-A web page with two rooms in 3D. The visitor walks around, finds the desk and opens a manuscript from it: leaf 1 of the draft of "Iisjomfruen" (Royal Danish Library, Collin 36, 4°, III, no. 82), with two pasted sections that can be lifted. Danish and English. Live: <https://ogiermontanus.github.io/hca-writing-rooms/>
+A web page with two rooms in 3D. The visitor walks around, finds the desk and opens a manuscript from it: leaf 1 of the draft of "Iisjomfruen" (Royal Danish Library, Collin 36, 4°, III, no. 82), with three pasted sections that can be lifted. Danish and English. Live: <https://ogiermontanus.github.io/hca-writing-rooms/>
 
 | Address | Shows |
 |---|---|
@@ -26,20 +26,29 @@ npm run test:e2e     # after a build; uses the Microsoft Edge installed on the c
 
 # The rooms
 
-Everything in the rooms is drawn in code. No photograph from a museum or publisher is used; pictures on the walls are only suggested. "Show certainty" colours each thing as *shown in the source*, *conjecture* or *added*. The mark is about whether a thing was there, not about its exact size or colour.
+Everything in the rooms is drawn in code; pictures on the walls are only suggested. "Show certainty" colours each thing as *shown in the source*, *conjecture* or *added*. The mark is about whether a thing was there, not about its exact size or colour.
 
 | | Rolighed | Nyhavn room |
 |---|---|---|
-| Source | Woodcut in *Illustreret Tidende*, 15 August 1875 (HCA/1969/204) | The museum's photographs of the room, and its object pages |
+| Source | Woodcut in *Illustreret Tidende* no. 829, 15 August 1875, p. 442 (HCA/1969/204) | The museum's photographs of the room, and its object pages |
 | Scale | Desk set to 75 cm high (assumed) | Desk HCA/XIII-10, 86 × 131 × 67 cm |
 | Room, calculated | 3.42 × 6.1 m, 2.92 m high | 4.15 × 6 m, 3.1 m high |
-| Conjecture | All colours, the depth of the room, the rear wall and door, everything hidden in the woodcut | Sizes of all furniture except the desk; the view from the windows is simplified |
-| Added | Manuscript; inkwell and pen HCA/XIII-25, after the cover of the 2025 anthology, sizes estimated | Manuscript |
+| Conjecture | The depth of the room, the rear wall and door, everything hidden in the woodcut | Sizes of all furniture except the desk; the view from the windows is simplified |
+| Colour | Grey like the woodcut; only what was added has colour | After the photographs |
+| Added | Manuscript; inkwell and pen HCA/XIII-25, 10 cm high, dish 22 cm | Manuscript |
 
 - **Depth at Rolighed.** One drawing does not show how far away the rear of the picture is. The model assumes a horizontal angle of view of 48°. Another angle would make the room shorter or longer.
 - **Chair at Rolighed.** The woodcut shows no rails in the back of the desk chair; they are added.
 - **"Iisjomfruen"** was written in neither room. A note at the desk says so.
-- **Date of the Nyhavn desk.** The museum's sources disagree: given to Andersen on 2 April 1867 (HCA X page) or 1872 (object page). The text by the desk gives both.
+- **Turtle shell at Rolighed.** The object hanging under the shelf is read as a turtle shell. This was decided for this model.
+
+## Photographs of the objects
+
+In the Nyhavn room, clicking a thing, or resting the pointer on it, fills the box below the model. Clicking the box opens the museum's photographs with links to its object pages. "See the source" does the same for the pictures the room was built from.
+
+The museum's photographs are **not** in this repository. The visitor's browser fetches them from Museum Odense's servers, and only when the box is opened. Numbers and addresses are in `src/rooms/nyhavn-photos.ts`; if the museum moves its files, the page shows a message and the link. No licence was found on the museum's pages: ask Museum Odense before relying on this.
+
+The two woodcuts in `public/rooms/rolighed-1875-*.jpg` are from 1875 and out of copyright.
 
 Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`.
 
@@ -63,7 +72,7 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 |---|---|
 | Order, sides and hinges | `HCA-a4-2.pdf`, pages 1–6 |
 | Sizes | msDesc in `manus-data` (`msDesc_iisjomfruen.xml`) |
-| Positions and images | Photographs 99123644666905763_0001 to 0006 (Maja Atterstig, Royal Danish Library) |
+| Positions and images | Photographs 99123644666905763_0001 to 0006, and 0068 and 0069 for the strip (Maja Atterstig, Royal Danish Library) |
 | Explanation | `forside.docx`; piece descriptions from the msDesc |
 | Blue edits | Readings marked `wit="beta"` in the edition, checked against the colour in photograph 0001 |
 
@@ -84,6 +93,22 @@ Measured with `npx playwright test position`, then `python tools/check_position.
 
 The photographs of the two sides do not agree with each other in perspective. The model follows the recto, so the verso is adjusted to it. That is the whole of B's deviation.
 
+## The strip
+
+The first section pasted over 1 recto is no longer there. Andersen turned it over and used the other side on leaf 14 recto. The model puts it back under section A; the viewer says where it is today, with a photograph of leaf 14.
+
+| | |
+|---|---|
+| Front on leaf 1 | Photograph 0069: title "Iisjomfruen", "Det er et herligt Land Schweitz" |
+| Back on leaf 1 | Photograph 0068, cut out: "I Vintertid da Klippevæggene" |
+| Direction of writing | The same on both sides. The msDesc notes no difference (as it does for a section on 2 recto), and the mended hole, a tear and the cut edge match when one photograph is mirrored, not turned by 180° |
+| Match of the two sides | Seven points, within 0.35 mm |
+| Place on leaf 1 | **Assumed**: as high as section A still covers it. The sources do not give it. The strip ends "som var[e]", and the third line of the leaf begins "vare bange for", so it may have replaced the first two lines |
+| Order | Derived from the text (genesis history): after the leaf itself, before section A |
+| Hidden part | 6.9 mm at the guard are not visible in photograph 0069 and are filled in with paper colour |
+
+"Leaf 14" is the number written on the leaf; the msDesc counts it as 13. The genesis history has "14 recto" in its table but "14 verso" in the running text. The photograph shows the recto.
+
 ## Assumptions
 
 - Paper thickness (0.1 mm) is a guess. The gap between layers is exaggerated so that they can be told apart.
@@ -102,12 +127,9 @@ To add a piece, no code is needed. Add an entry to `pieces` with
 - `outline` (closed polygon) and `box` (the area its two images cover),
 - `front.image` and `back.image`, each as seen when looking at that side,
 - `attach`: the leaf, `recto` or `verso`, and `layer` (1 lies on the leaf, 2 on top of 1),
-- `label`, `description` and `status` (`measured`, `derived` or `assumed`).
+- `label`, `description` and `status` (`measured`, `derived` or `assumed`),
+- `today` (optional) for a piece that is elsewhere now: `place`, `text` and `image`.
 
 Further leaves are entries with `kind: "leaf"`, in reading order. Only hinges at the spine are supported.
 
-`tools/extract_pieces.py` made the outlines and images. It replaces only measured values in the data file, not the texts.
-
-## Not included yet
-
-The strip in photograph 0069. Its original position on 1 recto is not documented in the sources used here.
+`tools/extract_pieces.py` made the outlines and images. `tools/extract_strip.py` did the same for the strip. They replace only measured values in the data file, not the texts.

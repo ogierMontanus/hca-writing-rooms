@@ -50,14 +50,16 @@ export class ManuscriptState {
       .sort((a, b) => b.attach!.layer - a.attach!.layer);
   }
 
-  /** Moves to the page that carries this section, and lifts or lowers it there. */
+  /** Moves to the page that carries this section, and lifts or lowers it there. Sections under it are laid down. */
   show(id: string, lifted: boolean): boolean {
     const p = this.pasted.find((q) => q.id === id);
     if (!p) return false;
     const i = this.leaves.findIndex((l) => l.id === p.attach!.to), wanted = p.attach!.side === "recto" ? i : i + 1;
     while (this.position < wanted) this.turn(1);
     while (this.position > wanted) this.turn(-1);
-    return this.lift(id, lifted);
+    const ok = this.lift(id, lifted);
+    if (ok) for (const q of this.neighbours(p, false)) this.target.set(q.id, 0);
+    return ok;
   }
 
   private neighbours(p: Piece, above: boolean): Piece[] {

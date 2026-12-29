@@ -1,5 +1,5 @@
 .mv {
-  --ink: #23282a; --quiet: #596164; --line: #cfd4d5; --paper: #f6f7f7; --teal: #00705c; --blue: #1c48b0;
+  --ink: #23282a; --quiet: #596164; --line: #cfd4d5; --paper: #f6f7f7; --teal: #00705c; --blue: #1c48b0; --now: #e27800;
   display: grid; grid-template-columns: minmax(0, 1fr) 23rem; height: 100%;
   color: var(--ink); background: var(--paper); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
 }
@@ -11,6 +11,8 @@
 .mv-stage:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid #fff; pointer-events: none; }
 .mv-tip, .mv-message { position: absolute; z-index: 1; margin: 0; padding: .35rem .7rem; color: #fff; background: #23282ae0; border-radius: 3px; pointer-events: none; }
 .mv-tip { left: .75rem; bottom: .75rem; max-width: calc(100% - 1.5rem); font-size: .875rem; }
+.mv-today { position: absolute; z-index: 1; left: .75rem; top: .75rem; max-width: calc(100% - 1.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .5rem .6rem .5rem .9rem; background: #fff; border-left: 6px solid var(--now); border-radius: 3px; }
+.mv-today p { margin: 0; }
 .mv-message { left: 50%; top: 45%; transform: translate(-50%, -50%); width: max-content; max-width: 85%; }
 
 .mv-foot { padding: .6rem .75rem .75rem; border-top: 1px solid var(--line); }
@@ -41,10 +43,20 @@
 .mv-stages li::marker { font-weight: 600; }
 .mv-entries { color: var(--blue); }
 .mv-piece { margin-bottom: .4rem; }
+.mv-now { margin: 0 0 1.25rem; padding: .7rem .9rem .9rem; background: #fdf0e0; border-left: 6px solid var(--now); border-radius: 3px; }
+.mv-panel .mv-now p { margin-bottom: .5rem; }
+.mv-photo { width: fit-content; max-width: min(46rem, 94vw); max-height: 94vh; padding: 1rem 1.25rem; color: var(--ink); background: var(--paper); border: 0; border-radius: 4px; }
+.mv-photo::backdrop { background: #23282ab0; }
+.mv-photo header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.mv-photo h2 { margin: 0; font: 600 1.25rem/1.25 Georgia, "Times New Roman", serif; }
+.mv-photo p { margin: .6rem 0; }
+.mv-photo img { display: block; max-width: 100%; max-height: calc(94vh - 13rem); margin: 0 auto; }
 .mv-piece.is-hovered h3 { color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 860px) {
   .mv { display: block; height: auto; }
   .mv-main { grid-template-rows: 56vh auto; }
+  .mv-today { left: 0; top: 0; max-width: 100%; border-radius: 0; font-size: .875rem; }
+  .mv-today button { min-height: 2rem; }
   .mv-panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }

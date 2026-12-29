@@ -46,6 +46,7 @@ export class RoomScene {
     this.scene.background = new THREE.Color("#cdd6d8");
     def.build(this.room);
     this.layManuscript(loaded, failed);
+    if (def.grey) this.print();
     this.scene.add(this.room.group, this.room.lights);
     this.ground = new Ground(def.size.w, def.size.l, this.room.solids);
     this.marker = new THREE.Mesh(new THREE.RingGeometry(.11, .14, 40), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: .75, depthWrite: false }));
@@ -61,6 +62,24 @@ export class RoomScene {
     this.jump(def.start); this.fit();
     this.frame = requestAnimationFrame(this.loop);
   }
+
+  /** Takes the colour out of everything that was not added. */
+  private print(): void {
+    const done = new Map<THREE.Material, THREE.Material>();
+    const grey = (m: THREE.Material) => {
+      let g = done.get(m);
+      if (!g) {
+        done.set(m, g = m.clone());
+        g.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\nfloat ink = dot(gl_FragColor.rgb, vec3(.3, .59, .11)); gl_FragColor.rgb = vec3(mix(ink, smoothstep(0., 1., ink), .7));"); };
+        g.customProgramCacheKey = () => "print";
+      }
+      return g;
+    };
+    for (const { thing, group } of this.room.things.values()) if (thing.evidence !== "added") group.traverse((o) => { if (o instanceof THREE.Mesh) o.material = Array.isArray(o.material) ? o.material.map(grey) : grey(o.material); });
+    this.scene.background = new THREE.Color("#d2d2d2");
+  }
+  /** Walls, floor and other things as large as the room itself. */
+  isShell(id: string): boolean { const g = this.room.things.get(id)?.group, s = g && new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()); return !s || Math.max(s.x, s.y, s.z) > 3; }
 
   /** The first leaf with its pasted section, as in the viewer, at its real size. */
   private layManuscript(loaded: () => void, failed: (url: string) => void): void {

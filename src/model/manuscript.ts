@@ -25,6 +25,8 @@ export interface Piece {
   documentedSize?: { width: Point; height: Point; source: string };
   status: { outline: Certainty; position: Certainty; order: Certainty };
   highlights?: Highlight[];
+  /** For a piece that is no longer where the model shows it: its place today, with a picture. */
+  today?: { place: Text; text: Text; image: string; photo?: number };
 }
 
 /** What the model shows when the reader chooses a stage. */
@@ -91,6 +93,7 @@ export function parseManuscript(raw: unknown): Manuscript {
       need(p.attach?.hinge === "spine", `${at}: only hinge "spine" is supported`);
     }
     need(p?.description === undefined || isText(p.description), `${at}: description needs da and en`);
+    need(p?.today === undefined || (isText(p.today?.place) && isText(p.today?.text) && typeof p.today?.image === "string"), `${at}: today needs place, text and image`);
     for (const h of p?.highlights ?? [])
       need(typeof h?.image === "string" && Array.isArray(h?.entries) && isText(h?.label), `${at}: highlight ${h?.id} needs label, image and entries`);
   }

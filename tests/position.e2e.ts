@@ -8,7 +8,7 @@ test("views from above in four states", async ({ page }) => {
   const shots = await page.evaluate(() => {
     const s = (window as any).viewer.scene, v: Map<string, number> = s.state.value, h = s.hingeX, out: Record<string, unknown> = { hinge: h };
     const recto = [-5, -5, 226, 281], verso = [2 * h - 226, -5, 2 * h + 5, 281];
-    for (const [name, set, box] of [["A-down", {}, recto], ["A-lifted", { A: 1 }, recto], ["B-down", { leaf1: 1 }, verso], ["B-lifted", { leaf1: 1, B: 1 }, verso]] as [string, Record<string, number>, number[]][]) {
+    for (const [name, set, box] of [["A-down", {}, recto], ["A-lifted", { A: 1, strip: 1 }, recto], ["B-down", { leaf1: 1 }, verso], ["B-lifted", { leaf1: 1, B: 1 }, verso]] as [string, Record<string, number>, number[]][]) {
       for (const id of v.keys()) v.set(id, set[id] ?? 0);
       out[name] = { box, url: s.snapshotFromAbove(box, 5) };
     }

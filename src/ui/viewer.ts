@@ -31,6 +31,7 @@ export class ManuscriptViewer extends EventTarget {
 
   private stage = h("div", { class: "mv-stage", tabindex: "0", role: "application" });
   private tip = h("p", { class: "mv-tip", hidden: true });
+  private today = h("div", { class: "mv-today", hidden: true });
   private message = h("p", { class: "mv-message", role: "alert" });
   private status = h("p", { class: "mv-status", role: "status" });
   private bar = h("div", { class: "mv-bar" });
@@ -42,7 +43,7 @@ export class ManuscriptViewer extends EventTarget {
     super();
     this.lang = options.lang ?? "da";
     this.root.append(h("div", { class: "mv-main" }, this.stage, h("div", { class: "mv-foot" }, this.status, this.bar)), this.panel);
-    this.stage.append(this.message, this.tip);
+    this.stage.append(this.message, this.tip, this.today);
     this.message.textContent = this.t.loading;
     this.root.addEventListener("keydown", this.key);
     container.append(this.root);
@@ -171,12 +172,25 @@ export class ManuscriptViewer extends EventTarget {
       }))] : []),
       h("h2", {}, t.pieces),
       ...m.pieces.map((p) => h("div", { class: "mv-piece", "data-piece": p.id }, h("h3", {}, this.say(p.label)), h("p", { class: "mv-size" }, this.size(p)),
-        ...(p.description ? all([p.description]) : []))),
+        ...(p.description ? all([p.description]) : []),
+        ...(p.today ? [h("div", { class: "mv-now" }, h("p", {}, h("strong", {}, this.say(p.today.place))), h("p", {}, this.say(p.today.text)),
+          this.button(`today:${p.id}`, t.todayPhoto, () => this.showToday(p)))] : []))),
       ...all(a?.notes ?? []),
       ...(a?.more ? [h("p", {}, `${this.say(a.more.text)} `, h("a", { href: a.more.url }, a.more.label))] : []),
       ...(a?.credit ? [h("p", { class: "mv-credit" }, this.say(a.credit))] : []),
     );
     this.refresh();
+  }
+
+  /** The photo of the place where a piece is today. */
+  private showToday(p: Piece): void {
+    const { place, text, image } = p.today!, { t, m } = this, url = new URL(image, new URL(this.options.manuscriptUrl, document.baseURI)).href;
+    const dialog = h("dialog", { class: "mv-photo", "aria-label": this.say(place) },
+      h("header", {}, h("h2", {}, this.say(place)), h("button", { type: "button", "data-action": "close-today", onclick: () => dialog.close() }, t.close)),
+      h("p", {}, this.say(text)), h("a", { href: url, target: "_blank", rel: "noopener", title: t.fullSize }, h("img", { src: url, alt: `${this.say(place)}. ${t.todayMark}` })), h("p", { class: "mv-credit" }, `${t.todayMark} ${m?.about?.credit ? this.say(m.about.credit) : ""}`));
+    dialog.addEventListener("close", () => dialog.remove());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });     // the area around the window
+    this.root.append(dialog); dialog.showModal();
   }
 
   private size(p: Piece): string {
@@ -202,8 +216,8 @@ export class ManuscriptViewer extends EventTarget {
     enable("previous", s.canTurn(-1)); enable("next", s.canTurn(1));
     for (const p of s.pasted) {
       const b = this.buttons.get(`lift:${p.id}`)!, there = open.includes(p);
-      const text = s.goal(p.id) ? t.lower : t.lift;
-      setText(b, open.length > 1 ? `${text}: ${this.say(p.label)}` : text);
+      const up = s.goal(p.id);
+      setText(b, open.length > 1 ? `${up ? t.lowerOne : t.liftOne}: ${this.say(p.label)}` : up ? t.lower : t.lift);
       if (b.hidden === there) {
         b.hidden = !there;
         if (!there && focused === b) this.stage.focus({ preventScroll: true });
@@ -220,6 +234,13 @@ export class ManuscriptViewer extends EventTarget {
         ...open.map((p) => `${this.say(p.label)}: ${s.goal(p.id) ? t.lifted : t.down}`),
       ].join(". "));
     }
+    // A piece that is elsewhere today says so as soon as nothing covers it
+    const moved = open.find((p, i) => p.today && open.slice(0, i).every((q) => s.get(q.id) > 0.5));
+    const shown = moved ? `${this.lang}:${moved.id}` : "";
+    this.today.hidden = !moved;
+    if (moved && this.today.dataset.shown !== shown) this.today.replaceChildren(
+      h("p", {}, `${this.say(moved.label)}: `, h("strong", {}, this.say(moved.today!.place))), h("button", { type: "button", "data-action": "today", onclick: () => this.showToday(moved) }, t.todayPhoto));
+    this.today.dataset.shown = shown;
     const name = m.pieces.find((p) => p.id === this.hovered);
     const tip = name ? this.say(name.label) : t.hint;
     this.tip.hidden = this.loading;
@@ -230,7 +251,7 @@ export class ManuscriptViewer extends EventTarget {
 
   private key = (e: KeyboardEvent) => {
     const s = this.scene;
-    if (!s || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!s || e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest("dialog")) return;
     if (e.key === "Escape" && this.options.closable) { this.close(); return; }
     if (this.panel.contains(e.target as Node)) return;    // arrow keys scroll the text there
     const open = s.state.reachable();

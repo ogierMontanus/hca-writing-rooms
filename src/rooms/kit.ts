@@ -186,7 +186,7 @@ export function chair(m: THREE.Material, seat: THREE.Material, back: "klismos" |
   return k;
 }
 
-/** The set on the cover of the 2025 anthology: glass inkwell on a round inlaid dish, pen with bamboo holder. */
+/** HCA/XIII-25: glass inkwell on a round inlaid dish, 22 cm across and 10 cm high, and a pen with bamboo holder. */
 export function inkSet(): Kit {
   const k = new Kit();
   const inlay = std({ roughness: .35, metalness: .5, map: painted(256, 256, (c, r) => {
@@ -205,6 +205,7 @@ export function inkSet(): Kit {
   for (const x of [.045, .09, .14]) pen.cyl(.0056, .0056, .003, plain("#6e4a20", .6), [x, 0, 0], [0, 0, 1.571]);
   pen.add(new THREE.ConeGeometry(.0036, .034, 12), M.silver, [.014, 0, 0], [0, 0, 1.571]);
   k.put(pen, [.005, .0215, .058], -.32); pen.g.rotation.z = .07;
+  k.g.scale.set(1.12, 1.09, 1.12);
   return k;
 }
 

@@ -80,9 +80,53 @@ test("the language follows from the entrance to the room, the manuscript and bac
   await page.evaluate(() => (window as any).room.manuscript.ready); await expect(overlay(page)).toContainText("Leaf 1");
   await overlay(page).locator('[data-action="language"]').click(); await page.keyboard.press("Escape");
   await expect(overlay(page)).toBeHidden(); await expect(act(page, "desk")).toHaveText("Gå til skrivebordet");
-  await act(page, "all").click(); await expect(page.locator("h1")).toHaveText("H.C. Andersens skrivesteder"); await expect(page.locator(".home-rooms li")).toHaveCount(2);
+  await act(page, "all").click(); await expect(page.locator(".home-rooms li")).toHaveCount(2); await expect(page.locator("h1")).toHaveText("H.C. Andersens skrivesteder");
 });
 test("the entrance shows its pictures and leads to the manuscript alone", async ({ page }) => {
   await page.goto("/?lang=en"); await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0) && document.images.length)).toBe(2);
   await page.locator(".home-ms a").click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+/** Stands in for the museum's servers, so that the tests neither need nor load them. */
+async function museum(page: Page, ok = true): Promise<string[]> {
+  const asked: string[] = [], svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="40" height="30" fill="teal"/></svg>';
+  await page.route(/stmuseumwebdata|images\.obm\.dk/, (r) => { asked.push(r.request().url()); return r.fulfill(ok ? { contentType: "image/svg+xml", body: svg } : { status: 404, body: "" }); });
+  return asked;
+}
+const gallery = (page: Page) => page.locator(".rv-gallery");
+
+test("resting the pointer on a thing fills the box, and the box opens its photos", async ({ page }) => {
+  const asked = await museum(page); await enter(page, "nyhavn"); await act(page, "desk").click(); await rest(page);
+  const at = await page.evaluate(() => { const g = (window as any).room.scene.room.things.get("smaating").group, m = g.children[0]; m.geometry.computeBoundingSphere(); g.updateMatrixWorld(true); return m.geometry.boundingSphere.center.clone().applyMatrix4(m.matrixWorld).toArray(); });
+  const p = await onScreen(page, at); await page.mouse.move(p.x, p.y); const box = act(page, "photos");
+  await expect(box).toContainText("Brillefoderal, forstørrelsesglas"); await expect(box).toContainText("Se 5 fotos");
+  // Straight down to the box, across chair and floor: it still shows the same thing
+  const b = (await box.boundingBox())!; await page.mouse.move(b.x + 80, b.y + 20, { steps: 12 }); await expect(box).toContainText("Brillefoderal");
+  expect(asked).toEqual([]); await page.mouse.down(); await page.mouse.up();
+  await expect(gallery(page).locator("figure")).toHaveCount(5); await expect(gallery(page)).toContainText("HCA/XIII-38-B"); expect(asked).toHaveLength(5);
+  await expect(gallery(page).locator("a").first()).toHaveAttribute("href", "https://samlinger.museumodense.dk/HCA/XIII-90");
+  await page.keyboard.press("Escape"); await expect(gallery(page)).toHaveCount(0); await expect(box).toBeFocused();
+});
+test("every photographed object is a thing in the room, and every numbered thing has a photo", async ({ page }) => {
+  await enter(page, "nyhavn", "?lang=en");
+  const wrong = await page.evaluate(() => { const v = (window as any).room; return [...v.scene.room.things.values()].filter(({ thing: t }: any) => {
+    const no = [...(t.note?.da ?? "").matchAll(/\b((?:[XVI]+|A|19\d\d)[-\/][\dA-Z-]+)/g)].map((m: any) => m[1]), have = v.def.photos(t).map((p: any) => p.no ?? ""); return no.some((n) => !have.some((x: string) => x.startsWith(`HCA/${n}`)));
+  }).map(({ thing: t }: any) => t.id); });
+  expect(wrong).toEqual([]);
+});
+test("a photo that cannot be fetched is replaced by a message", async ({ page }) => {
+  await museum(page, false); await enter(page, "nyhavn", "?lang=en"); await act(page, "thing:desk").click(); await act(page, "photos").click();
+  await expect(gallery(page).getByRole("alert")).toHaveText("The picture could not be loaded."); await act(page, "close-gallery").click(); await expect(gallery(page)).toHaveCount(0);
+  problems.set(page, problems.get(page)!.filter((m) => !m.includes("404")));
+});
+test("Rolighed is grey apart from what was added, and shows its source", async ({ page }) => {
+  const asked = await museum(page); await enter(page, "rolighed");
+  const colour = (view: string) => page.evaluate(async (view) => {
+    const s = (window as any).room.scene; s.jump(s.def[view]); const i = new Image(); i.src = s.picture(); await i.decode();
+    const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d")!; g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data;
+    let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.max(d[k]!, d[k + 1]!, d[k + 2]!) - Math.min(d[k]!, d[k + 1]!, d[k + 2]!) > 6) n++; return n / (d.length / 4);
+  }, view);
+  expect(await colour("start")).toBeLessThan(.01); expect(await colour("desk")).toBeGreaterThan(.02);
+  await act(page, "pictures").click(); await expect(gallery(page).locator("img")).toHaveCount(2); await expect(gallery(page)).toContainText("15. august 1875, s. 442");
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>(".rv-gallery img")].every((i) => i.naturalWidth > 1000))).toBe(true); expect(asked).toEqual([]);
 });

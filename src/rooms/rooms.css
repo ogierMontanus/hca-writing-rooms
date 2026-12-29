@@ -1,7 +1,24 @@
 .rv-overlay { position: fixed; inset: 0; z-index: 5; background: #f6f7f7; }
 .rv-overlay[hidden] { display: none; }
 .rv-card { min-height: 3.1rem; margin: 0 0 .5rem; font-size: .9375rem; }
-.rv-card p { margin: .1rem 0 0; max-width: 90ch; color: var(--quiet); font-size: .875rem; }
+.rv-note { display: block; margin: .1rem 0 0; max-width: 90ch; color: var(--quiet); font-size: .875rem; }
+.mv .rv-card button { display: block; width: 100%; height: auto; padding: .4rem .6rem; font: inherit; text-align: left; white-space: normal; background: #fff; }
+.mv .rv-card button:hover { border-color: var(--teal); }
+.rv-photos { display: block; margin-top: .15rem; color: var(--teal); font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
+.mv button.rv-thumbs { display: grid; gap: .5rem; width: 100%; height: auto; padding: 0; background: none; border: 0; cursor: zoom-in; }
+.rv-thumbs img { display: block; width: 100%; height: auto; }
+.rv-gallery { box-sizing: border-box; width: min(72rem, 94vw); max-height: 92vh; padding: 1.25rem; color: var(--ink); background: #f6f7f7; border: 0; border-radius: 4px; overflow: auto; }
+.rv-gallery::backdrop { background: #14181acc; }
+.rv-gallery header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.rv-gallery h2 { margin: 0; font: 600 1.3rem/1.25 Georgia, "Times New Roman", serif; }
+.rv-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin: 1rem 0; }
+.rv-gallery figure { margin: 0; }
+.rv-gallery img { display: block; width: 100%; height: min(20rem, 45vh); object-fit: contain; background: #e6e9e9; }
+.rv-gallery .rv-single img { height: min(38rem, 62vh); }
+.rv-gallery img[hidden] { display: none; }
+.rv-gallery figcaption { margin-top: .4rem; font-size: .9375rem; }
+.rv-gallery figcaption a { display: block; color: var(--teal); }
+.rv-credit { margin: 0; color: var(--quiet); font-size: .875rem; }
 .rv-mark { margin-left: .5rem; font-size: .8125rem; color: var(--quiet); white-space: nowrap; }
 .mv button.rv-main { color: #fff; background: var(--teal); border-color: var(--teal); }
 .rv-legend { position: absolute; z-index: 1; left: .75rem; top: .75rem; margin: 0; padding: .5rem .8rem; list-style: none; font-size: .875rem; color: #fff; background: #23282ae0; border-radius: 3px; }

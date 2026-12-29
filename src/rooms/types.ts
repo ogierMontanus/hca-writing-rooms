@@ -3,6 +3,8 @@ import type { Text } from "../model/manuscript";
 
 /** How well a thing is supported: shown in the source, conjecture, or added by the editors. */
 export type Evidence = "source" | "guess" | "added";
+/** `no` is the inventory number, `link` the page to read more on. */
+export interface Photo { src: string; title: Text; no?: string; link?: string }
 export interface Thing { id: string; label: Text; note?: Text; evidence: Evidence }
 export interface Rect { x0: number; z0: number; x1: number; z1: number }
 export type P3 = [number, number, number];
@@ -16,6 +18,12 @@ export interface RoomDef {
   place: Text;
   intro: Text[];
   sources: Text[];
+  /** Pictures the room was built from. `shown` puts them on the page; otherwise they are fetched on demand. */
+  pictures: { photos: Photo[]; credit: Text; shown: boolean };
+  /** Photographs of a thing in the room, if there are any. */
+  photos?(thing: Thing): Photo[];
+  /** Black and white, like a print. Things that were added keep their colours. */
+  grey?: boolean;
   size: { w: number; l: number; h: number };
   start: View;
   /** Same standpoint as the source picture, for comparison. */

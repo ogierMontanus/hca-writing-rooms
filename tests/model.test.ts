@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseManuscript, type Manuscript } from "../src/model/manuscript";
 import { ManuscriptState } from "../src/model/state";
-import { raw, withFourthPiece } from "./data";
+import { raw, withExtraPiece } from "./data";
 
 const settle = (s: ManuscriptState) => { for (let i = 0; i < 500 && !s.atRest; i++) s.tick(0.05); expect(s.atRest).toBe(true); };
 const make = (m: Manuscript = parseManuscript(raw())) => new ManuscriptState(m);
@@ -10,7 +10,7 @@ describe("state", () => {
   it("starts on the recto with the section in place", () => {
     const s = make();
     expect(s.position).toBe(0);
-    expect(s.reachable().map((p) => p.id)).toEqual(["A"]);
+    expect(s.reachable().map((p) => p.id)).toEqual(["A", "strip"]);
     expect(s.canTurn(-1)).toBe(false);
     expect(s.lift("B")).toBe(false);
   });
@@ -18,6 +18,12 @@ describe("state", () => {
     const s = make();
     expect(s.lift("A")).toBe(true); settle(s); expect(s.get("A")).toBe(1);
     s.lift("A"); settle(s); expect(s.get("A")).toBe(0);
+  });
+  it("takes the section on top along when the strip under it is lifted", () => {
+    const s = make();
+    s.lift("strip"); while (s.get("A") < 1) { expect(s.get("strip")).toBe(0); s.tick(0.05); }
+    settle(s); expect([s.get("A"), s.get("strip")]).toEqual([1, 1]);
+    s.lift("A"); settle(s); expect([s.get("A"), s.get("strip")]).toEqual([0, 0]);
   });
   it("lowers a lifted section before the leaf moves", () => {
     const s = make();
@@ -28,19 +34,20 @@ describe("state", () => {
     expect(s.reachable().map((p) => p.id)).toEqual(["B"]);
   });
   it("never has a section up while a leaf moves, whatever the order of requests", () => {
-    const s = make(parseManuscript(withFourthPiece()));
+    const s = make(parseManuscript(withExtraPiece()));
     let seed = 7;
     const rnd = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
     for (let i = 0; i < 4000; i++) {
-      const act = rnd(40), id = ["A", "B", "C", "leaf1"][rnd(4)]!;
+      const act = rnd(40), id = ["A", "B", "C", "leaf1", "strip"][rnd(5)]!;
       if (act === 0) s.turn(1); else if (act === 1) s.turn(-1); else if (act < 5) s.lift(id);
       else if (act === 5) s.hold(id); else if (act < 9) s.drag(rnd(101) / 100); else if (act === 9) s.release();
       s.tick(0.07);
-      const l = s.get("leaf1"), up = ["A", "B", "C"].filter((q) => s.get(q) > 0);
+      const l = s.get("leaf1"), up = ["A", "B", "C", "strip"].filter((q) => s.get(q) > 0);
       if (l > 0 && l < 1) expect(up).toEqual([]);
       if (l === 1) expect(up.filter((q) => q !== "B")).toEqual([]);
       if (l === 0) expect(up).not.toContain("B");
       if (s.get("A") > 0) expect(s.get("C")).toBe(1);
+      if (s.get("strip") > 0) expect(s.get("A")).toBe(1);
     }
     s.release(); settle(s);
   });
@@ -49,6 +56,11 @@ describe("state", () => {
     expect(s.hold("A")).toBe(true); s.drag(0.7); s.tick(0.1); expect(s.get("A")).toBe(0.7);
     s.release(); settle(s); expect(s.get("A")).toBe(1);
     expect(s.hold("leaf1")).toBe(false);
+  });
+  it("lays the strip down when the section on top is shown lifted", () => {
+    const s = make();
+    s.show("strip", true); settle(s); s.show("A", true); settle(s);
+    expect([s.get("A"), s.get("strip")]).toEqual([1, 0]);
   });
   it("shows a section on the other page", () => {
     const s = make();
@@ -60,18 +72,18 @@ describe("state", () => {
 });
 
 describe("manuscript file", () => {
-  it("accepts the real file and a fourth piece", () => {
-    expect(parseManuscript(raw()).pieces).toHaveLength(3);
-    expect(parseManuscript(withFourthPiece()).pieces).toHaveLength(4);
+  it("accepts the real file and an extra piece", () => {
+    expect(parseManuscript(raw()).pieces).toHaveLength(4);
+    expect(parseManuscript(withExtraPiece()).pieces).toHaveLength(5);
   });
   it("lists every problem at once", () => {
-    const m = raw();
-    m.format = 2; m.pieces[1].attach.to = "leaf9"; m.pieces[2].outline = [[0, 0]]; delete m.pieces[0].label.en;
-    m.about.stages[2].show.highlight = "red";
+    const m = raw(), piece = (id: string) => m.pieces.find((p: any) => p.id === id);
+    m.format = 2; piece("A").attach.to = "leaf9"; piece("B").outline = [[0, 0]]; delete piece("leaf1").label.en; delete piece("strip").today.image;
+    m.about.stages[3].show.highlight = "red";
     let message = "";
     try { parseManuscript(m); } catch (e) { message = (e as Error).message; }
-    for (const part of ["format", "piece A: attach.to", "piece B: outline", "piece leaf1: label", "stage 3 shows an unknown highlight"]) expect(message).toContain(part);
-    expect(message.split("\n")).toHaveLength(6);
+    for (const part of ["format", "piece A: attach.to", "piece B: outline", "piece leaf1: label", "piece strip: today", "stage 4 shows an unknown highlight"]) expect(message).toContain(part);
+    expect(message.split("\n")).toHaveLength(7);
   });
   it.each([null, 3, "x", {}, { pieces: [null] }, { pieces: {}, about: null }, { about: { stages: 4 } }])("rejects %j with a readable error", (m) => {
     expect(() => parseManuscript(m)).toThrow(/^Invalid manuscript file/);

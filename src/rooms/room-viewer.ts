@@ -4,8 +4,9 @@ import { h } from "../ui/dom";
 import "../ui/viewer.css";
 import "./rooms.css";
 import { EVIDENCE_COLOUR, RoomScene } from "./room-scene";
+import { showGallery } from "./gallery";
 import { ROOM_TEXTS } from "./texts";
-import type { Evidence, RoomDef } from "./types";
+import type { Evidence, Photo, RoomDef } from "./types";
 
 /** A room with its controls and explanation. Dispatches "leave" and "languagechange". */
 export class RoomViewer extends EventTarget {
@@ -16,6 +17,7 @@ export class RoomViewer extends EventTarget {
   private hovered: string | null = null;
   private atDesk = false;
   private evidence = false;
+  private rest = 0;
   private failed: string | null = null;
   private stage = h("div", { class: "mv-stage", tabindex: "0", role: "application" });
   private tip = h("p", { class: "mv-tip" });
@@ -46,7 +48,7 @@ export class RoomViewer extends EventTarget {
     await new Promise((r) => setTimeout(r));                // lets the message appear before the room is built
     try {
       await new Promise<void>((done) => {
-        this.scene = new RoomScene(this.def, this.stage, { select: (id) => this.select(id), hover: (id) => { if (id !== this.hovered) { this.hovered = id; this.refresh(); } }, atDesk: (yes) => { this.atDesk = yes; if (yes) this.chosen = "manuscript"; this.refresh(); }, open: () => this.openManuscript() },
+        this.scene = new RoomScene(this.def, this.stage, { select: (id) => this.select(id), hover: (id) => this.hover(id), atDesk: (yes) => { this.atDesk = yes; if (yes) this.chosen = "manuscript"; this.refresh(); }, open: () => this.openManuscript() },
           done, (url) => { this.failed = url; });
       });
       this.message.hidden = !this.failed; if (this.failed) this.message.textContent = this.t.imageError + this.failed.split("/").pop();
@@ -54,7 +56,20 @@ export class RoomViewer extends EventTarget {
     } catch (e) { console.error(e); this.message.textContent = this.t.error; throw e; }
   }
 
-  select(id: string): void { this.chosen = id; this.refresh(); }
+  /** Names what the pointer is on. If it rests there, the box below follows; passing over things on the way to the box does not change it. */
+  private hover(id: string | null): void {
+    clearTimeout(this.rest);
+    if (id && id !== this.chosen && this.scene && !this.scene.isShell(id)) this.rest = window.setTimeout(() => this.select(id), 350);
+    if (id !== this.hovered) { this.hovered = id; this.refresh(); }
+  }
+  select(id: string): void { clearTimeout(this.rest); if (id !== this.chosen) { this.chosen = id; this.refresh(); } }
+  private photos(): Photo[] { const thing = this.chosen && this.scene?.room.things.get(this.chosen)?.thing; return thing ? this.def.photos?.(thing) ?? [] : []; }
+  /** Opens the photographs of the chosen thing. */
+  showPhotos(): void {
+    const photos = this.photos(), thing = this.scene?.room.things.get(this.chosen ?? "")?.thing;
+    if (thing && photos.length) showGallery(this.root, this.say(thing.label), photos, this.lang, this.t.photoCredit);
+  }
+  showSource(): void { showGallery(this.root, `${this.t.sources}: ${this.say(this.def.title)}`, this.def.pictures.photos, this.lang, this.say(this.def.pictures.credit)); }
   /** Selects a thing and walks over to it. */
   visit(id: string): void { this.select(id); this.scene?.lookAt(id); }
   setEvidence(on: boolean): void { this.evidence = on; this.scene?.setEvidence(on); this.refresh(); }
@@ -73,7 +88,7 @@ export class RoomViewer extends EventTarget {
     if (this.manuscript.language !== this.lang) this.manuscript.setLanguage(this.lang);
     this.manuscript.open();
   }
-  dispose(): void { this.manuscript?.dispose(); this.scene?.dispose(); this.root.remove(); this.overlay.remove(); }
+  dispose(): void { clearTimeout(this.rest); this.manuscript?.dispose(); this.scene?.dispose(); this.root.remove(); this.overlay.remove(); }
 
   private button(key: string, text: string, action: () => void, extra: Record<string, string> = {}): HTMLButtonElement {
     const b = h("button", { type: "button", ...extra, "data-action": key, onclick: action }, text); this.buttons.set(key, b); return b;
@@ -84,21 +99,23 @@ export class RoomViewer extends EventTarget {
     this.root.lang = this.lang; this.root.setAttribute("aria-label", this.say(def.title)); this.stage.setAttribute("aria-label", t.viewLabel); this.buttons.clear();
     this.bar.replaceChildren(
       h("div", { class: "mv-group" }, this.button("desk", t.toDesk, () => scene.goToDesk(), { class: "rv-main" }), this.button("open", t.openMs, () => this.openManuscript())),
-      h("div", { class: "mv-group" }, this.button("source", this.say(def.source.label), () => scene.jump(def.source)), this.button("start", t.start, () => scene.jump(def.start)), this.button("evidence", t.evidence, () => this.setEvidence(!this.evidence), { class: "mv-toggle" })),
+      h("div", { class: "mv-group" }, this.button("pictures", t.source1, () => this.showSource()), this.button("source", this.say(def.source.label), () => scene.jump(def.source)), this.button("start", t.start, () => scene.jump(def.start)), this.button("evidence", t.evidence, () => this.setEvidence(!this.evidence), { class: "mv-toggle" })),
       h("div", { class: "mv-group" }, this.button("all", t.all, () => this.dispatchEvent(new Event("leave"))), this.button("language", ROOM_TEXTS[other].language, () => this.setLanguage(other), { lang: other })));
     const kinds: Evidence[] = ["source", "guess", "added"];
     this.legend.replaceChildren(...kinds.map((k) => { const dot = h("span", { class: "rv-dot" }); dot.style.background = EVIDENCE_COLOUR[k]; return h("li", {}, dot, t[k]); }));
     this.panel.replaceChildren(
       h("h1", {}, this.say(def.title)), h("p", { class: "mv-shelfmark" }, this.say(def.place)), ...all(def.intro),
+      ...(def.pictures.shown ? [h("h2", {}, t.sources), h("button", { type: "button", class: "rv-thumbs", "aria-label": t.source1, onclick: () => this.showSource() }, ...def.pictures.photos.map((p) => h("img", { src: p.src, alt: "" })))] : []), ...(def.pictures.shown ? all(def.sources) : []),
       h("h2", {}, t.things), h("p", {}, t.seeThing),
       h("ul", { class: "rv-things" }, ...[...scene.room.things.values()].map(({ thing }) => h("li", {}, this.button(`thing:${thing.id}`, this.say(thing.label), () => this.visit(thing.id)), ...(thing.evidence === "source" ? [] : [h("span", { class: "rv-mark" }, t[thing.evidence])])))),
-      h("h2", {}, t.sources), ...all(def.sources));
+      ...(def.pictures.shown ? [] : [h("h2", {}, t.sources), ...all(def.sources)]));
     this.refresh();
   }
   private refresh(): void {
     const { t, scene } = this; if (!scene || !this.buttons.size) return;
     const thing = this.chosen ? scene.room.things.get(this.chosen)?.thing : null, over = this.hovered ? scene.room.things.get(this.hovered)?.thing : null;
-    this.card.replaceChildren(...(thing ? [h("strong", {}, this.say(thing.label)), h("span", { class: "rv-mark" }, t[thing.evidence]), ...(thing.note ? [h("p", {}, this.say(thing.note))] : [])] : [h("p", {}, this.say(this.def.place))]));
+    const box = thing ? [h("strong", {}, this.say(thing.label)), h("span", { class: "rv-mark" }, t[thing.evidence]), ...(thing.note ? [h("span", { class: "rv-note" }, this.say(thing.note))] : [])] : [h("span", { class: "rv-note" }, this.say(this.def.place))], count = this.photos().length;
+    this.card.replaceChildren(...(count ? [this.button("photos", "", () => this.showPhotos())] : box)); if (count) this.buttons.get("photos")!.append(...box, h("span", { class: "rv-photos" }, t.photos(count)));
     this.tip.hidden = false; this.tip.textContent = over ? this.say(over.label) : this.atDesk ? t.atDesk : t.hint;
     this.legend.hidden = !this.evidence;
     this.buttons.get("evidence")!.setAttribute("aria-pressed", String(this.evidence));

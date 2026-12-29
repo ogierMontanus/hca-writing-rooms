@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { chair, cloth, Kit, lace, M, painted, plain, wood, type Room } from "./kit";
+import { photosOf, roomPhotos } from "./nyhavn-photos";
 import type { P3, RoomDef } from "./types";
 
 /*
@@ -176,8 +177,8 @@ function bust(m: THREE.Material, h: number): Kit {
 
 function furniture(room: Room): void {
   room.place("desk", "Skrivebord i nøddetræ", "Walnut desk", "source", desk(), { at: [W - .4, 0, .78], turn: RIGHT, solid: true, note: [
-    "HCA/XIII-10, 86 × 131 × 67 cm. Gave til H.C. Andersen fra Fru Melchior og Fru Henriques den 2. april. Året er 1867 på siden om Nyhavnsstuen, men 1872 på museets genstandsside.",
-    "HCA/XIII-10, 86 × 131 × 67 cm. A gift to Andersen from Mrs Melchior and Mrs Henriques on 2 April. The year is 1867 on the page about the Nyhavn room, but 1872 on the museum's object page."] });
+    "HCA/XIII-10, 86 × 131 × 67 cm. Gave til H.C. Andersen fra Fru Melchior og Fru Henriques den 2. april 1867.",
+    "HCA/XIII-10, 86 × 131 × 67 cm. A gift to Andersen from Mrs Melchior and Mrs Henriques on 2 April 1867."] });
   room.place("deskchair", "Skrivebordsstol", "Desk chair", "source", chair(mahogany, cloth("#5b2230"), "klismos", .86), { at: [W - 1.12, 0, .85], turn: 1.35, solid: true, note: ["HCA/XIII-11. Fødselsdagsgave fra Dorothea Melchior, 1868.", "HCA/XIII-11. Birthday present from Dorothea Melchior, 1868."] });
   const on = (id: string, da: string, en: string, k: Kit, at: P3, turn: number, no: string) => room.place(id, da, en, "source", k, { at, turn, note: [no, no] });
   const T = .749;
@@ -292,6 +293,8 @@ export const nyhavn: RoomDef = {
     { da: "Billeder og bøger er kun antydet. Rummets mål er beregnet ud fra skrivebordet, som er 131 cm bredt.", en: "Pictures and books are only suggested. The size of the room is calculated from the desk, which is 131 cm wide." },
   ],
   sources: [{ da: "Museum Odense, HCA X, ”Nyhavnsstuen”, og museets genstandssider for HCA/XIII-10 og XIII-85.", en: "Museum Odense, HCA X, “Nyhavnsstuen”, and the museum's object pages for HCA/XIII-10 and XIII-85." }],
+  pictures: { photos: roomPhotos, shown: false, credit: { da: "Fotos: Museum Odense. Billederne hentes fra museets egen server.", en: "Photos: Museum Odense. The pictures are loaded from the museum's own server." } },
+  photos: (thing) => photosOf(thing.id, thing.label),
   size: { w: W, l: L, h: H },
   start: { at: [2.55, 1.62, 5.3], look: [2.15, 1.25, .4] },
   source: { at: [1.97, 1.2, 5.85], look: [1.97, 1.2, 0], fov: 73, label: { da: "Som museets foto", en: "As in the museum's photo" } },

@@ -12,19 +12,32 @@ const W = 3.42, L = 6.1, H = 2.92, CORNICE = 2.7, EYE: P3 = [1.07, 1.73, 5.81];
 const N0 = .62, N1 = 2.72, DEEP = .48, HEAD = 2.48;      // the bay with the windows
 const RIGHT = -Math.PI / 2, LEFT = Math.PI / 2;
 
-const mahogany = wood("#4d2114"), dark = wood("#301610"), trim = plain("#e4dfd2", .65), panel = plain("#7f7b68", .75);
-const paper = new THREE.MeshStandardMaterial({ roughness: .95, map: painted(512, 512, (c, r) => { c.fillStyle = "#a9ac94"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { c.fillStyle = r() > .5 ? "rgba(255,255,240,.06)" : "rgba(50,55,35,.06)"; c.fillRect(r() * 512, r() * 512, 1 + r() * 3, 1 + r() * 3); } }, [2, 2]) });
-const deep = cloth("#6b3036", "damask", 2);
+const mahogany = wood("#4d2114"), dark = wood("#301610"), trim = plain("#e4dfd2", .65), panel = plain("#5c594d", .75), pale = wood("#b3a48c"), top = wood("#94816a");
+const wallpaper = (ground: string) => new THREE.MeshStandardMaterial({ roughness: .95, map: painted(512, 512, (c, r) => { c.fillStyle = ground; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { c.fillStyle = r() > .5 ? "rgba(255,255,240,.06)" : "rgba(50,55,35,.06)"; c.fillRect(r() * 512, r() * 512, 1, 4 + r() * 9); } }, [2, 2]) });
+// The woodcut has the wall with the desk in the light and the other two in shade
+const paper = wallpaper("#8b8d7a"), light = wallpaper("#b4b7a0");
+const deep = cloth("#84524f", "damask", 2);
 
 function shell(room: Room): void {
   const k = new Kit(), t = .15;
-  k.box(t, H, L, paper, [-t / 2, H / 2, L / 2], [0, 0, 0], 0); k.box(t, H, L, paper, [W + t / 2, H / 2, L / 2], [0, 0, 0], 0);
+  k.box(t, H, L, paper, [-t / 2, H / 2, L / 2], [0, 0, 0], 0); k.box(t, H, L, light, [W + t / 2, H / 2, L / 2], [0, 0, 0], 0);
   k.box(N0, H, t, paper, [N0 / 2, H / 2, -t / 2], [0, 0, 0], 0); k.box(W - N1, H, t, paper, [(W + N1) / 2, H / 2, -t / 2], [0, 0, 0], 0);
   k.box(N1 - N0, H - HEAD, t, paper, [(N0 + N1) / 2, (H + HEAD) / 2, -t / 2], [0, 0, 0], 0);
   k.box(W, .14, .03, trim, [W / 2, .07, 0], [0, 0, 0], .004).visible = false;
   for (const [a, b] of [[0, N0], [N1, W]] as const) k.box(b - a, .16, .03, panel, [(a + b) / 2, .08, .012]);
   for (const x of [0, W]) k.box(.03, .16, L, panel, [x, .08, L / 2]);
-  room.place("walls", "Vægge", "Walls", "source", k, { note: ["Højde og bredde er beregnet ud fra træsnittets perspektiv. Farven er skønnet; træsnittet er sort-hvidt.", "Height and width are calculated from the perspective of the woodcut. The colour is conjecture; the woodcut is black and white."] });
+  room.place("walls", "Vægge", "Walls", "source", k, { note: ["Højde og bredde er beregnet ud fra træsnittets perspektiv. Rummet er holdt i gråt som træsnittet.", "Height and width are calculated from the perspective of the woodcut. The room is kept in grey like the woodcut."] });
+
+  // Bright field on the walls to the left of the window
+  const ray = (w: number, h: number, shape: [number, number][], bars: [number, number, number, number][]) => new THREE.MeshBasicMaterial({ color: "#f3efe4", transparent: true, depthWrite: false, opacity: .62, alphaMap: painted(256, 256, (g) => {
+    g.fillStyle = "#000"; g.fillRect(0, 0, 256, 256); const P = ([x, y]: [number, number]) => [x / w * 256, (1 - y / h) * 256] as const;
+    g.filter = "blur(3px)"; g.fillStyle = "#fff"; g.beginPath(); for (const q of shape) g.lineTo(...P(q)); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.55)"; g.lineWidth = 7; for (const [x0, y0, x1, y1] of bars) { g.beginPath(); g.moveTo(...P([x0, y0])); g.lineTo(...P([x1, y1])); g.stroke(); } g.filter = "none";
+  }) });
+  const sunny = new Kit(), pane = (w: number, h: number, m: THREE.Material, at: P3, turn: number) => { const q = sunny.add(new THREE.PlaneGeometry(w, h), m, at, [0, turn, 0]); q.castShadow = q.receiveShadow = false; };
+  pane(N0, 1.9, ray(N0, 1.9, [[N0, 1.8], [0, 1.26], [0, .3], [N0, 1]], [[0, .62], [0, .92]].map(([, y]) => [0, y! - .1, N0, y! + .44])), [N0 / 2, 1.15, .004], 0);
+  pane(2, 1.4, ray(2, 1.4, [[2, 1.26], [.15, .86], [.15, 0], [2, 0]], [[2, .82, .2, .42], [2, .52, .2, .12]]), [.004, 1.15 - .25, 1], LEFT);
+  room.place("sunlight", "Solstråler på væggen", "Sunbeams on the wall", "source", sunny);
 
   const c = new Kit(), frieze = new THREE.MeshStandardMaterial({ roughness: .9, map: painted(512, 64, (g, r) => { g.fillStyle = "#cfc9b4"; g.fillRect(0, 0, 512, 64); g.strokeStyle = "#8f8a70"; g.lineWidth = 3; g.beginPath(); for (let x = 0; x <= 512; x += 4) g.lineTo(x, 32 + Math.sin(x * .0982) * 11); g.stroke(); for (let x = 8; x < 512; x += 16) { const y = 32 + Math.sin(x * .0982) * 11, s = x % 32 ? 1 : -1; g.fillStyle = r() > .5 ? "#8c8b68" : "#a19c79"; g.beginPath(); g.ellipse(x, y + s * 11, 9, 5, s * .8, 0, 7); g.fill(); } }, [3, 1]) });
   k.g.updateMatrixWorld();
@@ -56,7 +69,7 @@ function shell(room: Room): void {
   const rail = plain("#e8e4d8", .5); b.box(.9, .03, .03, rail, [1.655, .96, z - .5]); b.box(.9, .02, .02, rail, [1.655, .12, z - .5]); for (let i = 0; i < 6; i++) { const x = 1.28 + i * .15; b.tube([[x - .06, .9, z - .5], [x, .82, z - .5], [x + .045, .72, z - .5], [x, .64, z - .5], [x - .04, .56, z - .5], [x, .44, z - .5], [x + .05, .3, z - .5], [x, .14, z - .5]], .006, rail); b.cyl(.006, .006, .84, rail, [x + .075, .54, z - .5]); } b.box(1.3, .1, .6, plain("#8d8778"), [1.655, -.06, z - .32]);
   room.place("windows", "Altandør og vinduer", "Balcony door and windows", "source", b);
 
-  const cur = new Kit(), l = lace(); cur.box(2.18, .13, .16, mahogany, [1.633, 2.45, .1]); cur.box(2.24, .03, .19, mahogany, [1.633, 2.53, .1]);
+  const cur = new Kit(), l = lace(), valance = plain("#8f8572", .7); cur.box(2.18, .13, .16, valance, [1.633, 2.45, .1]); cur.box(2.24, .03, .19, valance, [1.633, 2.53, .1]);
   for (const [x, w, d] of [[.86, .72, .42], [1.65, .92, .46], [2.42, .74, .42]] as const) {
     const g = new THREE.PlaneGeometry(w, 1, 40, 16), p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) { const u = p.getX(i) / w * 2, v = .5 - p.getY(i); p.setXYZ(i, p.getX(i), -v * (.12 + d * (1 - u * u)), .012 * Math.sin(v * 22 + u * u * 5)); } g.computeVertexNormals(); cur.add(g, l, [x, 2.4, .1]).castShadow = false;
   }
@@ -83,7 +96,7 @@ function furniture(room: Room): void {
   room.place("rug", "Tæppe", "Rug", "source", rug);
 
   // Round table with cloth
-  const t = new Kit(), border = painted(1024, 256, (g, r) => { g.fillStyle = "#3f2b3a"; g.fillRect(0, 0, 1024, 256); for (let i = 0; i < 34; i++) { const x = i * 30 + 15, y = 205 + Math.sin(i * 1.7) * 14; for (let k = 0; k < 7; k++) { g.fillStyle = ["#b98f80", "#8d9b70", "#c9ab74"][i % 3]!; g.beginPath(); g.ellipse(x + Math.cos(k * .9) * 11, y + Math.sin(k * .9) * 11, 7, 4, k * .9, 0, 7); g.fill(); } } g.fillStyle = "rgba(255,255,255,.03)"; for (let i = 0; i < 2000; i++) g.fillRect(r() * 1024, r() * 256, 3, 1); g.strokeStyle = "#a98c5c"; g.lineWidth = 3; g.strokeRect(-9, 172, 1042, 1); g.strokeRect(-9, 244, 1042, 1); });
+  const t = new Kit(), border = painted(1024, 256, (g, r) => { g.fillStyle = "#3f2b3a"; g.fillRect(0, 0, 1024, 256); for (let i = 0; i < 34; i++) { const x = i * 30 + 15, y = 205 + Math.sin(i * 1.7) * 14; for (let k = 0; k < 7; k++) { g.fillStyle = ["#7d6266", "#67705a", "#85735a"][i % 3]!; g.beginPath(); g.ellipse(x + Math.cos(k * .9) * 11, y + Math.sin(k * .9) * 11, 7, 4, k * .9, 0, 7); g.fill(); } } g.fillStyle = "rgba(255,255,255,.03)"; for (let i = 0; i < 2000; i++) g.fillRect(r() * 1024, r() * 256, 3, 1); g.strokeStyle = "#75634c"; g.lineWidth = 3; g.strokeRect(-9, 172, 1042, 1); g.strokeRect(-9, 244, 1042, 1); });
   const R = .5, TH = .8, g = new THREE.CylinderGeometry(1, 1, 1, 160, 24, true), p = g.getAttribute("position");
   for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), v = .5 - p.getY(i), corner = Math.abs(Math.sin(2 * a)) ** 4, rr = R + v * (.05 + .035 * Math.sin(a * 11) * v + .2 * corner * v); p.setXYZ(i, Math.cos(a) * rr, -v * (.43 + .24 * corner), Math.sin(a) * rr); }
   g.computeVertexNormals(); t.add(g, new THREE.MeshStandardMaterial({ map: border, roughness: .95, side: THREE.DoubleSide }), [0, TH, 0]);
@@ -108,7 +121,7 @@ function furniture(room: Room): void {
   room.place("oval", "Oval ramme", "Oval frame", "source", mi, { at: [.006, 1.86, 1.72], turn: LEFT, note: ["Billede eller spejl; træsnittet viser kun kanten.", "A picture or a mirror; the woodcut shows only its edge."] });
 
   // Desk on the right wall
-  const d = new Kit(), dw = 1.27, dd = .54, y0 = .75; d.box(dw, .028, dd, mahogany, [0, y0 - .014, 0]); d.box(dw - .08, .12, dd - .06, mahogany, [0, y0 - .088, 0]); for (const x of [-1, 1]) { for (const z of [-1, 1]) d.leg(y0 - .15, .036, mahogany, [x * (dw / 2 - .07), 0, z * (dd / 2 - .06)]); d.plate([[-dd / 2, 0], [dd / 2 - .06, 0], [dd / 2 - .1, .035], [0, .05], [-dd / 2, .055]], .014, mahogany, [x * (dw / 2 - .01), y0, 0], [0, -1.571, 0], false, .001); } d.box(.4, .075, .012, mahogany, [0, y0 - .088, dd / 2 - .026]);
+  const d = new Kit(), dw = 1.27, dd = .54, y0 = .75; d.box(dw, .028, dd, top, [0, y0 - .014, 0]); d.box(dw - .08, .12, dd - .06, mahogany, [0, y0 - .088, 0]); for (const x of [-1, 1]) { for (const z of [-1, 1]) d.leg(y0 - .15, .036, mahogany, [x * (dw / 2 - .07), 0, z * (dd / 2 - .06)]); d.plate([[-dd / 2, 0], [dd / 2 - .06, 0], [dd / 2 - .1, .035], [0, .05], [-dd / 2, .055]], .014, mahogany, [x * (dw / 2 - .01), y0, 0], [0, -1.571, 0], false, .001); } d.box(.4, .075, .012, mahogany, [0, y0 - .088, dd / 2 - .026]);
   const DX = W - .29, DZ = 1.4;
   room.place("desk", "Skrivebord", "Desk", "source", d, { at: [DX, 0, DZ], turn: RIGHT, solid: true, note: ["Bordet er sat til 75 cm i højden og er målestok for hele rummet.", "The desk is set to a height of 75 cm and gives the scale for the whole room."] });
   const bo = new Kit(); bo.books(.74, .22, .15, [-.56, 0, 0], room.rnd); bo.box(.2, .19, .17, plain("#2e2620", .6), [.5, .095, .01]);
@@ -117,7 +130,7 @@ function furniture(room: Room): void {
   room.place("folder", "Skrivemappe og hæfte", "Writing case and notebook", "source", wr, { at: [W - .3, y0 + .001, DZ - .26], turn: RIGHT });
   const fl = new Kit(); fl.turned([[0, 0], [.03, 0], [.008, .02], [.008, .05], [.026, .1], [.034, .19], [.031, .19], [.006, .06]], M.glass, [0, 0, 0]); fl.foliage([.06, .05, .06], 60, .05, M.leaf, [0, .23, 0], room.rnd); for (const q of [[-.03, .26, 0], [.04, .27, .01], [0, .29, -.03]] as P3[]) for (let i = 0; i < 3; i++) fl.ball(.03 - i * .006, plain(i ? "#e8c4ba" : "#d79f96", .8), [q[0], q[1] + i * .008, q[2]], [1, .7, 1]);
   room.place("roses", "Roser i glas", "Roses in a glass", "source", fl, { at: [W - .2, y0, DZ + .33] });
-  room.place("inkset", "Blækhus og stålpen", "Inkwell and steel pen", "added", inkSet(), { at: [DX - .05, y0 + .001, DZ + .43], turn: RIGHT, note: ["HCA/XIII-25, Museum Odense. Sættet er kendt fra omslaget til ”H.C. Andersen ved skrivebordet” (2025), hvor pen og blækhus er en collage. Det ses ikke på træsnittet. Målene er skønnet. Indtil midten af 1860’erne lader Andersen til at have foretrukket fjerpen.", "HCA/XIII-25, Museum Odense. The set is known from the cover of “H.C. Andersen ved skrivebordet” (2025), which is a collage. It is not in the woodcut. The sizes are estimated. Until the mid-1860s Andersen seems to have preferred a quill."] });
+  room.place("inkset", "Blækhus og stålpen", "Inkwell and steel pen", "added", inkSet(), { at: [DX - .05, y0 + .001, DZ + .43], turn: RIGHT, note: ["HCA/XIII-25, 10 cm højt, bakken 22 cm i diameter. Givet til museet i 1906 af Harriet og Louise Melchior. Sættet ses ikke på træsnittet. Indtil midten af 1860’erne lader Andersen til at have foretrukket fjerpen.", "HCA/XIII-25, 10 cm high, the dish 22 cm across. Given to the museum in 1906 by Harriet and Louise Melchior. The set is not in the woodcut. Until the mid-1860s Andersen seems to have preferred a quill."] });
   room.place("chair1", "Stol ved skrivebordet", "Chair at the desk", "source", chair(mahogany, deep, "slat", .93), { at: [2.92, 0, 1.6], turn: LEFT, solid: true, note: ["Træsnittet viser ingen tværstykker i ryggen; de er tilføjet, for at stolen kan hænge sammen.", "The woodcut shows no rails in the back; they are added so that the chair holds together."] });
   room.place("chair2", "Stol", "Chair", "source", chair(mahogany, deep, "slat", .93), { at: [3.13, 0, 2.33], turn: RIGHT, solid: true, note: ["Kun sæde og forben ses på træsnittet.", "Only the seat and front legs are visible in the woodcut."] });
   const n = new Kit(), stripe = cloth("#7e3f3b", "stripe", 1); for (const z of [-.23, .23]) for (const q of [-1, 1]) n.tube([[q * .13, 0, z], [0, .36, z], [-q * .13, .7, z]], .01, mahogany); for (const x of [-.13, .13]) n.cyl(.012, .012, .54, mahogany, [x, .7, 0], [1.571, 0, 0]);
@@ -136,12 +149,37 @@ function furniture(room: Room): void {
   room.place("sillplants", "Blomster i vinduerne", "Flowers in the windows", "source", sp);
 
   // Right wall
-  const fr = new Kit(); fr.picture(.46, .6, M.gold, { bar: .06, tone: ["#5a4f44", "#4a4038"], art: (c) => { c.filter = "blur(3px)"; c.fillStyle = "#6d5f50"; c.fillRect(0, 0, 256, 120); c.fillStyle = "#2f2923"; c.beginPath(); c.moveTo(40, 256); c.quadraticCurveTo(50, 150, 128, 146); c.quadraticCurveTo(206, 150, 216, 256); c.fill(); c.fillStyle = "#b99f84"; c.beginPath(); c.ellipse(128, 100, 26, 36, 0, 0, 7); c.fill(); c.fillStyle = "#4a3a2c"; c.beginPath(); c.ellipse(128, 76, 32, 24, 0, 3.1, 6.3); c.fill(); c.fillStyle = "#d9d0bf"; c.fillRect(116, 138, 24, 26); c.filter = "none"; } }); for (const x of [-.22, .22]) for (const yy of [-.29, .29]) fr.ball(.05, M.gold, [x, yy, .022], [1.1, 1.1, .4]);
+  const fr = new Kit(); fr.picture(.46, .6, pale, { bar: .06, tone: ["#5a4f44", "#4a4038"], art: (c) => { c.filter = "blur(3px)"; c.fillStyle = "#6d5f50"; c.fillRect(0, 0, 256, 120); c.fillStyle = "#2f2923"; c.beginPath(); c.moveTo(40, 256); c.quadraticCurveTo(50, 150, 128, 146); c.quadraticCurveTo(206, 150, 216, 256); c.fill(); c.fillStyle = "#b99f84"; c.beginPath(); c.ellipse(128, 100, 26, 36, 0, 0, 7); c.fill(); c.fillStyle = "#4a3a2c"; c.beginPath(); c.ellipse(128, 76, 32, 24, 0, 3.1, 6.3); c.fill(); c.fillStyle = "#d9d0bf"; c.fillRect(116, 138, 24, 26); c.filter = "none"; } }); for (const x of [-.22, .22]) for (const yy of [-.29, .29]) fr.ball(.05, pale, [x, yy, .022], [1.1, 1.1, .4]);
   room.place("portrait", "Portræt i udskåret ramme", "Portrait in carved frame", "source", fr, { at: [W - .006, 1.8, .6], turn: RIGHT, note: ["Den portrætterede er ikke bestemt.", "The sitter has not been identified."] });
-  const sh = new Kit(); sh.box(.56, .022, .17, mahogany, [0, 0, .085]); sh.box(.5, .02, .14, mahogany, [0, -.09, .07]); for (const x of [-.2, .2]) sh.plate([[0, 0], [.14, 0], [.1, -.05], [.06, -.12], [0, -.15]], .018, mahogany, [x, 0, 0], [0, -1.571, 0]); sh.box(.52, .1, .012, mahogany, [0, .06, .008]); for (let i = 0; i < 8; i++) { const x = -.22 + i * .063, h = .05 + (i * 37 % 5) * .012; sh.turned([[0, 0], [.018, 0], [.01, h * .4], [.016, h * .7], [0, h]], i % 3 ? M.white : M.clay, [x, .011, .09], 14); }
+  const sh = new Kit(); sh.box(.56, .022, .17, pale, [0, 0, .085]); sh.box(.5, .02, .14, pale, [0, -.09, .07]); for (const x of [-.2, .2]) sh.plate([[0, 0], [.14, 0], [.1, -.05], [.06, -.12], [0, -.15]], .018, pale, [x, 0, 0], [0, -1.571, 0]); sh.box(.52, .1, .012, pale, [0, .06, .008]); for (let i = 0; i < 8; i++) { const x = -.22 + i * .063, h = .05 + (i * 37 % 5) * .012; sh.turned([[0, 0], [.018, 0], [.01, h * .4], [.016, h * .7], [0, h]], i % 3 ? M.white : M.clay, [x, .011, .09], 14); }
   room.place("shelf", "Hylde med småfigurer", "Shelf with small figures", "source", sh, { at: [W - .004, 1.73, 1.66], turn: RIGHT });
-  const ne = new Kit(); ne.ball(.1, plain("#c7b288", .9), [0, 0, 0], [.85, 1.12, .85]); for (let i = 0; i < 8; i++) { const q = i * .785; for (const e of [-1, 1]) ne.tube([[0, .115, 0], [Math.cos(q + e * .4) * .075, .06, Math.sin(q + e * .4) * .075], [Math.cos(q + e * .9) * .088, -.02, Math.sin(q + e * .9) * .088], [0, -.115, 0]], .0025, plain("#6e5a3a")); } ne.cyl(.0015, .0015, .28, plain("#6e5a3a"), [0, .25, 0]); ne.box(.05, .02, .02, dark, [0, -.125, 0]); for (const x of [-.012, .012]) ne.box(.018, .3, .003, cloth("#7e3f3b"), [x, -.27, 0], [0, 0, x * 4], 0);
-  room.place("net", "Ophængt genstand i net", "Hanging object in a net", "source", ne, { at: [W - .12, 1.33, 1.72], note: ["Træsnittet viser en ægformet genstand i net med bånd. Hvad den er, vides ikke.", "The woodcut shows an egg-shaped object in a net with ribbons. What it is, is not known."] });
+  room.place("shell", "Skildpaddeskjold", "Turtle shell", "source", turtle(), { at: [W - .13, 1.33, 1.72], turn: RIGHT + .5, note: ["Hænger i en snor under hylden, med bånd forneden.", "Hangs on a string under the shelf, with ribbons below."] });
+}
+
+/** Domed shell hanging with its back towards the room, about 17 × 23 cm. */
+function turtle(): Kit {
+  const k = new Kit(), draw = (ground: string, seam: string) => painted(512, 512, (c, r) => {
+    c.fillStyle = ground; c.fillRect(0, 0, 512, 512); c.strokeStyle = seam; c.lineJoin = "round";
+    const plate = (p: [number, number][]) => {
+      // Growth rings: the outline again and again, smaller each time
+      const x = p.reduce((n, q) => n + q[0], 0) / p.length, y = p.reduce((n, q) => n + q[1], 0) / p.length;
+      for (let s = 1; s > .25; s -= .17) { c.lineWidth = s === 1 ? 9 : 2; c.globalAlpha = s === 1 ? 1 : .45; c.beginPath(); for (const q of p) c.lineTo(x + (q[0] - x) * s + r() * 2, y + (q[1] - y) * s + r() * 2); c.closePath(); c.stroke(); } c.globalAlpha = 1;
+    };
+    const Y = [58, 140, 222, 304, 386, 456];
+    for (let i = 0; i < 5; i++) { const a = Y[i]!, b = Y[i + 1]!, m = (a + b) / 2; plate([[206, a], [306, a], [338, m], [306, b], [206, b], [174, m]]); }
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { const a = (Y[i]! + Y[i + 1]!) / 2, b = (Y[i + 1]! + Y[i + 2]!) / 2, m = Y[i + 1]!, x = (v: number) => 256 + s * v; plate([[x(82), a], [x(50), m], [x(82), b], [x(196 - Math.abs(b - 256) * .22), b + (b - 256) * .06], [x(196 - Math.abs(a - 256) * .22), a + (a - 256) * .06]]); }
+    c.lineWidth = 6; for (let i = 0; i < 24; i++) { const q = i * .2618 + .13; c.beginPath(); c.moveTo(256 + Math.cos(q) * 208, 256 + Math.sin(q) * 214); c.lineTo(256 + Math.cos(q) * 256, 256 + Math.sin(q) * 256); c.stroke(); }
+  });
+  const g = new THREE.SphereGeometry(1, 48, 24, 0, Math.PI), p = g.getAttribute("position"), uv = g.getAttribute("uv");
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv.setXY(i, .5 + x / 2, .5 + y / 2); p.setXYZ(i, x * .096 * (1 - y * .07), y * .115, Math.pow(z, .8) * .085); }
+  g.computeVertexNormals();
+  const bump = draw("#ffffff", "#000000"); bump.colorSpace = THREE.NoColorSpace;
+  k.add(g, new THREE.MeshStandardMaterial({ map: draw("#b59a68", "#5d4526"), bumpMap: bump, bumpScale: 1.2, roughness: .5 }));
+  k.add(new THREE.CircleGeometry(1, 40), plain("#a48a5c", .7), [0, 0, 0], [0, Math.PI, 0]).scale.set(.094, .113, 1);
+  const cord = plain("#6e5a3a"); k.cyl(.0015, .0015, .31, cord, [0, .265, .02]); for (const x of [-1, 1]) k.tube([[x * .088, .07, .01], [x * .05, .112, .02], [0, .125, .02]], .0025, cord);
+  for (const x of [-1, 1]) k.ball(.013, dark, [x * .092, .068, .008], [1, 1.2, .8]);
+  k.box(.055, .02, .02, dark, [0, -.12, .012]); for (const x of [-.012, .012]) k.box(.018, .3, .003, cloth("#7e3f3b"), [x, -.265, .012], [0, 0, x * 4], 0);
+  return k;
 }
 
 export const rolighed: RoomDef = {
@@ -150,9 +188,15 @@ export const rolighed: RoomDef = {
   place: { da: "Dagligstuen på landstedet Rolighed, Østerbro", en: "The sitting room at the country house Rolighed, Østerbro, Copenhagen" },
   intro: [
     { da: "Stuen findes ikke længere. Den er bygget efter træsnittet ”H.C. Andersen i sin Dagligstue paa ’Rolighed’” fra 1875. H.C. Andersen var gæst hos familien Melchior på Rolighed og døde her den 4. august 1875. I 1867 skrev han blandt andet ”De smaa Grønne” på stedet.", en: "The room no longer exists. It is modelled on the woodcut “H.C. Andersen i sin Dagligstue paa ‘Rolighed’” from 1875. Andersen was a guest of the Melchior family at Rolighed and died there on 4 August 1875. In 1867 he wrote “De smaa Grønne”, among other works, at the house." },
-    { da: "Træsnittet er sort-hvidt og viser stuen fra ét sted. Farver, mål, bagvæg og alt, hvad der er skjult, er derfor skønnet.", en: "The woodcut is black and white and shows the room from one spot. Colours, measurements, the rear wall and everything hidden are therefore conjecture." },
+    { da: "Rummet er gråt som træsnittet; stuens farver kendes ikke. Kun det tilføjede har farver: manuskriptet, blækhuset og pennen. Træsnittet viser stuen fra ét sted, så mål, bagvæg og alt, hvad der er skjult, er skønnet.", en: "The room is grey like the woodcut; its real colours are not known. Only what was added has colour: the manuscript, the inkwell and the pen. The woodcut shows the room from one spot, so measurements, the rear wall and everything hidden are conjecture." },
   ],
-  sources: [{ da: "Illustreret Tidende, 15. august 1875, formentlig tegnet af Knud Gamborg (Museum Odense, HCA/1969/204).", en: "Illustreret Tidende, 15 August 1875, probably drawn by Knud Gamborg (Museum Odense, HCA/1969/204)." }],
+  sources: [{ da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Stuen er formentlig tegnet af Knud Gamborg (Museum Odense, HCA/1969/204).", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The room was probably drawn by Knud Gamborg (Museum Odense, HCA/1969/204)." }],
+  pictures: { shown: true, credit: { da: "Illustreret Tidende nr. 829, 15. august 1875, s. 442. Stuen: Museum Odense, HCA/1969/204.", en: "Illustreret Tidende no. 829, 15 August 1875, p. 442. The room: Museum Odense, HCA/1969/204." }, photos: [
+    { src: "rooms/rolighed-1875-stuen.jpg", title: { da: "”H.C. Andersen i sin Dagligstue paa ’Rolighed’”", en: "“H.C. Andersen in his sitting room at Rolighed”" }, no: "HCA/1969/204", link: "https://samlinger.museumodense.dk/HCA/1969/204" },
+    { src: "rooms/rolighed-1875-huset.jpg", title: { da: "”Grosserer M.G. Melchiors Landsted ’Rolighed’, i hvilket H.C. Andersen døde den 4de August 1875”", en: "“The merchant M.G. Melchior's country house Rolighed, in which H.C. Andersen died on 4 August 1875”" } },
+  ] },
+  photos: (thing) => thing.id === "inkset" ? [{ src: "https://images.obm.dk/40389_download.jpg?height=900", title: thing.label, no: "HCA/XIII-25", link: "https://samlinger.museumodense.dk/HCA/XIII-25" }] : [],
+  grey: true,
   size: { w: W, l: L, h: H },
   start: { at: [1.75, 1.62, 5.2], look: [1.8, 1.25, 0] },
   source: { at: EYE, look: [EYE[0], EYE[1], 0], fov: 37.4, shift: [.2686, .1675], label: { da: "Som på træsnittet", en: "As in the woodcut" } },

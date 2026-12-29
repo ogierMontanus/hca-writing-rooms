@@ -6,9 +6,10 @@ const da = {
   hint: "Klik på gulvet for at gå. Træk for at se dig om. Klik på en ting for at læse om den.",
   atDesk: "Klik på manuskriptet for at åbne det.", things: "Ting i rummet", sources: "Kilder", seeThing: "Klik på en ting for at gå hen til den.",
   source: "Vist i kilden", guess: "Skønnet", added: "Tilføjet",
+  source1: "Se kilden", photos: (n: number) => n === 1 ? "Se foto af genstanden" : `Se ${n} fotos af genstandene`, close: "Luk", objectPage: "Se genstanden hos Museum Odense", museumPage: "Se siden hos Museum Odense", photoError: "Billedet kunne ikke hentes.", photoCredit: "Fotos: Museum Odense. Billederne hentes fra museets egen server.",
   viewLabel: "Tredimensionelt rum. Piletast op og ned går frem og tilbage, venstre og højre drejer. A og D går til siden.",
   title: "H.C. Andersens skrivesteder", lead: "Gå rundt i to stuer, og find skrivebordet. På det ligger et manuskript, som kan åbnes og bladres.",
-  enter: "Gå ind", manuscript: "Kladden til ”Iisjomfruen”", manuscriptText: "Blad 1 med to overklæbninger, uden rum omkring.", manuscriptOpen: "Åbn kladden",
+  enter: "Gå ind", manuscript: "Kladden til ”Iisjomfruen”", manuscriptText: "Blad 1 med tre overklæbninger, uden rum omkring.", manuscriptOpen: "Åbn kladden",
 };
 const en: typeof da = {
   language: "English", toDesk: "Go to the desk", openMs: "Open the manuscript", evidence: "Show certainty", start: "Back to start", all: "All rooms",
@@ -16,8 +17,9 @@ const en: typeof da = {
   hint: "Click the floor to walk. Drag to look around. Click a thing to read about it.",
   atDesk: "Click the manuscript to open it.", things: "Things in the room", sources: "Sources", seeThing: "Click a thing to walk over to it.",
   source: "Shown in the source", guess: "Conjecture", added: "Added",
+  source1: "See the source", photos: (n: number) => n === 1 ? "See a photo of the object" : `See ${n} photos of the objects`, close: "Close", objectPage: "See the object at Museum Odense", museumPage: "See the page at Museum Odense", photoError: "The picture could not be loaded.", photoCredit: "Photos: Museum Odense. The pictures are loaded from the museum's own server.",
   viewLabel: "Three-dimensional room. The up and down arrow keys walk forwards and backwards, left and right turn. A and D step sideways.",
   title: "Hans Christian Andersen's writing rooms", lead: "Walk around two sitting rooms and find the desk. On it lies a manuscript that can be opened and leafed through.",
-  enter: "Enter", manuscript: "The draft of “Iisjomfruen”", manuscriptText: "Leaf 1 with its two pasted sections, without a room around it.", manuscriptOpen: "Open the draft",
+  enter: "Enter", manuscript: "The draft of “Iisjomfruen”", manuscriptText: "Leaf 1 with its three pasted sections, without a room around it.", manuscriptOpen: "Open the draft",
 };
 export const ROOM_TEXTS: Record<Lang, typeof da> = { da, en };

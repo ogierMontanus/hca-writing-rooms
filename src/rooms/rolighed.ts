@@ -13,16 +13,23 @@ const N0 = .62, N1 = 2.72, DEEP = .48, HEAD = 2.48;      // the bay with the win
 const RIGHT = -Math.PI / 2, LEFT = Math.PI / 2;
 
 const mahogany = wood("#4d2114"), dark = wood("#301610"), trim = plain("#e4dfd2", .65), panel = plain("#5c594d", .75), pale = wood("#b3a48c"), top = wood("#94816a");
-const wallpaper = (ground: string) => new THREE.MeshStandardMaterial({ roughness: .95, map: painted(512, 512, (c, r) => { c.fillStyle = ground; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { c.fillStyle = r() > .5 ? "rgba(255,255,240,.06)" : "rgba(50,55,35,.06)"; c.fillRect(r() * 512, r() * 512, 1, 4 + r() * 9); } }, [2, 2]) });
+// The texture is laid out in metres (see `metric`), so the streaks are the same size on every wall
+const wallpaper = (ground: string) => new THREE.MeshStandardMaterial({ roughness: .95, map: painted(1024, 1024, (c, r) => { c.fillStyle = ground; c.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 6000; i++) { c.fillStyle = r() > .5 ? "rgba(255,255,240,.07)" : "rgba(50,55,35,.07)"; c.fillRect(r() * 1024, r() * 1024, 2, 8 + r() * 20); } }, [1 / 1.2, 1 / 1.2]) });
+/** Gives a box texture coordinates in metres instead of 0 to 1 on each face. */
+const metric = (m: THREE.Mesh) => {
+  const { width: w, height: h, depth: d } = (m.geometry as THREE.BoxGeometry).parameters, uv = m.geometry.getAttribute("uv"), face = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let i = 0; i < uv.count; i++) { const [a, b] = face[Math.floor(i / 4)]!; uv.setXY(i, uv.getX(i) * a!, uv.getY(i) * b!); }
+  return m;
+};
 // The woodcut has the wall with the desk in the light and the other two in shade
 const paper = wallpaper("#8b8d7a"), light = wallpaper("#b4b7a0");
 const deep = cloth("#84524f", "damask", 2);
 
 function shell(room: Room): void {
   const k = new Kit(), t = .15;
-  k.box(t, H, L, paper, [-t / 2, H / 2, L / 2], [0, 0, 0], 0); k.box(t, H, L, light, [W + t / 2, H / 2, L / 2], [0, 0, 0], 0);
-  k.box(N0, H, t, paper, [N0 / 2, H / 2, -t / 2], [0, 0, 0], 0); k.box(W - N1, H, t, paper, [(W + N1) / 2, H / 2, -t / 2], [0, 0, 0], 0);
-  k.box(N1 - N0, H - HEAD, t, paper, [(N0 + N1) / 2, (H + HEAD) / 2, -t / 2], [0, 0, 0], 0);
+  metric(k.box(t, H, L, paper, [-t / 2, H / 2, L / 2], [0, 0, 0], 0)); metric(k.box(t, H, L, light, [W + t / 2, H / 2, L / 2], [0, 0, 0], 0));
+  metric(k.box(N0, H, t, paper, [N0 / 2, H / 2, -t / 2], [0, 0, 0], 0)); metric(k.box(W - N1, H, t, paper, [(W + N1) / 2, H / 2, -t / 2], [0, 0, 0], 0));
+  metric(k.box(N1 - N0, H - HEAD, t, paper, [(N0 + N1) / 2, (H + HEAD) / 2, -t / 2], [0, 0, 0], 0));
   k.box(W, .14, .03, trim, [W / 2, .07, 0], [0, 0, 0], .004).visible = false;
   for (const [a, b] of [[0, N0], [N1, W]] as const) k.box(b - a, .16, .03, panel, [(a + b) / 2, .08, .012]);
   for (const x of [0, W]) k.box(.03, .16, L, panel, [x, .08, L / 2]);
@@ -34,7 +41,7 @@ function shell(room: Room): void {
     g.filter = "blur(3px)"; g.fillStyle = "#fff"; g.beginPath(); for (const q of shape) g.lineTo(...P(q)); g.fill();
     g.strokeStyle = "rgba(0,0,0,.55)"; g.lineWidth = 7; for (const [x0, y0, x1, y1] of bars) { g.beginPath(); g.moveTo(...P([x0, y0])); g.lineTo(...P([x1, y1])); g.stroke(); } g.filter = "none";
   }) });
-  const sunny = new Kit(), pane = (w: number, h: number, m: THREE.Material, at: P3, turn: number) => { const q = sunny.add(new THREE.PlaneGeometry(w, h), m, at, [0, turn, 0]); q.castShadow = q.receiveShadow = false; };
+  const sunny = new Kit(), pane = (w: number, h: number, m: THREE.Material, at: P3, turn: number) => { const q = sunny.add(new THREE.PlaneGeometry(w, h), m, at, [0, turn, 0]); q.castShadow = q.receiveShadow = false; q.raycast = () => {}; };
   pane(N0, 1.9, ray(N0, 1.9, [[N0, 1.8], [0, 1.26], [0, .3], [N0, 1]], [[0, .62], [0, .92]].map(([, y]) => [0, y! - .1, N0, y! + .44])), [N0 / 2, 1.15, .004], 0);
   pane(2, 1.4, ray(2, 1.4, [[2, 1.26], [.15, .86], [.15, 0], [2, 0]], [[2, .82, .2, .42], [2, .52, .2, .12]]), [.004, 1.15 - .25, 1], LEFT);
   room.place("sunlight", "Solstråler på væggen", "Sunbeams on the wall", "source", sunny);
@@ -47,7 +54,7 @@ function shell(room: Room): void {
   c.box(W + .3, .1, L + .3, plain("#d8d5c8", .95), [W / 2, H + .05, L / 2], [0, 0, 0], 0);
   room.place("cornice", "Loft og gesims med bladfrise", "Ceiling and cornice with leaf frieze", "source", c);
 
-  const e = new Kit(); e.box(W, H, t, paper, [W / 2, H / 2, L + t / 2], [0, 0, 0], 0); e.box(.96, 2.16, .06, trim, [1.8, 1.08, L]); e.box(.8, 2.04, .06, panel, [1.8, 1.02, L - .02]); for (const y of [.5, 1.45]) e.box(.56, .72, .04, panel, [1.8, y, L - .05], [0, 0, 0], .012); e.ball(.028, M.brass, [2.12, 1.02, L - .09]);
+  const e = new Kit(); metric(e.box(W, H, t, paper, [W / 2, H / 2, L + t / 2], [0, 0, 0], 0)); e.box(.96, 2.16, .06, trim, [1.8, 1.08, L]); e.box(.8, 2.04, .06, panel, [1.8, 1.02, L - .02]); for (const y of [.5, 1.45]) e.box(.56, .72, .04, panel, [1.8, y, L - .05], [0, 0, 0], .012); e.ball(.028, M.brass, [2.12, 1.02, L - .09]);
   room.place("end", "Bagvæg med dør", "Rear wall with door", "guess", e, { note: ["Træsnittet viser ikke væggen bag beskueren. Døren er gættet.", "The woodcut does not show the wall behind the viewer. The door is a guess."] });
 
   const planks = painted(512, 512, (g, r) => { for (let i = 0; i < 4; i++) { g.fillStyle = ["#8d6b45", "#85623d", "#94724b", "#805d3a"][i]!; g.fillRect(0, i * 128, 512, 128); for (let j = 0; j < 60; j++) { g.strokeStyle = `rgba(50,28,8,${.05 + r() * .12})`; const y = i * 128 + r() * 128; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + r() * 8, 340, y - r() * 8, 512, y); g.stroke(); } g.fillStyle = "rgba(25,12,4,.75)"; g.fillRect(0, i * 128, 512, 3); } }, [1.6, 7]);
@@ -177,8 +184,9 @@ function turtle(): Kit {
   k.add(g, new THREE.MeshStandardMaterial({ map: draw("#b59a68", "#5d4526"), bumpMap: bump, bumpScale: 1.2, roughness: .5 }));
   k.add(new THREE.CircleGeometry(1, 40), plain("#a48a5c", .7), [0, 0, 0], [0, Math.PI, 0]).scale.set(.094, .113, 1);
   const cord = plain("#6e5a3a"); k.cyl(.0015, .0015, .31, cord, [0, .265, .02]); for (const x of [-1, 1]) k.tube([[x * .088, .07, .01], [x * .05, .112, .02], [0, .125, .02]], .0025, cord);
-  for (const x of [-1, 1]) k.ball(.013, dark, [x * .092, .068, .008], [1, 1.2, .8]);
-  k.box(.055, .02, .02, dark, [0, -.12, .012]); for (const x of [-.012, .012]) k.box(.018, .3, .003, cloth("#7e3f3b"), [x, -.265, .012], [0, 0, x * 4], 0);
+  // Knot and two ribbons twisted round each other, hanging down to the roses on the desk as in the woodcut
+  const ribbon = plain("#aa9e86", .8); k.ball(.012, cord, [0, -.118, .012], [1.6, 1, 1]);
+  for (const s of [-1, 1]) k.tube(Array.from({ length: 9 }, (_, i) => [s * .007 * Math.sin(i * 1.3), -.125 - i * .036, .012 + s * .005 * Math.cos(i * 1.3)] as P3), .0045, ribbon);
   return k;
 }
 

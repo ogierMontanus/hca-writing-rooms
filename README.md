@@ -58,6 +58,10 @@ Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metr
 
 A structural model: no folds, relief or paper texture yet.
 
+## Slips placed from the TEI
+
+`tools/place_snippets.py` puts pasted slips on the IIIF canvas of their leaf, using `pb/@select`. Method and results: [docs/pb-select-placement.md](docs/pb-select-placement.md).
+
 ## Embed
 
 ```ts

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
-import type { Piece } from "../model/manuscript";
+import type { Box, Piece } from "../model/manuscript";
 import { bend, patchFromOutline, type Patch } from "./geometry";
 
 export interface Pose { angles: [number, number]; offset: number; z: number }
@@ -28,11 +28,13 @@ export class Sheet {
     g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array((2 * n + 2 * b) * 3), 3).setUsage(THREE.DynamicDrawUsage));
 
     const uv = new Float32Array((2 * n + 2 * b) * 2);
-    const [x0, y0, x1, y1] = piece.box;
+    const front = piece.box, back = piece.backBox ?? front;
+    const [recto, verso] = facesUp ? [front, back] : [back, front];
+    const at = ([x0, y0, x1, y1]: Box, i: number) => [(points[2 * i]! - x0) / (x1 - x0), 1 - (points[2 * i + 1]! - y0) / (y1 - y0)] as const;
     for (let i = 0; i < n; i++) {
-      const u = (points[2 * i]! - x0) / (x1 - x0), v = 1 - (points[2 * i + 1]! - y0) / (y1 - y0);
+      const [u, v] = at(recto, i), [s, t] = at(verso, i);
       uv.set([u, v], 2 * i);                // seen from the recto side
-      uv.set([1 - u, v], 2 * (n + i));      // seen from the verso side
+      uv.set([1 - s, t], 2 * (n + i));      // seen from the verso side
     }
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
 

@@ -94,6 +94,13 @@ describe("manuscript file", () => {
   it.each([null, 3, "x", {}, { pieces: [null] }, { pieces: {}, about: null }, { about: { stages: 4 } }])("rejects %j with a readable error", (m) => {
     expect(() => parseManuscript(m)).toThrow(/^Invalid manuscript file/);
   });
+  it("accepts a rectangle of its own for the back picture, and rejects an empty one", () => {
+    const m = raw() as any;
+    m.pieces[0].backBox = [-2, -2, 220, 270];
+    expect(parseManuscript(m).pieces[0]!.backBox).toEqual([-2, -2, 220, 270]);
+    m.pieces[0].backBox = [0, 0, 0, 10];
+    expect(() => parseManuscript(m)).toThrow(/backBox/);
+  });
 });
 
 describe("list of manuscripts", () => {

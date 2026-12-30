@@ -85,14 +85,17 @@ test("the language follows from the entrance to the room, the manuscript and bac
 });
 test("the entrance shows its pictures and leads to the manuscript alone", async ({ page }) => {
   await page.goto("/?lang=en"); await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0) && document.images.length)).toBe(2);
-  await page.locator(".home-ms a").click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.locator('.home-ms a[href$="ms=iisjomfruen"]').click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+/** The list cut down to Iisjomfruen, so that a test decides for itself how many manuscripts there are. */
+const onlyOne = (page: Page) => page.route("**/manuscripts/index.json", async (r) => r.fulfill({ json: (await (await r.fetch()).json()).filter((m: { id: string }) => m.id === "iisjomfruen") }));
 
 /** Makes a second manuscript appear in the list: a copy of Iisjomfruen under another id and name, with its images. */
 async function secondManuscript(page: Page): Promise<string[]> {
   const asked: string[] = [];
   await page.route("**/manuscripts/index.json", async (r) => {
-    const list = await (await r.fetch()).json(), copy = structuredClone(list[0]);
+    const list = (await (await r.fetch()).json()).filter((m: { id: string }) => m.id === "iisjomfruen"), copy = structuredClone(list[0]);
     copy.id = "proeve"; copy.name = { da: "Prøvemanuskript", en: "Test manuscript" }; copy.desk.label = { da: "Prøvemanuskript, blad 1", en: "Test manuscript, leaf 1" };
     return r.fulfill({ json: [...list, copy] });
   });
@@ -131,7 +134,7 @@ for (const id of ["rolighed", "nyhavn"]) {
   });
 }
 test("with one manuscript there is nothing to choose", async ({ page }) => {
-  await enter(page, "rolighed"); await expect(act(page, "open")).toBeVisible(); await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+  await onlyOne(page); await enter(page, "rolighed"); await expect(act(page, "open")).toBeVisible(); await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
 });
 
 /** Stands in for the museum's servers, so that the tests neither need nor load them. */

@@ -8,7 +8,7 @@ small difference in framing between the two photographs. That difference is meas
 parts of the leaf that both show. With --out, an IIIF Presentation 3 manifest and a preview of
 every placement are written there. Needs numpy and Pillow, and reads img.andersen.sdu.dk.
 """
-import argparse, json, re, urllib.error, urllib.request
+import argparse, copy, json, re, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -37,6 +37,15 @@ class Photo:
         self.image = Image.open(name).convert("RGB")
         self.grey = np.asarray(self.image.convert("L"), float)
         self.scale = self.grey.shape[1] / self.width       # preview pixels per original pixel
+
+    def at(self, scale):
+        """This photograph, shrunk to the given preview pixels per original pixel if it is larger."""
+        if self.scale <= scale * 1.02:
+            return self
+        small = copy.copy(self)
+        small.image = self.image.resize((round(self.width * scale), round(self.height * scale)), Image.Resampling.LANCZOS)
+        small.grey, small.scale = np.asarray(small.image.convert("L"), float), scale
+        return small
 
 
 def correlate(patch, area):
@@ -120,7 +129,6 @@ def place(slip, leaves, cache):
     """Register one slip photograph against every leaf photograph and keep the best."""
     photo = Photo(slip["facs"], cache)
     x, y, w, h = slip["select"]
-    box = [v * photo.scale for v in (x, y, x + w, y + h)]
     found = []
     for facs, pages in leaves.items():
         if facs == slip["facs"]:
@@ -129,12 +137,14 @@ def place(slip, leaves, cache):
             leaf = Photo(facs, cache)
         except urllib.error.HTTPError:
             continue
-        fit = register(photo, leaf, box)
+        scale = min(photo.scale, leaf.scale)               # compare at one scale: one photograph may be a crop
+        near, leaf = photo.at(scale), leaf.at(scale)
+        fit = register(near, leaf, [v * near.scale for v in (x, y, x + w, y + h)])
         if fit:
-            found.append((fit["inliers"], facs, pages, leaf, fit))
+            found.append((fit["inliers"], facs, pages, leaf, fit, near))
     if not found:
         return photo, None
-    _, facs, pages, leaf, fit = max(found, key=lambda f: f[0])
+    _, facs, pages, leaf, fit, photo = max(found, key=lambda f: f[0])
     m, t, s = fit["m"], fit["t"], photo.scale
     corners = [(m * complex(px * s, py * s) + t) / leaf.scale for px, py in ((x, y), (x + w, y), (x + w, y + h), (x, y + h))]
     xs, ys = [c.real for c in corners], [c.imag for c in corners]

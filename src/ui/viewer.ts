@@ -170,7 +170,7 @@ export class ManuscriptViewer extends EventTarget {
         if (s.show) li.append(this.button(`stage:${i}`, t.showStage, () => this.show(s.show!), { "aria-label": `${t.showStage}: ${this.say(s.title)}` }));
         return li;
       }))] : []),
-      h("h2", {}, t.pieces),
+      h("h2", {}, m.pieces.filter((p) => p.kind === "leaf").length > 1 ? t.leaves : t.pieces),
       ...m.pieces.map((p) => h("div", { class: "mv-piece", "data-piece": p.id }, h("h3", {}, this.say(p.label)), h("p", { class: "mv-size" }, this.size(p)),
         ...(p.description ? all([p.description]) : []),
         ...(p.today ? [h("div", { class: "mv-now" }, h("p", {}, h("strong", {}, this.say(p.today.place))), h("p", {}, this.say(p.today.text)),

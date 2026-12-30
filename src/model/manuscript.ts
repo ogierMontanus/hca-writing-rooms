@@ -19,6 +19,8 @@ export interface Piece {
   outline: Point[];
   /** Area covered by the images, in the same coordinates. */
   box: Box;
+  /** Area covered by the back image and back highlights, if it is not `box`; for a picture that had to be turned. */
+  backBox?: Box;
   front: Side;
   back: Side;
   attach?: { to: string; side: "recto" | "verso"; layer: number; hinge: "spine" };
@@ -90,6 +92,7 @@ export function parseManuscript(raw: unknown): Manuscript {
     need(isText(p?.label), `${at}: label needs da and en`);
     need(Array.isArray(p?.outline) && p.outline.length >= 4 && p.outline.every(isPair), `${at}: outline needs four or more points`);
     need(isBox(p?.box), `${at}: box must be [x0, y0, x1, y1]`);
+    need(p?.backBox === undefined || isBox(p.backBox), `${at}: backBox must be [x0, y0, x1, y1]`);
     for (const side of ["front", "back"]) need(typeof p?.[side]?.image === "string", `${at}: ${side}.image is missing`);
     for (const key of ["outline", "position", "order"])
       need(CERTAINTY.includes(p?.status?.[key]), `${at}: status.${key} must be ${CERTAINTY.join(", ")}`);

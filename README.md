@@ -62,6 +62,17 @@ A structural model: no folds, relief or paper texture yet.
 
 `tools/place_snippets.py` puts pasted slips on the IIIF canvas of their leaf, using `pb/@select`. Method and results: [docs/pb-select-placement.md](docs/pb-select-placement.md).
 
+## "Psychen" (1861)
+
+`manuscript.html?ms=psychen-kladde`: the draft, Royal Danish Library, Collin 36, 4°, III:84. Six leaves with nine pasted slips, made by `tools/make_psychen.py`:
+
+- **Place of each slip:** `pb/@select`, as above.
+- **Outline:** from the photograph of the slip's back, mirrored, levelled and fitted to the slip's edges inside that rectangle. The image server is asked for the back turned by the same angle.
+- **One hand measurement:** on 4 recto the backs of the two slips overlap a neighbouring sheet in the photograph; where their right ends are was read off the photograph by eye (`REACH` in the script).
+- **Leaf size:** 215 × 268 mm, from the edition's manuscript description (unpublished).
+- **Pictures:** fetched by the visitor's browser from `img.andersen.sdu.dk`; they are not stored in this repository.
+- **Simplified:** the slips turn at the spine with their leaf. In reality each hangs on a small guard at the left or right side. Folds, such as the one on the slip that reaches below leaf 2, are not modelled.
+
 ## Embed
 
 ```ts
@@ -92,6 +103,7 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 |---|---|
 | `public/manuscripts/iisjomfruen/` (Royal Danish Library) | CC0. Photo: Maja Atterstig |
 | `public/rooms/rolighed-1875-*.jpg` | Out of copyright (1875) |
+| Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy
@@ -139,6 +151,7 @@ The first section pasted over 1 recto is no longer there. Andersen turned it ove
 To add a piece, no code is needed. Add an entry to `pieces` with
 
 - `outline` (closed polygon) and `box` (the area its two images cover),
+- `backBox` (optional): the area the back image covers, where it differs from `box`,
 - `front.image` and `back.image`, each as seen when looking at that side,
 - `attach`: the leaf, `recto` or `verso`, and `layer` (1 lies on the leaf, 2 on top of 1),
 - `label`, `description` and `status` (`measured`, `derived` or `assumed`),

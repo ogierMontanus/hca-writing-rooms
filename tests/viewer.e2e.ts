@@ -184,7 +184,7 @@ test("an extra piece needs nothing but the data file, and layers never cut throu
 
 test("missing data gives a message, not an empty page", async ({ page }) => {
   await page.goto("/manuscript.html?ms=findes-ikke");
-  await expect(page.getByRole("alert")).toHaveText("Kladden kunne ikke hentes. Kontrollér forbindelsen, og indlæs siden igen.");
+  await expect(page.getByRole("alert")).toHaveText("Manuskriptet kunne ikke hentes. Kontrollér forbindelsen, og indlæs siden igen.");
 });
 
 test("a missing image is named", async ({ page }) => {

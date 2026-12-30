@@ -1,4 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { makeCatalogue, manuscriptUrl } from "../src/model/catalogue";
 import { parseManuscript, type Manuscript } from "../src/model/manuscript";
 import { ManuscriptState } from "../src/model/state";
 import { raw, withExtraPiece } from "./data";
@@ -85,7 +87,31 @@ describe("manuscript file", () => {
     for (const part of ["format", "piece A: attach.to", "piece B: outline", "piece leaf1: label", "piece strip: today", "stage 4 shows an unknown highlight"]) expect(message).toContain(part);
     expect(message.split("\n")).toHaveLength(7);
   });
+  it("needs an id that can be a folder name", () => {
+    const m = raw(); m.id = "../x";
+    expect(() => parseManuscript(m)).toThrow(/id must be/);
+  });
   it.each([null, 3, "x", {}, { pieces: [null] }, { pieces: {}, about: null }, { about: { stages: 4 } }])("rejects %j with a readable error", (m) => {
     expect(() => parseManuscript(m)).toThrow(/^Invalid manuscript file/);
+  });
+});
+
+describe("list of manuscripts", () => {
+  it("lays the leaf and what is pasted on its recto today on the desk", () => {
+    const [entry] = makeCatalogue([parseManuscript(raw())]);
+    expect(entry!.desk.label).toEqual({ da: "Kladden til ”Iisjomfruen”, blad 1", en: "The draft of “Iisjomfruen”, leaf 1" });
+    expect(entry!.desk.sheets.map((s) => s.image)).toEqual(["leaf1-front.jpg", "A-front.jpg"]);   // the strip is on leaf 14 now
+    expect(manuscriptUrl(entry!.id)).toBe("manuscripts/iisjomfruen/manuscript.json");
+  });
+  it("takes the title when there is no name, and keeps a fixed order", () => {
+    const other = raw(); other.id = "kometen"; delete other.name; delete other.summary;
+    const list = makeCatalogue([other, raw()].map(parseManuscript));
+    expect(list.map((e) => e.id)).toEqual(["iisjomfruen", "kometen"]);
+    expect(list[1]!.name).toEqual(other.title); expect(list[1]!.summary).toBeUndefined();
+  });
+  it("finds every manuscript folder when the site is built", () => {
+    const folders = readdirSync("public/manuscripts", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+    const ids = folders.map((f) => parseManuscript(JSON.parse(readFileSync(`public/manuscripts/${f}/manuscript.json`, "utf-8"))).id);
+    expect(ids).toEqual(folders);
   });
 });

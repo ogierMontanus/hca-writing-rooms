@@ -299,8 +299,8 @@ export const nyhavn: RoomDef = {
   start: { at: [2.55, 1.62, 5.3], look: [2.15, 1.25, .4] },
   source: { at: [1.97, 1.2, 5.85], look: [1.97, 1.2, 0], fov: 73, label: { da: "Som museets foto", en: "As in the museum's photo" } },
   desk: { at: [W - 1.0, 1.42, .84], look: [W - .4, .75, .8] },
-  manuscript: { url: "manuscripts/iisjomfruen/manuscript.json", at: [W - .5, .752, .78], turn: -Math.PI / 2, note: {
-    da: "”Iisjomfruen” er ikke skrevet ved dette bord. Kladden blev til i Brunnen, Maxen og Sorø i sommeren 1861, og Andersen fik først bordet flere år senere.", en: "“Iisjomfruen” was not written at this desk. The draft came about in Brunnen, Maxen and Sorø in the summer of 1861, and Andersen was given the desk only years later." } },
+  manuscript: { at: [W - .5, .752, .78], turn: -Math.PI / 2, notes: { iisjomfruen: {
+    da: "”Iisjomfruen” er ikke skrevet ved dette bord. Kladden blev til i Brunnen, Maxen og Sorø i sommeren 1861, og Andersen fik først bordet flere år senere.", en: "“Iisjomfruen” was not written at this desk. The draft came about in Brunnen, Maxen and Sorø in the summer of 1861, and Andersen was given the desk only years later." } } },
   build(room) {
     shell(room); pictures(room); furniture(room);
     room.lights.add(new THREE.HemisphereLight("#f3f1ec", "#a07a52", .85));

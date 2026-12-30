@@ -23,6 +23,9 @@
 .rv-credit { margin: 0; color: var(--quiet); font-size: .875rem; }
 .rv-mark { margin-left: .5rem; font-size: .8125rem; color: var(--quiet); white-space: nowrap; }
 .mv button.rv-main { color: #fff; background: var(--teal); border-color: var(--teal); }
+.mv select.rv-choose { min-height: 2.5rem; max-width: 22rem; padding: .3rem .5rem; font: inherit; font-size: .9375rem; color: var(--ink); background: #fff; border: 1px solid #8d9698; border-radius: 3px; cursor: pointer; }
+.mv select.rv-choose:hover { border-color: var(--ink); }
+.mv select.rv-choose:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .rv-legend { position: absolute; z-index: 1; left: .75rem; top: .75rem; margin: 0; padding: .5rem .8rem; list-style: none; font-size: .875rem; color: #fff; background: #23282ae0; border-radius: 3px; }
 .rv-dot { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; vertical-align: -.05rem; }
 .rv-things { margin: 0; padding: 0; list-style: none; }
@@ -44,5 +47,9 @@
 .home a:focus-visible, .home button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
 .home a:hover h2 { color: var(--teal); }
 .home-ms { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #cfd4d5; }
+.home-ms ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.home-ms li a { display: block; color: inherit; text-decoration: none; }
+.home-ms h3 { margin: 0; font-size: 1.05rem; }
+.home a:hover h3 { color: var(--teal); }
 .home footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #cfd4d5; }
 .home button { min-height: 2.5rem; padding: .3rem .85rem; font: inherit; background: #fff; border: 1px solid #8d9698; border-radius: 3px; cursor: pointer; }

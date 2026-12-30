@@ -46,6 +46,10 @@ export interface Manuscript {
   format: 1;
   id: string;
   title: Text;
+  /** Name in lists and on the desk, e.g. "Kladden til ”Iisjomfruen”". The title if left out. */
+  name?: Text;
+  /** One line for the list on the entrance page. */
+  summary?: Text;
   shelfmark: string;
   units: "mm";
   thickness: { value: number; status: Certainty };
@@ -68,7 +72,11 @@ export function parseManuscript(raw: unknown): Manuscript {
 
   need(m?.format === 1, "format must be 1");
   need(m?.units === "mm", 'units must be "mm"');
+  need(typeof m?.id === "string" && /^[\w-]+$/.test(m.id), "id must be letters, digits, - or _");
   need(isText(m?.title), "title needs da and en");
+  need(m?.name === undefined || isText(m.name), "name needs da and en");
+  need(m?.summary === undefined || isText(m.summary), "summary needs da and en");
+  need(typeof m?.shelfmark === "string", "shelfmark is missing");
   need(m?.thickness?.value > 0, "thickness.value must be positive");
   const pieces: any[] = Array.isArray(m?.pieces) ? m.pieces : [];
   need(pieces.some((p) => p?.kind === "leaf"), "at least one piece must be a leaf");

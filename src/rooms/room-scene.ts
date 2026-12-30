@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { manuscriptUrl, type CatalogueEntry } from "../model/catalogue";
 import { Kit, M, Room } from "./kit";
+import { ROOM_TEXTS } from "./texts";
 import type { Evidence, P3, RoomDef, View } from "./types";
 import { Ground, type Spot } from "./walk";
 
@@ -36,7 +38,7 @@ export class RoomScene {
   private reduced = matchMedia("(prefers-reduced-motion: reduce)");
   paused = false;
 
-  constructor(readonly def: RoomDef, private host: HTMLElement, private on: RoomEvents, loaded: () => void, failed: (url: string) => void) {
+  constructor(readonly def: RoomDef, ms: CatalogueEntry, private host: HTMLElement, private on: RoomEvents, loaded: () => void, failed: (url: string) => void) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
@@ -45,7 +47,7 @@ export class RoomScene {
     this.scene.environment = pmrem.fromScene(env, .04).texture; this.scene.environmentIntensity = .3; env.dispose(); pmrem.dispose();
     this.scene.background = new THREE.Color("#cdd6d8");
     def.build(this.room);
-    this.layManuscript(loaded, failed);
+    this.layManuscript(ms, loaded, failed);
     if (def.grey) this.print();
     this.scene.add(this.room.group, this.room.lights);
     this.ground = new Ground(def.size.w, def.size.l, this.room.solids);
@@ -81,17 +83,27 @@ export class RoomScene {
   /** Walls, floor and other things as large as the room itself. */
   isShell(id: string): boolean { const g = this.room.things.get(id)?.group, s = g && new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()); return !s || Math.max(s.x, s.y, s.z) > 3; }
 
-  /** The first leaf with its pasted section, as in the viewer, at its real size. */
-  private layManuscript(loaded: () => void, failed: (url: string) => void): void {
-    const { at, turn, url } = this.def.manuscript, base = new URL(url, document.baseURI), k = new Kit();
-    const loader = new THREE.TextureLoader(new THREE.LoadingManager(() => { this.invalidate(); loaded(); }, undefined, failed));
-    const sheet = (file: string, w: number, h: number, x: number, z: number, y: number) => {
-      const map = loader.load(new URL(file, base).href, () => this.invalidate()); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-      const m = k.box(w, .0006, h, M.paper, [x, y, z], [0, 0, 0], 0), side = m.material as THREE.Material;
+  /** Lays a manuscript on the desk at its real size: the first leaf with what is pasted on it today. Replaces the one lying there. */
+  layManuscript(ms: CatalogueEntry, loaded: () => void = () => {}, failed: (url: string) => void = () => {}): void {
+    const old = this.room.things.get("manuscript"), coloured = this.flat.size > 0;
+    if (old) {
+      this.setEvidence(false);
+      this.room.group.remove(old.group); this.room.things.delete("manuscript");
+      old.group.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { (m as THREE.MeshStandardMaterial).map?.dispose(); if (m !== M.paper) m.dispose(); } } });
+    }
+    const { at, turn } = this.def.manuscript, base = new URL(manuscriptUrl(ms.id), document.baseURI), k = new Kit();
+    const loader = new THREE.TextureLoader(new THREE.LoadingManager(() => { this.renderer.shadowMap.needsUpdate = true; this.invalidate(); loaded(); }, undefined, failed));
+    const [leaf] = ms.desk.sheets, mid = (b: number[]) => [(b[0]! + b[2]!) / 2000, (b[1]! + b[3]!) / 2000];
+    const [cx, cy] = mid(leaf!.box);
+    ms.desk.sheets.forEach(({ image, box }, i) => {
+      const map = loader.load(new URL(image, base).href, () => this.invalidate()); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+      const [x, y] = mid(box), m = k.box((box[2] - box[0]) / 1000, .0006, (box[3] - box[1]) / 1000, M.paper, [x! - cx!, .001 + i * .0012, y! - cy!], [0, 0, 0], 0), side = m.material as THREE.Material;
       m.material = [side, side, new THREE.MeshStandardMaterial({ map, roughness: .95 }), side, side, side];
-    };
-    sheet("leaf1-front.jpg", .2166, .2722, 0, 0, .001); sheet("A-front.jpg", .2232, .2524, .0045, -.001, .0022);
-    this.room.place("manuscript", "Kladden til ”Iisjomfruen”, blad 1", "The draft of “Iisjomfruen”, leaf 1", "added", k, { at, turn, note: [this.def.manuscript.note.da, this.def.manuscript.note.en] });
+    });
+    const note = this.def.manuscript.notes?.[ms.id] ?? { da: `${ROOM_TEXTS.da.msAdded} ${ms.shelfmark}.`, en: `${ROOM_TEXTS.en.msAdded} ${ms.shelfmark}.` };
+    this.room.place("manuscript", ms.desk.label.da, ms.desk.label.en, "added", k, { at, turn, note: [note.da, note.en] });
+    if (coloured) this.setEvidence(true);
+    this.invalidate();
   }
 
   // --- moving ------------------------------------------------------------------------------------------------

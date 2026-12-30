@@ -32,7 +32,8 @@ export interface RoomDef {
   /** Same standpoint as the source picture, for comparison. */
   source: View & { label: Text };
   desk: View;
-  manuscript: { url: string; at: P3; turn: number; note: Text };
+  /** Where a manuscript lies on the desk. Every manuscript in public/manuscripts can be chosen; `notes` says, for a manuscript id, how it relates to this room. */
+  manuscript: { at: P3; turn: number; notes?: Record<string, Text> };
   /** Fills the room; called once. */
   build(room: import("./kit").Room): void;
 }

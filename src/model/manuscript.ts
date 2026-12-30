@@ -27,6 +27,10 @@ export interface Piece {
   highlights?: Highlight[];
   /** For a piece that is no longer where the model shows it: its place today, with a picture. */
   today?: { place: Text; text: Text; image: string; photo?: number };
+  /** A leaf that is not preserved: drawn half transparent, without images. */
+  lost?: boolean;
+  /** The lost part of a preserved leaf, drawn half transparent; moves with the leaf. */
+  missing?: Point[];
 }
 
 /** What the model shows when the reader chooses a stage. */
@@ -82,7 +86,8 @@ export function parseManuscript(raw: unknown): Manuscript {
     need(isText(p?.label), `${at}: label needs da and en`);
     need(Array.isArray(p?.outline) && p.outline.length >= 4 && p.outline.every(isPair), `${at}: outline needs four or more points`);
     need(isBox(p?.box), `${at}: box must be [x0, y0, x1, y1]`);
-    for (const side of ["front", "back"]) need(typeof p?.[side]?.image === "string", `${at}: ${side}.image is missing`);
+    if (p?.lost !== true) for (const side of ["front", "back"]) need(typeof p?.[side]?.image === "string", `${at}: ${side}.image is missing`);
+    need(p?.missing === undefined || (p.kind === "leaf" && Array.isArray(p.missing) && p.missing.length >= 4 && p.missing.every(isPair)), `${at}: missing needs four or more points, on a leaf`);
     for (const key of ["outline", "position", "order"])
       need(CERTAINTY.includes(p?.status?.[key]), `${at}: status.${key} must be ${CERTAINTY.join(", ")}`);
     if (p?.kind === "pasted") {

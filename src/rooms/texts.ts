@@ -11,6 +11,7 @@ const da = {
   copyright: "© 2026 Holger Berg. Ophavsret og licens til enkelte billeder angives særskilt.",
   title: "H.C. Andersens skrivesteder", lead: "Gå rundt i to rum, og find skrivebordet. På det ligger et manuskript, som kan åbnes og bladres.",
   enter: "Gå ind", manuscript: "Kladden til ”Iisjomfruen”", manuscriptText: "Blad 1 med tre overklæbninger, uden rum omkring.", manuscriptOpen: "Åbn kladden",
+  kometen: "Manuskripterne til ”Kometen” (1869)", kometenText: "Forarbejde, to kladder og renskrift i 3D. Tabte blade er halvt gennemsigtige.",
 };
 const en: typeof da = {
   language: "English", toDesk: "Go to the desk", openMs: "Open the manuscript", evidence: "Show certainty", start: "Back to start", all: "All rooms",
@@ -23,5 +24,6 @@ const en: typeof da = {
   copyright: "© 2026 Holger Berg. Copyright and licences for individual images are stated separately.",
   title: "Hans Christian Andersen's writing rooms", lead: "Walk around two rooms and find the desk. On it lies a manuscript that can be opened and leafed through.",
   enter: "Enter", manuscript: "The draft of “Iisjomfruen”", manuscriptText: "Leaf 1 with its three pasted sections, without a room around it.", manuscriptOpen: "Open the draft",
+  kometen: "The manuscripts of “Kometen” (The Comet, 1869)", kometenText: "A preparatory work, two drafts and the fair copy in 3D. Lost leaves are half transparent.",
 };
 export const ROOM_TEXTS: Record<Lang, typeof da> = { da, en };

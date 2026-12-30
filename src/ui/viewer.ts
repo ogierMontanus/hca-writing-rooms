@@ -104,6 +104,8 @@ export class ManuscriptViewer extends EventTarget {
     this.dispatchEvent(new Event("languagechange"));
   }
   get language(): Lang { return this.lang; }
+  /** Title of the manuscript in the chosen language, once it is loaded. */
+  get heading(): string | null { return this.m ? this.say(this.m.title) : null; }
 
   setMarked(on: boolean): void { this.marked = on; this.scene?.setMarked(on); this.refresh(); }
   setPlain(on: boolean): void { this.plain = on; this.scene?.setPlain(on); this.refresh(); }

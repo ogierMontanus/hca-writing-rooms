@@ -6,6 +6,12 @@ import { RoomViewer } from "./room-viewer";
 import { ROOM_TEXTS } from "./texts";
 import "./rooms.css";
 
+const KOMETEN = [
+  ["kometen-skolemester", "Vor gamle Skolemester (forarbejde)", "Our old schoolmaster (preparatory work)"],
+  ["kometen-kladde1", "1. kladde", "First draft"],
+  ["kometen-kladde2", "2. kladde med overklæbning", "Second draft, with a pasted slip"],
+  ["kometen-renskrift", "Renskrift", "Fair copy"],
+] as const;
 const ROOMS = [rolighed, nyhavn], app = document.getElementById("app")!;
 let lang: Lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "da";
 let viewer: RoomViewer | null = null;
@@ -33,6 +39,8 @@ function home(): HTMLElement {
     h("p", { class: "lead" }, t.lead),
     h("ul", { class: "home-rooms" }, ...ROOMS.map((r) => h("li", {}, h("a", { href: `#${r.id}` }, h("img", { src: `rooms/${r.id}.jpg`, alt: "" }), h("h2", {}, r.title[lang]), h("p", { class: "quiet" }, r.place[lang]), h("p", { class: "go" }, t.enter))))),
     h("section", { class: "home-ms" }, h("h2", {}, t.manuscript), h("p", { class: "quiet" }, t.manuscriptText), h("p", {}, h("a", { class: "go", href: `manuscript.html${lang === "en" ? "?lang=en" : ""}` }, t.manuscriptOpen))),
+    h("section", { class: "home-kometen" }, h("h2", {}, t.kometen), h("p", { class: "quiet" }, t.kometenText),
+      h("ul", {}, ...KOMETEN.map(([id, da, en]) => h("li", {}, h("a", { class: "go", href: `manuscript.html?ms=${id}${lang === "en" ? "&lang=en" : ""}` }, lang === "en" ? en : da))))),
     h("footer", {}, h("p", { class: "quiet" }, t.copyright)));
 }
 addEventListener("hashchange", show);

@@ -40,10 +40,11 @@ export class ManuscriptScene {
   constructor(m: Manuscript, private host: HTMLElement, base: string, private on: SceneEvents,
     loaded: () => void, fail: (url: string) => void) {
     this.state = new ManuscriptState(m);
-    const xs = m.pieces.flatMap((p) => p.outline.map((q) => q[0]));
+    const points = m.pieces.flatMap((p) => [...p.outline, ...(p.missing ?? [])]);
+    const xs = points.map((q) => q[0]);
     this.hinge = Math.min(...xs) - 0.5;
     this.length = Math.max(...xs) - this.hinge;
-    this.height = Math.max(...m.pieces.flatMap((p) => p.outline.map((q) => q[1])));
+    this.height = Math.max(...points.map((q) => q[1]));
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true;
@@ -75,12 +76,20 @@ export class ManuscriptScene {
       t.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
       return t;
     };
-    for (const p of m.pieces) {
-      const sheet = new Sheet(p, p.attach?.side !== "verso", this.hinge, this.length, m.thickness.value,
-        { front: texture(p.front.image), back: texture(p.back.image) }, PLAIN[p.kind]);
+    const blank = () => ({ front: new THREE.Texture(), back: new THREE.Texture() });
+    const add = (key: string, p: Piece) => {
+      const images = p.lost ? blank() : { front: texture(p.front.image), back: texture(p.back.image) };
+      const sheet = new Sheet(p, p.attach?.side !== "verso", this.hinge, this.length, m.thickness.value, images, PLAIN[p.kind]);
       for (const h of p.highlights ?? []) sheet.addHighlight(h.id, h.side, texture(h.image));
-      this.sheets.set(p.id, sheet);
+      this.sheets.set(key, sheet);
       this.scene.add(sheet.group);
+    };
+    for (const p of m.pieces) {
+      add(p.id, p);
+      if (p.missing) {
+        const xs = p.missing.map((q) => q[0]), ys = p.missing.map((q) => q[1]);
+        add(`${p.id}:lost`, { ...p, outline: p.missing, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], lost: true, highlights: [] });
+      }
     }
 
     this.controls = new OrbitControls(this.camera, this.canvas);

@@ -7,9 +7,9 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `index.html` | Entrance with both rooms |
 | `index.html#rolighed` | The balcony room at Rolighed |
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
-| `manuscript.html` | The manuscript alone |
+| `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
 
-Add `?lang=en` before the `#` for English.
+Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.
 
 ## Run
 
@@ -52,7 +52,7 @@ The two woodcuts in `public/rooms/rolighed-1875-*.jpg` are from 1875 and out of 
 
 At Rolighed, clicking the view over the Sound shows Andersen's poem "Rolighed" (1872; public domain), in the wording of *Illustreret Tidende* no. 829, p. 440, with one misprint corrected. The same issue prints the woodcut (p. 442) but no description of the room. That the rooms were on the first floor with a balcony comes from Nicolaj Bøgh, "H.C. Andersens sidste Dage" (nos. 830–831), Niels Oxenvad's introduction on andersen.sdu.dk, and Elith Reumert, *H.C. Andersen og det Melchior'ske Hjem* (1925), which reproduces the woodcut as "Andersen i sit Altanværelse". The sheet hanging over the round table is in the woodcut; making it *Illustreret Tidende* is an addition.
 
-Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`.
+Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`. `manuscript` in the `RoomDef` says where a manuscript lies on the desk, and `manuscript.notes` can say, for each manuscript, how it relates to the room. Without a note, the desk says that the manuscript was put there for the model.
 
 # The manuscript
 
@@ -141,5 +141,17 @@ To add a piece, no code is needed. Add an entry to `pieces` with
 - `today` (optional) for a piece that is elsewhere now: `place`, `text` and `image`.
 
 Further leaves are entries with `kind: "leaf"`, in reading order. Only hinges at the spine are supported.
+
+## More manuscripts
+
+Every folder in `public/manuscripts/` with a `manuscript.json` is a manuscript. No code is needed: put the data file and its images in `public/manuscripts/<id>/`, with the folder's name as `id` in the file. When the site is built, the files are checked and listed in `manuscripts/index.json`, which the pages read. While `npm run dev` is running, the list follows the folder. A faulty file stops the build.
+
+Then the manuscript
+
+- is listed on the entrance page, opening as `manuscript.html?ms=<id>`,
+- can be chosen at the desk in every room, once there is more than one,
+- lies on the desk as its first leaf, with what is pasted on that leaf's recto today (pieces with `today` are left out).
+
+Two optional fields in the data file are for the lists: `name`, e.g. "Kladden til ”Iisjomfruen”" (otherwise the `title`), and `summary`, one line for the entrance page. The list is ordered by `id`.
 
 `tools/extract_pieces.py` made the outlines and images. `tools/extract_strip.py` did the same for the strip. They replace only measured values in the data file, not the texts.

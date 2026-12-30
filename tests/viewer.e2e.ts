@@ -13,7 +13,7 @@ async function open(page: Page, query = ""): Promise<void> {
   page.on("pageerror", (e) => list.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") list.push(m.text()); });
   await page.goto(`/manuscript.html${query}`);
-  await page.evaluate(() => (window as any).viewer.ready);
+  await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready);
 }
 test.afterEach(async ({ page }) => { expect(problems.get(page) ?? []).toEqual([]); });
 

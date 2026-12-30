@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { raw } from "./data";
 
 const problems = new WeakMap<Page, string[]>();
 test.beforeEach(({ page }) => {
@@ -84,7 +85,53 @@ test("the language follows from the entrance to the room, the manuscript and bac
 });
 test("the entrance shows its pictures and leads to the manuscript alone", async ({ page }) => {
   await page.goto("/?lang=en"); await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0) && document.images.length)).toBe(2);
-  await page.locator(".home-ms a").click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.locator(".home-ms a").click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+/** Makes a second manuscript appear in the list: a copy of Iisjomfruen under another id and name, with its images. */
+async function secondManuscript(page: Page): Promise<string[]> {
+  const asked: string[] = [];
+  await page.route("**/manuscripts/index.json", async (r) => {
+    const list = await (await r.fetch()).json(), copy = structuredClone(list[0]);
+    copy.id = "proeve"; copy.name = { da: "Prøvemanuskript", en: "Test manuscript" }; copy.desk.label = { da: "Prøvemanuskript, blad 1", en: "Test manuscript, leaf 1" };
+    return r.fulfill({ json: [...list, copy] });
+  });
+  await page.route("**/manuscripts/proeve/**", async (r) => {
+    asked.push(r.request().url().split("/").pop()!);
+    if (r.request().url().endsWith("manuscript.json")) return r.fulfill({ json: { ...raw(), id: "proeve", name: { da: "Prøvemanuskript", en: "Test manuscript" } } });
+    return r.fulfill({ response: await r.fetch({ url: r.request().url().replace("/proeve/", "/iisjomfruen/") }) });
+  });
+  return asked;
+}
+
+test("every manuscript in the list can be opened from the entrance", async ({ page }) => {
+  await secondManuscript(page); await page.goto("/");
+  const links = page.locator(".home-ms li a"); await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toContainText("Kladden til ”Iisjomfruen”"); await expect(page.locator(".home-ms")).toContainText("vælger du manuskriptet ved skrivebordet");
+  await links.nth(1).click(); await expect(page).toHaveURL(/manuscript\.html\?ms=proeve$/);
+  await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page).toHaveTitle("Prøvemanuskript, blad 1 i 3D");
+});
+for (const id of ["rolighed", "nyhavn"]) {
+  test(`${id}: another manuscript can be chosen at the desk`, async ({ page }) => {
+    const asked = await secondManuscript(page); await page.emulateMedia({ reducedMotion: "reduce" }); await enter(page, id);
+    const choose = page.locator('[data-action="choose"]'); await expect(choose.locator("option")).toHaveText(["Kladden til ”Iisjomfruen”", "Prøvemanuskript"]);
+    await act(page, "desk").click(); await rest(page); await expect(page.locator(".mv-tip").first()).toContainText("vælg et andet");
+    const parts = () => page.evaluate(() => { const g = (window as any).room.scene.room.group; let sheets = 0; g.traverse((o: any) => { if (o.isMesh && o.userData.thing === "manuscript") sheets++; }); return [g.children.length, sheets]; });
+    const before = await parts(); expect(before[1]).toBe(2);
+    await choose.selectOption("proeve"); await expect(page).toHaveURL(/\?ms=proeve#/); await expect(choose).toBeFocused();
+    await expect.poll(() => asked.filter((f) => f.endsWith(".jpg")).sort()).toEqual(["A-front.jpg", "leaf1-front.jpg"]);
+    await expect.poll(() => page.evaluate(() => (window as any).room.scene.room.things.get("manuscript").thing.label.da)).toBe("Prøvemanuskript, blad 1");
+    expect(await parts()).toEqual(before);   // the first manuscript is gone from the desk, not lying under the new one
+    await act(page, "thing:manuscript").click(); await expect(page.locator(".rv-card")).toContainText("lagt på bordet til modellen");
+    await act(page, "open").click(); await page.evaluate(() => (window as any).room.manuscript.ready);
+    expect(asked).toContain("manuscript.json"); await page.keyboard.press("Escape"); await expect(overlay(page)).toBeHidden();
+    // The choice follows into the other room
+    await act(page, "all").click(); await page.locator(`a[href="#${id === "rolighed" ? "nyhavn" : "rolighed"}"]`).click(); await ready(page);
+    await expect(page.locator('[data-action="choose"]')).toHaveValue("proeve");
+  });
+}
+test("with one manuscript there is nothing to choose", async ({ page }) => {
+  await enter(page, "rolighed"); await expect(act(page, "open")).toBeVisible(); await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
 });
 
 /** Stands in for the museum's servers, so that the tests neither need nor load them. */

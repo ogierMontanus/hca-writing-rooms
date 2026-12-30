@@ -247,8 +247,8 @@ export const rolighed: RoomDef = {
   start: { at: [1.75, 1.62, 5.2], look: [1.8, 1.25, 0] },
   source: { at: EYE, look: [EYE[0], EYE[1], 0], fov: 37.4, shift: [.2686, .1675], label: { da: "Som på træsnittet", en: "As in the woodcut" } },
   desk: { at: [2.5, 1.4, 1.45], look: [DESK_X(), .75, 1.5] },
-  manuscript: { url: "manuscripts/iisjomfruen/manuscript.json", at: [W - .37, .753, 1.58], turn: -Math.PI / 2, note: {
-    da: "”Iisjomfruen” er ikke skrevet på Rolighed. Kladden blev til i Brunnen, Maxen og Sorø i sommeren 1861.", en: "“Iisjomfruen” was not written at Rolighed. The draft came about in Brunnen, Maxen and Sorø in the summer of 1861." } },
+  manuscript: { at: [W - .37, .753, 1.58], turn: -Math.PI / 2, notes: { iisjomfruen: {
+    da: "”Iisjomfruen” er ikke skrevet på Rolighed. Kladden blev til i Brunnen, Maxen og Sorø i sommeren 1861.", en: "“Iisjomfruen” was not written at Rolighed. The draft came about in Brunnen, Maxen and Sorø in the summer of 1861." } } },
   build(room) {
     shell(room); furniture(room);
     room.lights.add(new THREE.HemisphereLight("#eef1f0", "#8d6d48", 1.35));

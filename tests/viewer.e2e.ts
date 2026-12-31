@@ -226,4 +226,3 @@ test("can be embedded, closed and opened again", async ({ page }) => {
   });
   expect(log).toEqual(["true", "close", "true", "true", "0"]);
 });
-

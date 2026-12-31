@@ -8,6 +8,7 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `index.html#rolighed` | The balcony room at Rolighed |
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
 | `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
+| `manuscript.html?ms=kometen-kladde2` | A manuscript of "Kometen", see below |
 
 Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.
 
@@ -52,6 +53,8 @@ The two woodcuts in `public/rooms/rolighed-1875-*.jpg` are from 1875 and out of 
 
 At Rolighed, clicking the view over the Sound shows Andersen's poem "Rolighed" (1872; public domain), in the wording of *Illustreret Tidende* no. 829, p. 440, with one misprint corrected. The same issue prints the woodcut (p. 442) but no description of the room. That the rooms were on the first floor with a balcony comes from Nicolaj Bøgh, "H.C. Andersens sidste Dage" (nos. 830–831), Niels Oxenvad's introduction on andersen.sdu.dk, and Elith Reumert, *H.C. Andersen og det Melchior'ske Hjem* (1925), which reproduces the woodcut as "Andersen i sit Altanværelse". The sheet hanging over the round table is in the woodcut; making it *Illustreret Tidende* is an addition.
 
+The room's text also quotes Andersen's letter to Countess Mimi Holstein, Rolighed, 28 June 1874, about sitting on his balcony and watching the ships (printed in *Anderseniana* 1938, p. 290; taken from an OCR copy, not yet checked against the print).
+
 Each room is one file, `src/rooms/rolighed.ts` or `src/rooms/nyhavn.ts`, in metres, with the sources in its notes. To add a room, write a `RoomDef` (`src/rooms/types.ts`), list it in `src/rooms/main.ts` and put a preview image in `public/rooms/<id>.jpg`. `manuscript` in the `RoomDef` says where a manuscript lies on the desk, and `manuscript.notes` can say, for each manuscript, how it relates to the room. Without a note, the desk says that the manuscript was put there for the model.
 
 # The manuscript
@@ -72,6 +75,41 @@ A structural model: no folds, relief or paper texture yet.
 - **Leaf size:** 215 × 268 mm, from the edition's manuscript description (unpublished).
 - **Pictures:** fetched by the visitor's browser from `img.andersen.sdu.dk`; they are not stored in this repository.
 - **Simplified:** the slips turn at the spine with their leaf. In reality each hangs on a small guard at the left or right side. Folds, such as the one on the slip that reaches below leaf 2, are not modelled.
+
+## "Kometen" (1869)
+
+Four models, made by `tools/make_kometen.py` from the facsimiles on the image server. Sizes and structure follow the edition's manuscript description, which is not yet published. No transcription is included.
+
+| `?ms=` | Manuscript | Photographs |
+|---|---|---|
+| `kometen-skolemester` | "Vor gamle Skolemester", preparatory work. Royal Danish Library, Collin 36, 4°, V:10 | `99123644064205763_0001`–`0004` |
+| `kometen-kladde1` | First draft, bifolium shown as two leaves; the lost continuation half transparent. NKS 2586 fol., II:2 | `99123883500105763_0001`–`0004` (envelope `0005`, `0006`) |
+| `kometen-kladde2` | Second draft with the slip on 1 verso, which can be lifted; the lost half of leaf 3 half transparent. Collin 36, 4°, IV:117 | `99123644262505763_0001`–`0008` |
+| `kometen-renskrift` | Fair copy. Collin 36, 4°, IV:118 | `99123644262405763_0001`–`0004` |
+
+A piece with `"lost": true` is a leaf that is not preserved; `missing` on a leaf is the lost part of it. Both are drawn half transparent.
+
+The sizes of the first draft are estimated from the photographs (the envelope as scale), and the outline of the slip was marked by eye. The gathering of the first draft (one bifolium) is not modelled.
+
+## Image server
+
+The facsimiles come from the image server of the H.C. Andersen Centre, `img.andersen.sdu.dk`, which follows the [IIIF Image API 2](https://iiif.io/api/image/2.1/). They are fetched by the visitor's browser and are not stored in this repository. The server allows requests from other sites.
+
+Example: <https://img.andersen.sdu.dk/iiif/2/99123798549505763_0051.tif/full/1200,/0/default.jpg>
+
+```
+https://img.andersen.sdu.dk/iiif/2/{identifier}/{region}/{size}/{rotation}/{quality}.{format}
+```
+
+| Part | In the example | Other values |
+|---|---|---|
+| identifier | `99123798549505763_0051.tif` | record number, `_`, image number with four digits |
+| region | `full` | `x,y,width,height` in pixels of the original; `square`; `pct:x,y,w,h` |
+| size | `1200,` (1200 px wide) | `,800` (800 px high); `full`; `pct:50`; `!w,h` |
+| rotation | `0` | `90`, `180`, `270`; `!0` mirrors |
+| quality.format | `default.jpg` | `gray`, `bitonal`; `png`, `tif` |
+
+Size and scan data of one image: `.../{identifier}/info.json`. The resolution stated there (400 dpi) does not agree with the measured size of the leaves; do not use it as a scale.
 
 ## Embed
 
@@ -104,6 +142,7 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 | `public/manuscripts/iisjomfruen/` (Royal Danish Library) | CC0. Photo: Maja Atterstig |
 | `public/rooms/rolighed-1875-*.jpg` | Out of copyright (1875) |
 | Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
+| Facsimiles of "Kometen" (not in this repository) | On `img.andersen.sdu.dk`; rights not checked |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy

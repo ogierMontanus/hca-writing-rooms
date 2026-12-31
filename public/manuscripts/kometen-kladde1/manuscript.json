@@ -1,0 +1,897 @@
+{
+ "format": 1,
+ "id": "kometen-kladde1",
+ "title": {
+  "da": "”Kometen”, 1. kladde",
+  "en": "“Kometen”, first draft"
+ },
+ "name": {
+  "da": "1. kladde til ”Kometen”",
+  "en": "First draft of “Kometen”"
+ },
+ "summary": {
+  "da": "Dobbeltblad i folio. Den tabte fortsættelse er halvt gennemsigtig.",
+  "en": "A folio bifolium. The lost continuation is half transparent."
+ },
+ "shelfmark": "Det Kgl. Bibliotek, Ny Kongelige Samling 2586 folio, II:2",
+ "units": "mm",
+ "thickness": {
+  "value": 0.1,
+  "status": "assumed"
+ },
+ "about": {
+  "work": {
+   "da": "”Kometen”, 1. kladde",
+   "en": "“Kometen”, first draft"
+  },
+  "paragraphs": [
+   {
+    "da": "Andersen skrev eventyret i slutningen af januar 1869. Første kladde er et dobbeltblad i folio; den øverste halvdel af teksten på 1 recto er slettet.",
+    "en": "Andersen wrote the tale at the end of January 1869. The first draft is a folio bifolium; the upper half of the text on 1 recto is deleted."
+   },
+   {
+    "da": "Bladene er vist hver for sig. Fortsættelsen er tabt og står halvt gennemsigtig bagest.",
+    "en": "The two leaves are shown separately. The continuation is lost and stands half transparent at the back."
+   }
+  ],
+  "stages": [],
+  "notes": [
+   {
+    "da": "Målene (ca. 211 × 338 mm) er beregnet ud fra fotografierne med kuverten som målestok.",
+    "en": "The size (about 211 × 338 mm) is calculated from the photographs, with the envelope as the scale."
+   }
+  ],
+  "credit": {
+   "da": "Faksimiler: billedserveren img.andersen.sdu.dk. Rettighederne til fotografierne er ikke undersøgt for denne model. Mål og opbygning efter manuskriptbeskrivelsen til udgaven (ikke udgivet).",
+   "en": "Facsimiles: the image server img.andersen.sdu.dk. The rights to the photographs have not been checked for this model. Sizes and structure follow the edition's manuscript description (unpublished)."
+  },
+  "more": {
+   "text": {
+    "da": "Manuskriptet har ligget i en gul kuvert.",
+    "en": "The manuscript was kept in a yellow envelope."
+   },
+   "url": "https://img.andersen.sdu.dk/iiif/2/99123883500105763_0005.tif/full/1400,/0/default.jpg",
+   "label": "Kuvertens forside (0005)"
+  }
+ },
+ "pieces": [
+  {
+   "id": "leaf1",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 1",
+    "en": "Leaf 1"
+   },
+   "outline": [
+    [
+     0.95,
+     0.71
+    ],
+    [
+     12.8,
+     0.48
+    ],
+    [
+     21.81,
+     0.24
+    ],
+    [
+     30.58,
+     0.24
+    ],
+    [
+     39.36,
+     0.24
+    ],
+    [
+     48.13,
+     0.24
+    ],
+    [
+     56.9,
+     0.48
+    ],
+    [
+     65.67,
+     0.24
+    ],
+    [
+     74.44,
+     0.24
+    ],
+    [
+     83.45,
+     0.24
+    ],
+    [
+     92.22,
+     0.24
+    ],
+    [
+     101.0,
+     0.24
+    ],
+    [
+     109.77,
+     0.48
+    ],
+    [
+     118.54,
+     0.24
+    ],
+    [
+     127.31,
+     0.24
+    ],
+    [
+     136.32,
+     0.24
+    ],
+    [
+     145.09,
+     0.48
+    ],
+    [
+     153.86,
+     0.48
+    ],
+    [
+     162.64,
+     0.48
+    ],
+    [
+     171.41,
+     0.48
+    ],
+    [
+     180.18,
+     0.24
+    ],
+    [
+     188.95,
+     0.48
+    ],
+    [
+     197.96,
+     0.95
+    ],
+    [
+     208.39,
+     1.43
+    ],
+    [
+     208.39,
+     20.66
+    ],
+    [
+     208.39,
+     34.92
+    ],
+    [
+     208.63,
+     48.93
+    ],
+    [
+     208.63,
+     63.18
+    ],
+    [
+     208.87,
+     77.2
+    ],
+    [
+     208.87,
+     91.21
+    ],
+    [
+     209.1,
+     105.46
+    ],
+    [
+     209.1,
+     119.48
+    ],
+    [
+     209.1,
+     133.73
+    ],
+    [
+     208.87,
+     147.74
+    ],
+    [
+     208.63,
+     161.76
+    ],
+    [
+     208.87,
+     176.01
+    ],
+    [
+     208.87,
+     190.02
+    ],
+    [
+     208.87,
+     204.04
+    ],
+    [
+     208.63,
+     218.29
+    ],
+    [
+     208.63,
+     232.3
+    ],
+    [
+     208.63,
+     246.55
+    ],
+    [
+     208.39,
+     260.57
+    ],
+    [
+     208.16,
+     274.58
+    ],
+    [
+     208.16,
+     288.83
+    ],
+    [
+     208.16,
+     302.85
+    ],
+    [
+     208.16,
+     317.1
+    ],
+    [
+     208.16,
+     337.52
+    ],
+    [
+     197.96,
+     337.52
+    ],
+    [
+     188.95,
+     337.52
+    ],
+    [
+     180.18,
+     337.76
+    ],
+    [
+     171.41,
+     338.0
+    ],
+    [
+     162.64,
+     338.0
+    ],
+    [
+     153.86,
+     338.0
+    ],
+    [
+     145.09,
+     338.0
+    ],
+    [
+     136.32,
+     337.76
+    ],
+    [
+     127.31,
+     337.76
+    ],
+    [
+     118.54,
+     337.76
+    ],
+    [
+     109.77,
+     337.76
+    ],
+    [
+     101.0,
+     337.76
+    ],
+    [
+     92.22,
+     337.52
+    ],
+    [
+     83.45,
+     337.52
+    ],
+    [
+     74.44,
+     337.52
+    ],
+    [
+     65.67,
+     337.52
+    ],
+    [
+     56.9,
+     337.52
+    ],
+    [
+     48.13,
+     337.52
+    ],
+    [
+     39.36,
+     337.52
+    ],
+    [
+     30.58,
+     337.52
+    ],
+    [
+     21.81,
+     337.52
+    ],
+    [
+     12.8,
+     337.52
+    ],
+    [
+     0.24,
+     337.29
+    ],
+    [
+     0.0,
+     317.1
+    ],
+    [
+     0.0,
+     302.85
+    ],
+    [
+     0.0,
+     288.83
+    ],
+    [
+     0.24,
+     274.58
+    ],
+    [
+     0.24,
+     260.57
+    ],
+    [
+     0.47,
+     246.55
+    ],
+    [
+     0.24,
+     232.3
+    ],
+    [
+     0.47,
+     218.29
+    ],
+    [
+     0.47,
+     204.04
+    ],
+    [
+     0.47,
+     190.02
+    ],
+    [
+     0.47,
+     176.01
+    ],
+    [
+     0.95,
+     161.76
+    ],
+    [
+     0.47,
+     147.74
+    ],
+    [
+     0.47,
+     133.73
+    ],
+    [
+     0.71,
+     119.48
+    ],
+    [
+     0.71,
+     105.46
+    ],
+    [
+     0.71,
+     91.21
+    ],
+    [
+     0.71,
+     77.2
+    ],
+    [
+     0.71,
+     63.18
+    ],
+    [
+     0.71,
+     48.93
+    ],
+    [
+     0.95,
+     34.92
+    ],
+    [
+     0.95,
+     20.66
+    ]
+   ],
+   "box": [
+    0,
+    0.0,
+    211,
+    338.0
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123883500105763_0001.tif/97,39,8652,13833/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123883500105763_0002.tif/58,39,8664,13819/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "derived",
+    "position": "derived",
+    "order": "derived"
+   }
+  },
+  {
+   "id": "leaf2",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 2",
+    "en": "Leaf 2"
+   },
+   "outline": [
+    [
+     0.0,
+     0.24
+    ],
+    [
+     13.01,
+     0.24
+    ],
+    [
+     21.76,
+     0.24
+    ],
+    [
+     30.51,
+     0.24
+    ],
+    [
+     39.27,
+     0.0
+    ],
+    [
+     48.02,
+     0.0
+    ],
+    [
+     57.01,
+     0.0
+    ],
+    [
+     65.76,
+     0.24
+    ],
+    [
+     74.51,
+     0.24
+    ],
+    [
+     83.26,
+     0.24
+    ],
+    [
+     92.25,
+     0.24
+    ],
+    [
+     101.01,
+     0.24
+    ],
+    [
+     109.76,
+     0.24
+    ],
+    [
+     118.51,
+     0.0
+    ],
+    [
+     127.5,
+     0.24
+    ],
+    [
+     136.25,
+     0.24
+    ],
+    [
+     145.0,
+     0.24
+    ],
+    [
+     153.76,
+     0.24
+    ],
+    [
+     162.74,
+     0.24
+    ],
+    [
+     171.5,
+     0.24
+    ],
+    [
+     180.25,
+     0.24
+    ],
+    [
+     189.0,
+     0.48
+    ],
+    [
+     197.75,
+     0.48
+    ],
+    [
+     211.0,
+     1.2
+    ],
+    [
+     211.0,
+     20.86
+    ],
+    [
+     210.76,
+     34.76
+    ],
+    [
+     210.76,
+     48.9
+    ],
+    [
+     210.53,
+     63.05
+    ],
+    [
+     210.53,
+     77.19
+    ],
+    [
+     210.29,
+     91.33
+    ],
+    [
+     210.29,
+     105.48
+    ],
+    [
+     210.05,
+     119.62
+    ],
+    [
+     210.05,
+     133.52
+    ],
+    [
+     210.05,
+     147.67
+    ],
+    [
+     210.05,
+     161.81
+    ],
+    [
+     210.05,
+     175.95
+    ],
+    [
+     210.05,
+     190.1
+    ],
+    [
+     209.82,
+     204.24
+    ],
+    [
+     210.05,
+     218.14
+    ],
+    [
+     210.05,
+     232.29
+    ],
+    [
+     210.05,
+     246.43
+    ],
+    [
+     210.29,
+     260.57
+    ],
+    [
+     210.53,
+     274.71
+    ],
+    [
+     210.53,
+     288.86
+    ],
+    [
+     210.76,
+     303.0
+    ],
+    [
+     211.0,
+     316.9
+    ],
+    [
+     207.22,
+     331.29
+    ],
+    [
+     197.75,
+     336.56
+    ],
+    [
+     189.0,
+     337.52
+    ],
+    [
+     180.25,
+     337.76
+    ],
+    [
+     171.5,
+     337.76
+    ],
+    [
+     162.74,
+     337.76
+    ],
+    [
+     153.76,
+     338.0
+    ],
+    [
+     145.0,
+     338.0
+    ],
+    [
+     136.25,
+     338.0
+    ],
+    [
+     127.5,
+     338.0
+    ],
+    [
+     118.51,
+     338.0
+    ],
+    [
+     109.76,
+     338.0
+    ],
+    [
+     101.01,
+     338.0
+    ],
+    [
+     92.25,
+     337.76
+    ],
+    [
+     83.26,
+     338.0
+    ],
+    [
+     74.51,
+     337.76
+    ],
+    [
+     65.76,
+     337.76
+    ],
+    [
+     57.01,
+     337.76
+    ],
+    [
+     48.02,
+     337.76
+    ],
+    [
+     39.27,
+     337.76
+    ],
+    [
+     30.51,
+     337.76
+    ],
+    [
+     21.76,
+     337.76
+    ],
+    [
+     13.01,
+     337.52
+    ],
+    [
+     0.0,
+     337.52
+    ],
+    [
+     0.0,
+     316.9
+    ],
+    [
+     0.0,
+     303.0
+    ],
+    [
+     0.0,
+     288.86
+    ],
+    [
+     0.0,
+     274.71
+    ],
+    [
+     0.0,
+     260.57
+    ],
+    [
+     0.0,
+     246.43
+    ],
+    [
+     0.0,
+     232.29
+    ],
+    [
+     0.0,
+     218.14
+    ],
+    [
+     0.0,
+     204.24
+    ],
+    [
+     0.0,
+     190.1
+    ],
+    [
+     0.0,
+     175.95
+    ],
+    [
+     0.0,
+     161.81
+    ],
+    [
+     0.0,
+     147.67
+    ],
+    [
+     0.0,
+     133.52
+    ],
+    [
+     0.0,
+     119.62
+    ],
+    [
+     0.0,
+     105.48
+    ],
+    [
+     0.0,
+     91.33
+    ],
+    [
+     0.0,
+     77.19
+    ],
+    [
+     0.0,
+     63.05
+    ],
+    [
+     0.0,
+     48.9
+    ],
+    [
+     0.0,
+     34.76
+    ],
+    [
+     0.0,
+     20.86
+    ]
+   ],
+   "box": [
+    0,
+    0.0,
+    211,
+    338.0
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123883500105763_0003.tif/0,78,8711,13770/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123883500105763_0004.tif/0,49,8794,13823/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "derived",
+    "position": "derived",
+    "order": "derived"
+   }
+  },
+  {
+   "id": "lost",
+   "kind": "leaf",
+   "lost": true,
+   "label": {
+    "da": "Tabt fortsættelse",
+    "en": "Lost continuation"
+   },
+   "description": {
+    "da": "Teksten slutter midt i en sætning på 2 verso. Resten må have stået på et løst blad eller et dobbeltblad, som ikke er bevaret. Her vist som ét halvt gennemsigtigt blad.",
+    "en": "The text breaks off in the middle of a sentence on 2 verso. The rest must have been on a loose leaf or a bifolium that is not preserved. Shown here as one half-transparent leaf."
+   },
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     211,
+     0
+    ],
+    [
+     211,
+     338
+    ],
+    [
+     0,
+     338
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    211,
+    338
+   ],
+   "front": {
+    "image": ""
+   },
+   "back": {
+    "image": ""
+   },
+   "status": {
+    "outline": "assumed",
+    "position": "derived",
+    "order": "derived"
+   }
+  }
+ ]
+}

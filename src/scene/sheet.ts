@@ -57,6 +57,10 @@ export class Sheet {
     this.mesh = new THREE.Mesh(g, [paper(this.maps[0]!), paper(this.maps[1]!),
       new THREE.MeshLambertMaterial({ color: "#cfc3a8", side: THREE.DoubleSide })]);
     this.mesh.castShadow = this.mesh.receiveShadow = true;
+    if (piece.lost) {        // a ghost: what is not preserved can be seen through
+      for (const m of this.mesh.material) { m.map = null; m.color.set("#f3ead2"); m.transparent = true; m.opacity = 0.32; m.depthWrite = false; }
+      this.mesh.castShadow = false;
+    }
     this.mesh.frustumCulled = false;
     this.mesh.userData.id = piece.id;
 
@@ -79,6 +83,7 @@ export class Sheet {
   }
 
   setPlain(plain: boolean): void {
+    if (this.piece.lost) return;
     this.mesh.material.slice(0, 2).forEach((m, i) => {
       m.map = plain ? null : this.maps[i]!;
       m.color.set(plain ? this.plain[i]! : "#ffffff");

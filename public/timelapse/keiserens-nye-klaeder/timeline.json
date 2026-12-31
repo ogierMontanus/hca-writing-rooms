@@ -1,0 +1,1698 @@
+{
+ "id": "keiserens-nye-klaeder",
+ "title": "Keiserens nye Klæder",
+ "source": "Trykmanuskriptet, Odense Bys Museer HCA/XVIII-58-B, 4 recto, slutningen fra »Saa gik Keiseren i Procession«",
+ "tei": "manus-data/data/works/keiserens-nye-klaeder/trykmanuskript_OBM-HCA-XVIII-58-B.xml",
+ "facs": "OBM-HCA-XVIII-58-B_fax008.tif",
+ "iiif": "https://img.andersen.sdu.dk/iiif/2/",
+ "imageSize": [
+  1426,
+  1899
+ ],
+ "region": [
+  16,
+  455,
+  1336,
+  1245
+ ],
+ "segments": [
+  {
+   "kind": "word",
+   "text": "Saa",
+   "line": 0,
+   "token": 0,
+   "join": false,
+   "length": 414.2,
+   "box": [
+    179,
+    18,
+    281,
+    102
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "gik",
+   "line": 0,
+   "token": 1,
+   "join": false,
+   "length": 339.0,
+   "box": [
+    311,
+    19,
+    411,
+    101
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Keiseren",
+   "line": 0,
+   "token": 2,
+   "join": false,
+   "length": 611.3,
+   "box": [
+    448,
+    0,
+    672,
+    101
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "i",
+   "line": 0,
+   "token": 3,
+   "join": false,
+   "length": 52.0,
+   "box": [
+    710,
+    15,
+    748,
+    69
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Procession",
+   "line": 0,
+   "token": 4,
+   "join": false,
+   "length": 955.8,
+   "box": [
+    749,
+    4,
+    1110,
+    87
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "under",
+   "line": 0,
+   "token": 5,
+   "join": false,
+   "length": 369.4,
+   "box": [
+    1141,
+    1,
+    1327,
+    56
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "den",
+   "line": 1,
+   "token": 0,
+   "join": false,
+   "length": 235.9,
+   "box": [
+    7,
+    83,
+    105,
+    134
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "deilig",
+   "line": 1,
+   "token": 1,
+   "join": false,
+   "length": 429.6,
+   "box": [
+    144,
+    83,
+    323,
+    154
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Thronhimmel",
+   "line": 1,
+   "token": 2,
+   "join": false,
+   "length": 1172.5,
+   "box": [
+    324,
+    74,
+    778,
+    158
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "og",
+   "line": 1,
+   "token": 3,
+   "join": false,
+   "length": 194.9,
+   "box": [
+    779,
+    88,
+    834,
+    162
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "alle",
+   "line": 1,
+   "token": 4,
+   "join": false,
+   "length": 445.8,
+   "box": [
+    868,
+    83,
+    1000,
+    144
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Mennesker",
+   "line": 1,
+   "token": 5,
+   "join": false,
+   "length": 846.6,
+   "box": [
+    1041,
+    68,
+    1335,
+    154
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "paa",
+   "line": 2,
+   "token": 0,
+   "join": false,
+   "length": 290.2,
+   "box": [
+    7,
+    161,
+    123,
+    237
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Gaden",
+   "line": 2,
+   "token": 1,
+   "join": false,
+   "length": 468.2,
+   "box": [
+    152,
+    140,
+    318,
+    215
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "og",
+   "line": 2,
+   "token": 2,
+   "join": false,
+   "length": 319.0,
+   "box": [
+    352,
+    150,
+    432,
+    225
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "i",
+   "line": 2,
+   "token": 3,
+   "join": false,
+   "length": 21.1,
+   "box": [
+    463,
+    165,
+    481,
+    182
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Vinduerne",
+   "line": 2,
+   "token": 4,
+   "join": false,
+   "length": 782.6,
+   "box": [
+    527,
+    128,
+    855,
+    215
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "sagde:",
+   "line": 2,
+   "token": 5,
+   "join": false,
+   "length": 624.2,
+   "box": [
+    900,
+    135,
+    1074,
+    215
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "“Gud,",
+   "line": 2,
+   "token": 6,
+   "join": false,
+   "length": 575.8,
+   "box": [
+    1103,
+    137,
+    1303,
+    225
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hvor",
+   "line": 3,
+   "token": 0,
+   "join": false,
+   "length": 467.0,
+   "box": [
+    14,
+    206,
+    148,
+    300
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Keiserens",
+   "line": 3,
+   "token": 1,
+   "join": false,
+   "length": 802.8,
+   "box": [
+    149,
+    187,
+    447,
+    289
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "nye",
+   "line": 3,
+   "token": 2,
+   "join": false,
+   "length": 272.6,
+   "box": [
+    488,
+    231,
+    582,
+    297
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Klæder",
+   "line": 3,
+   "token": 3,
+   "join": false,
+   "length": 456.7,
+   "box": [
+    607,
+    196,
+    792,
+    247
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "d",
+   "line": 3,
+   "token": 4,
+   "join": false,
+   "length": 133.3,
+   "box": [
+    810,
+    198,
+    868,
+    249
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "ere",
+   "line": 3,
+   "token": 5,
+   "join": false,
+   "length": 185.9,
+   "box": [
+    869,
+    230,
+    985,
+    261
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "mageløse!",
+   "line": 3,
+   "token": 6,
+   "join": false,
+   "length": 841.9,
+   "box": [
+    1036,
+    195,
+    1335,
+    274
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hvilket",
+   "line": 4,
+   "token": 0,
+   "join": false,
+   "length": 615.3,
+   "box": [
+    29,
+    275,
+    263,
+    344
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "deiligt",
+   "line": 4,
+   "token": 1,
+   "join": false,
+   "length": 524.9,
+   "box": [
+    289,
+    271,
+    488,
+    348
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Slæb,",
+   "line": 4,
+   "token": 2,
+   "join": false,
+   "length": 544.9,
+   "box": [
+    525,
+    266,
+    678,
+    353
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "og",
+   "line": 4,
+   "token": 3,
+   "join": false,
+   "length": 398.6,
+   "box": [
+    679,
+    293,
+    788,
+    361
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Kjolen,",
+   "line": 4,
+   "token": 4,
+   "join": false,
+   "length": 638.3,
+   "box": [
+    789,
+    247,
+    1023,
+    348
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hvor",
+   "line": 4,
+   "token": 5,
+   "join": false,
+   "length": 540.6,
+   "box": [
+    1024,
+    267,
+    1216,
+    362
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "den",
+   "line": 4,
+   "token": 6,
+   "join": false,
+   "length": 193.8,
+   "box": [
+    1236,
+    252,
+    1335,
+    310
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "sidder",
+   "line": 5,
+   "token": 0,
+   "join": false,
+   "length": 645.1,
+   "box": [
+    10,
+    337,
+    198,
+    421
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "smukt!",
+   "line": 5,
+   "token": 1,
+   "join": false,
+   "length": 249.1,
+   "box": [
+    219,
+    327,
+    464,
+    422
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "velsignet!”",
+   "line": 5,
+   "token": 2,
+   "join": false,
+   "length": 1034.3,
+   "box": [
+    484,
+    326,
+    773,
+    432
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "–",
+   "line": 5,
+   "token": 3,
+   "join": false,
+   "sentenceEnd": true,
+   "length": 79.8,
+   "box": [
+    774,
+    351,
+    821,
+    389
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Ingen",
+   "line": 5,
+   "token": 4,
+   "join": false,
+   "length": 468.6,
+   "box": [
+    829,
+    344,
+    1002,
+    413
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "vilde",
+   "line": 5,
+   "token": 5,
+   "join": false,
+   "length": 432.6,
+   "box": [
+    1040,
+    334,
+    1169,
+    393
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "lade",
+   "line": 5,
+   "token": 6,
+   "join": false,
+   "length": 324.0,
+   "box": [
+    1206,
+    338,
+    1314,
+    392
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "sig",
+   "line": 6,
+   "token": 0,
+   "join": false,
+   "length": 212.7,
+   "box": [
+    26,
+    405,
+    87,
+    491
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "mærke",
+   "line": 6,
+   "token": 1,
+   "join": false,
+   "length": 363.5,
+   "box": [
+    121,
+    403,
+    280,
+    465
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "med",
+   "line": 6,
+   "token": 2,
+   "join": false,
+   "length": 273.6,
+   "box": [
+    311,
+    396,
+    463,
+    491
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "at",
+   "line": 6,
+   "token": 3,
+   "join": false,
+   "length": 145.9,
+   "box": [
+    464,
+    411,
+    549,
+    479
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "han",
+   "line": 6,
+   "token": 4,
+   "join": false,
+   "length": 335.4,
+   "box": [
+    573,
+    395,
+    688,
+    494
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "intet",
+   "line": 6,
+   "token": 5,
+   "join": false,
+   "length": 403.2,
+   "box": [
+    734,
+    411,
+    908,
+    487
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "saae,",
+   "line": 6,
+   "token": 6,
+   "join": false,
+   "length": 406.7,
+   "box": [
+    926,
+    396,
+    1065,
+    475
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "for",
+   "line": 6,
+   "token": 7,
+   "join": false,
+   "length": 333.0,
+   "box": [
+    1066,
+    402,
+    1203,
+    474
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "saa",
+   "line": 6,
+   "token": 8,
+   "join": false,
+   "length": 332.0,
+   "box": [
+    1204,
+    395,
+    1322,
+    467
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "havde",
+   "line": 7,
+   "token": 0,
+   "join": false,
+   "length": 486.3,
+   "box": [
+    27,
+    466,
+    202,
+    539
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "han",
+   "line": 7,
+   "token": 1,
+   "join": false,
+   "length": 307.4,
+   "box": [
+    226,
+    461,
+    336,
+    561
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "jo",
+   "line": 7,
+   "token": 2,
+   "join": false,
+   "length": 163.7,
+   "box": [
+    357,
+    491,
+    426,
+    545
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "ikke",
+   "line": 7,
+   "token": 3,
+   "join": false,
+   "length": 250.9,
+   "box": [
+    466,
+    455,
+    565,
+    550
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "duet",
+   "line": 7,
+   "token": 4,
+   "join": false,
+   "length": 420.6,
+   "box": [
+    566,
+    461,
+    750,
+    515
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "i",
+   "line": 7,
+   "token": 5,
+   "join": false,
+   "length": 39.6,
+   "box": [
+    784,
+    493,
+    810,
+    512
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "sit",
+   "line": 7,
+   "token": 6,
+   "join": false,
+   "length": 213.1,
+   "box": [
+    830,
+    460,
+    888,
+    538
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Embede,",
+   "line": 7,
+   "token": 7,
+   "join": false,
+   "length": 846.8,
+   "box": [
+    889,
+    459,
+    1183,
+    553
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "eller",
+   "line": 7,
+   "token": 8,
+   "join": false,
+   "length": 386.7,
+   "box": [
+    1212,
+    462,
+    1335,
+    511
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "været",
+   "line": 8,
+   "token": 0,
+   "join": false,
+   "length": 421.3,
+   "box": [
+    13,
+    537,
+    205,
+    596
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "meget",
+   "line": 8,
+   "token": 1,
+   "join": false,
+   "length": 422.8,
+   "box": [
+    246,
+    526,
+    440,
+    614
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "dum.",
+   "line": 8,
+   "token": 2,
+   "join": false,
+   "sentenceEnd": true,
+   "length": 192.9,
+   "box": [
+    470,
+    516,
+    618,
+    577
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Ingen",
+   "line": 8,
+   "token": 3,
+   "join": false,
+   "length": 413.5,
+   "box": [
+    683,
+    526,
+    813,
+    616
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "af",
+   "line": 8,
+   "token": 4,
+   "join": false,
+   "length": 198.4,
+   "box": [
+    814,
+    551,
+    953,
+    601
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Keiserens",
+   "line": 8,
+   "token": 5,
+   "join": false,
+   "length": 857.3,
+   "box": [
+    954,
+    523,
+    1301,
+    604
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Klæder",
+   "line": 9,
+   "token": 0,
+   "join": false,
+   "length": 523.1,
+   "box": [
+    7,
+    604,
+    210,
+    671
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "havde",
+   "line": 9,
+   "token": 1,
+   "join": false,
+   "length": 524.7,
+   "box": [
+    230,
+    596,
+    423,
+    688
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "s",
+   "line": 9,
+   "token": 2,
+   "join": false,
+   "length": 424.7,
+   "box": [
+    424,
+    585,
+    501,
+    692
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "gjort",
+   "line": 9,
+   "token": 3,
+   "join": false,
+   "length": 513.6,
+   "box": [
+    502,
+    582,
+    648,
+    688
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "saadan",
+   "line": 9,
+   "token": 4,
+   "join": false,
+   "length": 650.4,
+   "box": [
+    649,
+    593,
+    868,
+    684
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Lykke.",
+   "line": 9,
+   "token": 5,
+   "join": false,
+   "sentenceEnd": true,
+   "length": 720.8,
+   "box": [
+    898,
+    592,
+    1081,
+    704
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "“Den",
+   "line": 10,
+   "token": 0,
+   "join": false,
+   "paragraph": true,
+   "length": 384.4,
+   "box": [
+    7,
+    689,
+    298,
+    766
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Dragt",
+   "line": 10,
+   "token": 1,
+   "join": false,
+   "length": 574.3,
+   "box": [
+    333,
+    685,
+    493,
+    767
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "maa",
+   "line": 10,
+   "token": 2,
+   "join": false,
+   "length": 214.4,
+   "box": [
+    494,
+    684,
+    635,
+    772
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "jeg",
+   "line": 10,
+   "token": 3,
+   "join": false,
+   "length": 294.7,
+   "box": [
+    636,
+    690,
+    741,
+    761
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "rigtig",
+   "line": 10,
+   "token": 4,
+   "join": false,
+   "length": 357.2,
+   "box": [
+    742,
+    696,
+    901,
+    767
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "have",
+   "line": 10,
+   "token": 5,
+   "join": false,
+   "length": 377.3,
+   "box": [
+    902,
+    681,
+    1053,
+    765
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "paa",
+   "line": 10,
+   "token": 6,
+   "join": false,
+   "length": 201.9,
+   "box": [
+    1054,
+    697,
+    1173,
+    739
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hver",
+   "line": 10,
+   "token": 7,
+   "join": false,
+   "length": 336.3,
+   "box": [
+    1174,
+    670,
+    1335,
+    740
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Gang",
+   "line": 11,
+   "token": 0,
+   "join": false,
+   "length": 498.9,
+   "box": [
+    7,
+    756,
+    153,
+    832
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "jeg",
+   "line": 11,
+   "token": 1,
+   "join": false,
+   "length": 257.6,
+   "box": [
+    176,
+    761,
+    262,
+    848
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "gaaer",
+   "line": 11,
+   "token": 2,
+   "join": false,
+   "length": 483.1,
+   "box": [
+    297,
+    748,
+    463,
+    838
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "i",
+   "line": 11,
+   "token": 3,
+   "join": false,
+   "length": 61.8,
+   "box": [
+    464,
+    779,
+    523,
+    838
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Procession",
+   "line": 11,
+   "token": 4,
+   "join": false,
+   "length": 1048.0,
+   "box": [
+    549,
+    739,
+    913,
+    852
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "e",
+   "line": 11,
+   "token": 5,
+   "join": true,
+   "length": 22.7,
+   "box": [
+    960,
+    779,
+    986,
+    792
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "r",
+   "line": 11,
+   "token": 6,
+   "join": true,
+   "length": 166.6,
+   "box": [
+    987,
+    749,
+    1031,
+    797
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "er",
+   "line": 11,
+   "token": 7,
+   "join": false,
+   "length": 122.3,
+   "box": [
+    1032,
+    753,
+    1068,
+    789
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "træder",
+   "line": 11,
+   "token": 8,
+   "join": false,
+   "length": 582.8,
+   "box": [
+    1069,
+    720,
+    1268,
+    787
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "op",
+   "line": 11,
+   "token": 9,
+   "join": false,
+   "length": 178.7,
+   "box": [
+    1269,
+    758,
+    1335,
+    818
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "i",
+   "line": 12,
+   "token": 0,
+   "join": false,
+   "length": 205.7,
+   "box": [
+    7,
+    832,
+    60,
+    905
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Folkeforsamling,",
+   "line": 12,
+   "token": 1,
+   "join": false,
+   "length": 1510.3,
+   "box": [
+    87,
+    817,
+    557,
+    919
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "sagde",
+   "line": 12,
+   "token": 2,
+   "join": false,
+   "length": 697.6,
+   "box": [
+    590,
+    809,
+    760,
+    916
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Keiseren",
+   "line": 12,
+   "token": 3,
+   "join": false,
+   "length": 591.0,
+   "box": [
+    800,
+    800,
+    1026,
+    893
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "og",
+   "line": 12,
+   "token": 4,
+   "join": false,
+   "length": 228.8,
+   "box": [
+    1034,
+    840,
+    1095,
+    914
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hele",
+   "line": 12,
+   "token": 5,
+   "join": false,
+   "length": 585.9,
+   "box": [
+    1096,
+    803,
+    1333,
+    900
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Byen",
+   "line": 13,
+   "token": 0,
+   "join": false,
+   "length": 563.7,
+   "box": [
+    7,
+    897,
+    145,
+    1003
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "talte",
+   "line": 13,
+   "token": 1,
+   "join": false,
+   "length": 538.9,
+   "box": [
+    191,
+    891,
+    343,
+    951
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "om",
+   "line": 13,
+   "token": 2,
+   "join": false,
+   "length": 110.8,
+   "box": [
+    344,
+    922,
+    453,
+    945
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "hans",
+   "line": 13,
+   "token": 3,
+   "join": false,
+   "length": 386.6,
+   "box": [
+    454,
+    886,
+    598,
+    996
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "prægtige",
+   "line": 13,
+   "token": 4,
+   "join": false,
+   "length": 875.2,
+   "box": [
+    599,
+    886,
+    906,
+    980
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "nye",
+   "line": 13,
+   "token": 5,
+   "join": false,
+   "length": 219.1,
+   "box": [
+    959,
+    904,
+    1008,
+    980
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Klæder.",
+   "line": 13,
+   "token": 6,
+   "join": false,
+   "sentenceEnd": true,
+   "length": 697.4,
+   "box": [
+    1009,
+    890,
+    1292,
+    953
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "———",
+   "line": 14,
+   "token": 0,
+   "join": false,
+   "paragraph": true,
+   "length": 768.8,
+   "box": [
+    7,
+    987,
+    1178,
+    1058
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "H.",
+   "line": 15,
+   "token": 0,
+   "join": false,
+   "paragraph": true,
+   "length": 281.6,
+   "box": [
+    673,
+    1093,
+    888,
+    1209
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "C.",
+   "line": 15,
+   "token": 1,
+   "join": false,
+   "length": 144.6,
+   "box": [
+    889,
+    1091,
+    968,
+    1159
+   ]
+  },
+  {
+   "kind": "word",
+   "text": "Andersen",
+   "line": 15,
+   "token": 2,
+   "join": false,
+   "length": 750.8,
+   "box": [
+    969,
+    1082,
+    1267,
+    1174
+   ]
+  },
+  {
+   "kind": "figure",
+   "text": "[tegning]",
+   "after": 104,
+   "why": "figure type=doodle after the signature",
+   "length": 537.4,
+   "box": [
+    402,
+    1130,
+    574,
+    1244
+   ]
+  },
+  {
+   "kind": "strike",
+   "text": "d slettet (tidspunkt uvist)",
+   "event": "del-d-den",
+   "length": 63.7,
+   "box": [
+    7,
+    87,
+    51,
+    115
+   ]
+  },
+  {
+   "kind": "strike",
+   "text": "d slettet straks",
+   "event": "del-d-ere",
+   "length": 77.6,
+   "box": [
+    815,
+    218,
+    861,
+    229
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Slæb han har!",
+   "event": "add-han-har",
+   "length": 640.8,
+   "box": [
+    672,
+    250,
+    873,
+    292
+   ]
+  },
+  {
+   "kind": "strike",
+   "text": "smukt! slettet straks",
+   "event": "del-smukt",
+   "length": 642.9,
+   "box": [
+    226,
+    355,
+    459,
+    389
+   ]
+  },
+  {
+   "kind": "strike",
+   "text": "s slettet straks",
+   "event": "del-s",
+   "length": 53.9,
+   "box": [
+    448,
+    609,
+    498,
+    632
+   ]
+  },
+  {
+   "kind": "retrace",
+   "text": "Folkeforsamling!",
+   "event": "retrace-bang",
+   "length": 54.2,
+   "box": [
+    550,
+    808,
+    567,
+    848
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Folkeforsamling!”",
+   "event": "add-quote",
+   "length": 99.2,
+   "box": [
+    568,
+    799,
+    607,
+    836
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Keiseren;",
+   "event": "add-semicolon",
+   "length": 25.3,
+   "box": [
+    1031,
+    853,
+    1047,
+    886
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "del-d-den",
+   "kind": "strike",
+   "instant": "unknown",
+   "tei": "<rdg rendition=\"#uvis\"><del instant=\"unknown\">d</del>en</rdg>",
+   "label": "d slettet (tidspunkt uvist)",
+   "struck": [
+    0,
+    1
+   ],
+   "target": 6,
+   "segment": 106
+  },
+  {
+   "id": "del-d-ere",
+   "kind": "strike",
+   "instant": "true",
+   "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">d</del></rdg>",
+   "label": "d slettet straks",
+   "target": 23,
+   "segment": 107
+  },
+  {
+   "id": "add-han-har",
+   "kind": "add",
+   "instant": "false",
+   "tei": "<lem>Slæb <add>han har!</add></lem><rdg rendition=\"#senere\">Slæb<del instant=\"false\">,</del></rdg>",
+   "label": "komma slettet og »han har!« tilføjet senere",
+   "result": "Slæb han har!",
+   "target": 28,
+   "segment": 108
+  },
+  {
+   "id": "del-smukt",
+   "kind": "strike",
+   "instant": "true",
+   "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">smukt!</del></rdg>",
+   "label": "smukt! slettet straks",
+   "target": 34,
+   "segment": 109
+  },
+  {
+   "id": "del-s",
+   "kind": "strike",
+   "instant": "true",
+   "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">s</del></rdg>",
+   "label": "s slettet straks",
+   "target": 66,
+   "segment": 110
+  },
+  {
+   "id": "retrace-ll",
+   "kind": "retrace",
+   "instant": "true",
+   "tei": "<lem>e<retrace>ll</retrace>er</lem><rdg rendition=\"#straks\">e<retrace instant=\"true\">r</retrace></rdg>",
+   "label": "r overskrevet til ll straks",
+   "result": "ll",
+   "target": 84,
+   "segment": 84
+  },
+  {
+   "id": "retrace-bang",
+   "kind": "retrace",
+   "instant": "true",
+   "tei": "<lem>Folkeforsamling<retrace>!</retrace>…</lem><rdg rendition=\"#senere\">Folkeforsamling<retrace instant=\"true\">,</retrace></rdg>",
+   "label": "komma overskrevet til ! straks",
+   "result": "Folkeforsamling!",
+   "target": 89,
+   "segment": 111
+  },
+  {
+   "id": "add-quote",
+   "kind": "add",
+   "instant": "false",
+   "tei": "<rdg rendition=\"#senere\">…</rdg> (the add sits in lem, the reading without it is marked senere)",
+   "label": "” tilføjet senere",
+   "result": "Folkeforsamling!”",
+   "target": 89,
+   "segment": 112
+  },
+  {
+   "id": "add-semicolon",
+   "kind": "add",
+   "instant": "false",
+   "tei": "<lem>Keiseren<add>;</add></lem><rdg rendition=\"#senere\">Keiseren</rdg>",
+   "label": "; tilføjet senere",
+   "result": "Keiseren;",
+   "target": 91,
+   "segment": 113
+  }
+ ]
+}

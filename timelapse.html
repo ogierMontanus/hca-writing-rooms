@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skrive-timelapse</title>
+  <link rel="icon" href="data:,">
+</head>
+<body class="tl">
+  <header class="tl-head">
+    <p class="tl-flag">Eksperiment</p>
+    <h1><span id="title">Skrive-timelapse</span> <small>skrevet igen, streg for streg</small></h1>
+    <p id="source" class="tl-source"></p>
+  </header>
+  <main class="tl-main">
+    <figure id="stage" class="tl-stage">
+      <div class="tl-sheet">
+        <canvas id="page" role="img" aria-label="Faksimilen, hvor blækket kommer til i den rækkefølge, teksten blev skrevet"></canvas>
+        <canvas id="pen" aria-hidden="true"></canvas>
+      </div>
+      <p id="status" class="tl-status">Henter faksimilen …</p>
+    </figure>
+    <div class="tl-controls">
+      <button id="play" type="button" aria-pressed="false">Afspil</button>
+      <button id="restart" type="button">Forfra</button>
+      <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Tid">
+      <span id="clock" class="tl-clock">0:00</span>
+      <label>Fart <select id="speed">
+        <option value="25">25</option><option value="50">50</option><option value="100">100</option>
+        <option value="200">200</option><option value="400">400</option>
+      </select></label>
+      <label>Uskrevet blæk <input id="ghost" type="range" min="0" max="0.6" step="0.05"></label>
+      <label><input id="keep" type="checkbox"> Behold rettelsernes farve</label>
+    </div>
+    <p class="tl-doing" aria-live="polite"><span id="doing"></span></p>
+    <section class="tl-reading" aria-label="Læsetekst">
+      <p id="text"></p>
+    </section>
+    <ul class="tl-legend">
+      <li><span class="c-true">blå</span>: rettet, før sætningen var skrevet færdig (<code>instant="true"</code>), vist hvor rettelsen står</li>
+      <li><span class="c-false">rød</span>: rettet, efter at sætningen var skrevet færdig (<code>instant="false"</code>, <i>senere</i>), vist når sætningen er færdig</li>
+      <li><span class="c-unknown">violet</span>: tidspunktet er uvist (<code>instant="unknown"</code>), vist når sætningen er færdig</li>
+    </ul>
+    <details class="tl-about">
+      <summary>Sådan er den lavet</summary>
+      <p>Alt, der vises, er faksimilens eget blæk. Siden henter fotografiet fra billedserveren og fjerner blækket ved at lægge papirets farve over det; derefter kommer blækket tilbage, pixel for pixel.</p>
+      <p><b>Rækkefølgen mellem ordene og rettelserne</b> følger opmærkningen i manus-data: læseteksten linje for linje, og rettelserne efter deres <code>instant</code>-værdi, som angiver, om rettelsen blev gjort, før sætningen var afsluttet. En rettelse med <code>instant="true"</code> vises, hvor den står, fordi den nye læsemåde fortsætter på samme linje. Rettelser med <code>instant="false"</code>, <code>instant="unknown"</code> og læsemåder mærket <i>senere</i> vises, når sætningen er færdig.</p>
+      <p><b>Rækkefølgen inden i et ord er beregnet, ikke iagttaget.</b> Hvert ord er gjort til en streg én pixel bred og fulgt fra venstre, så pennen så vidt muligt holder retningen; prikker og små tegn kommer til sidst i ordet. Hvor to linjers streger rører hinanden, og hvor en overstregning ligger over bogstaverne, er blækket delt omtrentligt.</p>
+      <p>Pennens fart er ens overalt og siger intet om, hvor hurtigt Andersen skrev. Pauserne mellem ord, linjer og sætninger er sat for læsbarhedens skyld.</p>
+      <p>Faksimile: <a id="facs-link" href="#">Odense Bys Museer</a> via H.C. Andersen Centrets billedserver. Opmærkning: H.C. Andersen Centret, Syddansk Universitet. Efter forbillede af <a href="http://omnitech.dk/handwriting/?speed=50&amp;opacity=.2">omnitech.dk/handwriting</a>, men med faksimilen i stedet for en skrifttype.</p>
+      <p>Adressen kan tage <code>?speed=</code> (50 er normal), <code>&amp;opacity=</code> (det uskrevne blæk, 0–1) og <code>&amp;colour=1</code> (behold rettelsernes farve; ellers falmer den til blæk).</p>
+    </details>
+  </main>
+  <script type="module" src="/src/timelapse/main.ts"></script>
+</body>
+</html>

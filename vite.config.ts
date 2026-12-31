@@ -37,6 +37,6 @@ const manuscripts = (): Plugin => ({
 export default defineConfig({
   base: "./",
   plugins: [manuscripts()],
-  build: { rolldownOptions: { input: ["index.html", "manuscript.html"] }, chunkSizeWarningLimit: 900 },
+  build: { rolldownOptions: { input: ["index.html", "manuscript.html", "timelapse.html"] }, chunkSizeWarningLimit: 900 },
   test: { include: ["tests/**/*.test.ts"] },
 });

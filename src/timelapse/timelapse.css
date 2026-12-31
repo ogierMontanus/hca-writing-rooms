@@ -42,3 +42,4 @@
 .tl-about summary { cursor: pointer; }
 .tl code { font-size: .85em; }
 .tl a { color: var(--unknown); }
+.tl-credit { margin: .25rem 0 0; text-align: right; font-size: .85rem; color: var(--quiet); }

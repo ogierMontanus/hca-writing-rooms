@@ -162,7 +162,7 @@ Under "Leaves and parts" the viewer links each side of each leaf and pasted sect
 | Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
 | Facsimiles of "Kometen" (not in this repository) | On `img.andersen.sdu.dk`; rights not checked |
 | Facsimiles of the manuscripts with pasted slips (not in this repository) | Royal Danish Library and H.C. Andersens Hus, on `img.andersen.sdu.dk`; rights not checked |
-| Facsimile of "Keiserens nye Klæder" (not in this repository); `public/timelapse/keiserens-nye-klaeder/ink.png` is derived from it | Odense Bys Museer, on `img.andersen.sdu.dk`; rights not checked |
+| Facsimile of "Keiserens nye Klæder" (not in this repository); `public/timelapse/keiserens-nye-klaeder/ink.png` is derived from it | © Odense Bys Museer (rights holder of the photograph), on `img.andersen.sdu.dk`; stated on the page under the facsimile |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy

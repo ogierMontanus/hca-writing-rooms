@@ -1,0 +1,551 @@
+{
+ "format": 1,
+ "id": "abc-bogen-renskrift",
+ "title": {
+  "da": "”ABC-Bogen”",
+  "en": "“ABC-Bogen” (The ABC Book)"
+ },
+ "name": {
+  "da": "Renskriften (fragment) til ”ABC-Bogen”",
+  "en": "The fair copy (fragment) of “ABC-Bogen”"
+ },
+ "summary": {
+  "da": "1 blad med 1 overklæbning.",
+  "en": "1 leaf with 1 pasted slip."
+ },
+ "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:39",
+ "units": "mm",
+ "thickness": {
+  "value": 0.1,
+  "status": "assumed"
+ },
+ "about": {
+  "work": {
+   "da": "H.C. Andersen: ”ABC-Bogen”",
+   "en": "H.C. Andersen: “ABC-Bogen” (The ABC Book)"
+  },
+  "paragraphs": [],
+  "stages": [
+   {
+    "title": {
+     "da": "Under overklæbningen",
+     "en": "Beneath the slip"
+    },
+    "place": {
+     "da": "Blad 1 recto",
+     "en": "Leaf 1 recto"
+    },
+    "text": {
+     "da": "Teksten, som Andersen dækkede til.",
+     "en": "The text that Andersen covered."
+    },
+    "show": {
+     "piece": "slip-1r",
+     "lifted": true
+    }
+   },
+   {
+    "title": {
+     "da": "Skrevet om på lappen",
+     "en": "Rewritten on the slip"
+    },
+    "place": {
+     "da": "Blad 1 recto",
+     "en": "Leaf 1 recto"
+    },
+    "text": {
+     "da": "Den nye tekst, klæbet hen over den gamle.",
+     "en": "The new text, pasted over the old."
+    },
+    "show": {
+     "piece": "slip-1r",
+     "lifted": false,
+     "marked": true
+    }
+   }
+  ],
+  "notes": [
+   {
+    "da": "Modellen er lavet maskinelt ud fra transskriptionens sideskift og fotografierne. Hver lap er fundet ved at sammenligne fotografiet med lappen på plads med fotografiet af siden under den; lappens omrids er kanten af det område, hvor de to fotografier er forskellige.",
+    "en": "The model was made by machine from the transcription's page breaks and the photographs. Each slip was found by comparing the photograph with the slip in place with the photograph of the page beneath it; the slip's outline is the edge of the area where the two differ."
+   },
+   {
+    "da": "Bladenes mål er efter manuskriptbeskrivelsen.",
+    "en": "The size of the leaves follows the manuscript description."
+   },
+   {
+    "da": "Lapperne drejer i modellen om ryggen sammen med bladet. I virkeligheden sidder de fleste i en fals eller var fæstnet med lim eller lak.",
+    "en": "In the model the slips turn at the spine with their leaf. In reality most hang on a guard or were fixed with glue or wax."
+   }
+  ],
+  "credit": {
+   "da": "Faksimiler: Det Kgl. Bibliotek, hentet fra billedserveren img.andersen.sdu.dk. Ikke gennemset af en redaktør.",
+   "en": "Facsimiles: Royal Danish Library, fetched from the image server img.andersen.sdu.dk. Not reviewed by an editor."
+  }
+ },
+ "pieces": [
+  {
+   "id": "leaf1",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 1",
+    "en": "Leaf 1"
+   },
+   "outline": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     15.54,
+     0.0
+    ],
+    [
+     24.44,
+     0.0
+    ],
+    [
+     33.51,
+     0.0
+    ],
+    [
+     42.41,
+     0.0
+    ],
+    [
+     51.48,
+     0.0
+    ],
+    [
+     60.54,
+     0.0
+    ],
+    [
+     69.45,
+     0.0
+    ],
+    [
+     78.51,
+     0.0
+    ],
+    [
+     87.42,
+     0.0
+    ],
+    [
+     96.48,
+     0.0
+    ],
+    [
+     105.39,
+     0.0
+    ],
+    [
+     114.45,
+     0.0
+    ],
+    [
+     123.36,
+     0.0
+    ],
+    [
+     132.42,
+     0.0
+    ],
+    [
+     141.32,
+     0.0
+    ],
+    [
+     150.39,
+     0.0
+    ],
+    [
+     159.29,
+     0.0
+    ],
+    [
+     168.36,
+     0.0
+    ],
+    [
+     177.42,
+     0.0
+    ],
+    [
+     186.33,
+     0.0
+    ],
+    [
+     195.39,
+     0.0
+    ],
+    [
+     204.3,
+     0.0
+    ],
+    [
+     219.19,
+     0.0
+    ],
+    [
+     219.19,
+     19.59
+    ],
+    [
+     219.19,
+     30.92
+    ],
+    [
+     219.51,
+     42.25
+    ],
+    [
+     219.03,
+     53.58
+    ],
+    [
+     219.51,
+     64.92
+    ],
+    [
+     219.51,
+     76.25
+    ],
+    [
+     219.03,
+     87.74
+    ],
+    [
+     219.68,
+     99.07
+    ],
+    [
+     219.84,
+     110.4
+    ],
+    [
+     219.68,
+     121.74
+    ],
+    [
+     219.68,
+     133.07
+    ],
+    [
+     219.68,
+     144.4
+    ],
+    [
+     219.84,
+     155.73
+    ],
+    [
+     219.84,
+     167.06
+    ],
+    [
+     219.84,
+     178.4
+    ],
+    [
+     219.68,
+     189.73
+    ],
+    [
+     219.84,
+     201.22
+    ],
+    [
+     219.68,
+     212.55
+    ],
+    [
+     219.84,
+     223.89
+    ],
+    [
+     219.84,
+     235.22
+    ],
+    [
+     219.68,
+     246.55
+    ],
+    [
+     220.0,
+     257.88
+    ],
+    [
+     220.0,
+     277.63
+    ],
+    [
+     204.3,
+     277.63
+    ],
+    [
+     195.39,
+     277.63
+    ],
+    [
+     186.33,
+     277.63
+    ],
+    [
+     177.42,
+     277.63
+    ],
+    [
+     168.36,
+     277.63
+    ],
+    [
+     159.29,
+     277.63
+    ],
+    [
+     150.39,
+     277.63
+    ],
+    [
+     141.32,
+     277.63
+    ],
+    [
+     132.42,
+     277.63
+    ],
+    [
+     123.36,
+     277.63
+    ],
+    [
+     114.45,
+     277.63
+    ],
+    [
+     105.39,
+     277.63
+    ],
+    [
+     96.48,
+     277.63
+    ],
+    [
+     87.42,
+     277.63
+    ],
+    [
+     78.51,
+     277.63
+    ],
+    [
+     69.45,
+     277.63
+    ],
+    [
+     60.54,
+     277.63
+    ],
+    [
+     51.48,
+     277.63
+    ],
+    [
+     42.41,
+     277.63
+    ],
+    [
+     33.51,
+     277.63
+    ],
+    [
+     24.44,
+     277.63
+    ],
+    [
+     15.54,
+     277.63
+    ],
+    [
+     0.0,
+     277.63
+    ],
+    [
+     0.0,
+     257.88
+    ],
+    [
+     0.0,
+     246.55
+    ],
+    [
+     0.0,
+     235.22
+    ],
+    [
+     0.0,
+     223.89
+    ],
+    [
+     0.0,
+     212.55
+    ],
+    [
+     0.0,
+     201.22
+    ],
+    [
+     0.0,
+     189.73
+    ],
+    [
+     0.0,
+     178.4
+    ],
+    [
+     0.0,
+     167.06
+    ],
+    [
+     0.0,
+     155.73
+    ],
+    [
+     0.0,
+     144.4
+    ],
+    [
+     0.0,
+     133.07
+    ],
+    [
+     0.0,
+     121.74
+    ],
+    [
+     0.0,
+     110.4
+    ],
+    [
+     0.0,
+     99.07
+    ],
+    [
+     0.0,
+     87.74
+    ],
+    [
+     0.0,
+     76.25
+    ],
+    [
+     0.0,
+     64.92
+    ],
+    [
+     0.0,
+     53.58
+    ],
+    [
+     0.0,
+     42.25
+    ],
+    [
+     0.0,
+     30.92
+    ],
+    [
+     0.0,
+     19.59
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    220,
+    278
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766905763_0001.tif/0,71,8494,10722/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766905763_0004.tif/106,94,8691,10939/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "derived",
+    "position": "derived",
+    "order": "derived"
+   },
+   "documentedSize": {
+    "width": [
+     220,
+     220
+    ],
+    "height": [
+     278,
+     278
+    ],
+    "source": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+   }
+  },
+  {
+   "id": "slip-1r",
+   "kind": "pasted",
+   "label": {
+    "da": "Overklæbning på 1 recto",
+    "en": "Slip pasted on 1 recto"
+   },
+   "attach": {
+    "to": "leaf1",
+    "side": "recto",
+    "layer": 1,
+    "hinge": "spine"
+   },
+   "status": {
+    "outline": "measured",
+    "position": "measured",
+    "order": "derived"
+   },
+   "outline": [
+    [
+     222.91,
+     132.1
+    ],
+    [
+     222.91,
+     210.61
+    ],
+    [
+     212.72,
+     212.88
+    ],
+    [
+     0.0,
+     232.47
+    ],
+    [
+     0.0,
+     134.36
+    ],
+    [
+     214.17,
+     130.48
+    ]
+   ],
+   "box": [
+    0.0,
+    130.48,
+    222.91,
+    232.47
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766905763_0003.tif/0,5131,8606,3937/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766905763_0002.tif/31,0,8599,4042/1400,/0/default.jpg"
+   }
+  }
+ ]
+}

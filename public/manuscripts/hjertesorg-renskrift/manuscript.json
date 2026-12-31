@@ -1,0 +1,560 @@
+{
+ "format": 1,
+ "id": "hjertesorg-renskrift",
+ "title": {
+  "da": "”Hjertesorg”",
+  "en": "“Hjertesorg” (Heartache)"
+ },
+ "name": {
+  "da": "Renskriften (?) til ”Hjertesorg”",
+  "en": "The fair copy (?) of “Hjertesorg”"
+ },
+ "summary": {
+  "da": "1 blad med 1 overklæbning.",
+  "en": "1 leaf with 1 pasted slip."
+ },
+ "shelfmark": "Det Kgl. Bibliotek, Abrahams’ske Autograf- og Manuskriptsamling 3, nr. 3 (?)",
+ "units": "mm",
+ "thickness": {
+  "value": 0.1,
+  "status": "assumed"
+ },
+ "about": {
+  "work": {
+   "da": "H.C. Andersen: ”Hjertesorg”",
+   "en": "H.C. Andersen: “Hjertesorg” (Heartache)"
+  },
+  "paragraphs": [],
+  "stages": [
+   {
+    "title": {
+     "da": "Under overklæbningen",
+     "en": "Beneath the slip"
+    },
+    "place": {
+     "da": "Blad 1 recto",
+     "en": "Leaf 1 recto"
+    },
+    "text": {
+     "da": "Teksten, som Andersen dækkede til.",
+     "en": "The text that Andersen covered."
+    },
+    "show": {
+     "piece": "slip-1r",
+     "lifted": true
+    }
+   },
+   {
+    "title": {
+     "da": "Skrevet om på lappen",
+     "en": "Rewritten on the slip"
+    },
+    "place": {
+     "da": "Blad 1 recto",
+     "en": "Leaf 1 recto"
+    },
+    "text": {
+     "da": "Den nye tekst, klæbet hen over den gamle.",
+     "en": "The new text, pasted over the old."
+    },
+    "show": {
+     "piece": "slip-1r",
+     "lifted": false,
+     "marked": true
+    }
+   }
+  ],
+  "notes": [
+   {
+    "da": "Modellen er lavet maskinelt ud fra transskriptionens sideskift og fotografierne. Hver lap er fundet ved at sammenligne fotografiet med lappen på plads med fotografiet af siden under den; lappens omrids er kanten af det område, hvor de to fotografier er forskellige.",
+    "en": "The model was made by machine from the transcription's page breaks and the photographs. Each slip was found by comparing the photograph with the slip in place with the photograph of the page beneath it; the slip's outline is the edge of the area where the two differ."
+   },
+   {
+    "da": "Bladenes mål er beregnet ud fra fotografierne med en fælles målestok for bibliotekets optagelser (ca. 39 pixel pr. mm); de er ikke målt på papiret.",
+    "en": "The size of the leaves is calculated from the photographs with one scale for all of the library's scans (about 39 pixels per mm); it was not measured on the paper."
+   },
+   {
+    "da": "Lapperne drejer i modellen om ryggen sammen med bladet. I virkeligheden sidder de fleste i en fals eller var fæstnet med lim eller lak.",
+    "en": "In the model the slips turn at the spine with their leaf. In reality most hang on a guard or were fixed with glue or wax."
+   }
+  ],
+  "credit": {
+   "da": "Faksimiler: Det Kgl. Bibliotek, hentet fra billedserveren img.andersen.sdu.dk. Ikke gennemset af en redaktør.",
+   "en": "Facsimiles: Royal Danish Library, fetched from the image server img.andersen.sdu.dk. Not reviewed by an editor."
+  }
+ },
+ "pieces": [
+  {
+   "id": "leaf1",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 1",
+    "en": "Leaf 1"
+   },
+   "outline": [
+    [
+     2.08,
+     0.48
+    ],
+    [
+     15.87,
+     0.32
+    ],
+    [
+     25.0,
+     0.32
+    ],
+    [
+     34.14,
+     0.16
+    ],
+    [
+     43.27,
+     0.0
+    ],
+    [
+     52.41,
+     0.16
+    ],
+    [
+     61.54,
+     0.16
+    ],
+    [
+     70.68,
+     0.0
+    ],
+    [
+     79.97,
+     0.0
+    ],
+    [
+     89.11,
+     0.0
+    ],
+    [
+     98.24,
+     0.0
+    ],
+    [
+     107.37,
+     0.0
+    ],
+    [
+     116.51,
+     0.0
+    ],
+    [
+     125.64,
+     0.0
+    ],
+    [
+     134.78,
+     0.0
+    ],
+    [
+     143.91,
+     0.0
+    ],
+    [
+     153.21,
+     0.0
+    ],
+    [
+     162.34,
+     0.0
+    ],
+    [
+     171.48,
+     0.0
+    ],
+    [
+     180.61,
+     0.0
+    ],
+    [
+     189.75,
+     0.0
+    ],
+    [
+     198.88,
+     0.0
+    ],
+    [
+     208.02,
+     0.0
+    ],
+    [
+     224.04,
+     0.0
+    ],
+    [
+     224.04,
+     20.03
+    ],
+    [
+     224.04,
+     31.73
+    ],
+    [
+     224.04,
+     43.27
+    ],
+    [
+     224.04,
+     54.81
+    ],
+    [
+     224.04,
+     66.51
+    ],
+    [
+     224.04,
+     78.05
+    ],
+    [
+     224.04,
+     89.75
+    ],
+    [
+     223.56,
+     101.28
+    ],
+    [
+     223.88,
+     112.82
+    ],
+    [
+     223.88,
+     124.52
+    ],
+    [
+     223.88,
+     136.06
+    ],
+    [
+     224.04,
+     147.76
+    ],
+    [
+     224.04,
+     159.3
+    ],
+    [
+     224.04,
+     171.0
+    ],
+    [
+     223.88,
+     182.54
+    ],
+    [
+     224.04,
+     194.08
+    ],
+    [
+     224.04,
+     205.78
+    ],
+    [
+     224.04,
+     217.31
+    ],
+    [
+     224.04,
+     229.01
+    ],
+    [
+     224.04,
+     240.55
+    ],
+    [
+     224.04,
+     252.09
+    ],
+    [
+     224.04,
+     263.79
+    ],
+    [
+     224.04,
+     283.98
+    ],
+    [
+     208.02,
+     283.98
+    ],
+    [
+     198.88,
+     283.98
+    ],
+    [
+     189.75,
+     283.82
+    ],
+    [
+     180.61,
+     283.98
+    ],
+    [
+     171.48,
+     283.98
+    ],
+    [
+     162.34,
+     283.82
+    ],
+    [
+     153.21,
+     283.82
+    ],
+    [
+     143.91,
+     283.82
+    ],
+    [
+     134.78,
+     283.98
+    ],
+    [
+     125.64,
+     283.82
+    ],
+    [
+     116.51,
+     283.66
+    ],
+    [
+     107.37,
+     283.66
+    ],
+    [
+     98.24,
+     283.98
+    ],
+    [
+     89.11,
+     283.98
+    ],
+    [
+     79.97,
+     283.98
+    ],
+    [
+     70.68,
+     283.98
+    ],
+    [
+     61.54,
+     283.98
+    ],
+    [
+     52.41,
+     283.98
+    ],
+    [
+     43.27,
+     283.98
+    ],
+    [
+     34.14,
+     283.98
+    ],
+    [
+     25.0,
+     283.98
+    ],
+    [
+     15.87,
+     283.98
+    ],
+    [
+     2.08,
+     283.98
+    ],
+    [
+     2.24,
+     263.79
+    ],
+    [
+     2.24,
+     252.09
+    ],
+    [
+     2.4,
+     240.55
+    ],
+    [
+     2.4,
+     229.01
+    ],
+    [
+     2.4,
+     217.31
+    ],
+    [
+     2.4,
+     205.78
+    ],
+    [
+     2.56,
+     194.08
+    ],
+    [
+     0.0,
+     182.54
+    ],
+    [
+     0.0,
+     171.0
+    ],
+    [
+     0.0,
+     159.3
+    ],
+    [
+     0.0,
+     147.76
+    ],
+    [
+     0.0,
+     136.06
+    ],
+    [
+     0.0,
+     124.52
+    ],
+    [
+     0.0,
+     112.82
+    ],
+    [
+     0.0,
+     101.28
+    ],
+    [
+     0.0,
+     89.75
+    ],
+    [
+     0.0,
+     78.05
+    ],
+    [
+     0.0,
+     66.51
+    ],
+    [
+     0.0,
+     54.81
+    ],
+    [
+     0.0,
+     43.27
+    ],
+    [
+     2.24,
+     31.73
+    ],
+    [
+     2.08,
+     20.03
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    224.85,
+    283.98
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062105763_0001.tif/0,68,8738,11075/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062105763_0004.tif/112,81,8643,11074/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "assumed",
+    "position": "derived",
+    "order": "derived"
+   }
+  },
+  {
+   "id": "slip-1r",
+   "kind": "pasted",
+   "label": {
+    "da": "Overklæbning på 1 recto",
+    "en": "Slip pasted on 1 recto"
+   },
+   "attach": {
+    "to": "leaf1",
+    "side": "recto",
+    "layer": 1,
+    "hinge": "spine"
+   },
+   "status": {
+    "outline": "measured",
+    "position": "measured",
+    "order": "derived"
+   },
+   "outline": [
+    [
+     227.25,
+     45.67
+    ],
+    [
+     227.25,
+     184.62
+    ],
+    [
+     220.36,
+     185.9
+    ],
+    [
+     10.1,
+     191.03
+    ],
+    [
+     0.0,
+     186.86
+    ],
+    [
+     0.0,
+     73.88
+    ],
+    [
+     8.33,
+     44.87
+    ],
+    [
+     9.78,
+     43.11
+    ],
+    [
+     27.89,
+     40.07
+    ],
+    [
+     133.98,
+     36.7
+    ],
+    [
+     218.6,
+     42.47
+    ]
+   ],
+   "box": [
+    0.0,
+    36.7,
+    227.25,
+    191.03
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062105763_0003.tif/0,1531,8863,6019/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062105763_0002.tif/69,0,8360,5905/1400,/0/default.jpg"
+   }
+  }
+ ]
+}

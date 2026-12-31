@@ -139,6 +139,10 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 
 Under "Leaves and parts" the viewer links each side of each leaf and pasted section to the same page in the edition at <https://beta.auh.sdu.dk/opm/>; the links open in a new tab. The address is `page` on `front` and `back` in the data file, written by `tools/link_opm.py`, which matches the sides by the image on the image server. "Iisjomfruen" uses photographs kept here, so its sides are matched by the edition's name for the page; the strip is on leaf 13 recto there. The script finds the editions itself from the list of works, and a photograph the edition shows cut out (`_cut`) counts as the same image. Run it again after `make_kometen.py`, `make_psychen.py` or `make_pasted.py`. Without a link (31 December 2026): the lost leaf of the first draft of "Kometen"; "Hjertesorg", "Lille Claus og store Claus" and "Veirmøllen", which are not in the edition; and the slips on 2 verso in "Et godt Humeur" and in the printer's copy of "Hyrdinden og Skorsteensfeieren", whose photographs the edition leaves out. `tests/manuscripts.test.ts` lists them.
 
+## Manuscript descriptions
+
+Under the shelfmark the viewer links to the manuscript description of the work, in a new tab, but only where manus-data says the description is published: the work's `data/articles/<work>/index.xml` lists `msDesc_<work>.xml` and the file is there. The address is `msDesc` in the data file, written by `tools/link_msdesc.py` from a checkout of manus-data (`python tools/link_msdesc.py ../manus-data`). The descriptions are on the edition's beta site for now, `https://beta.auh.sdu.dk/opm/<work>/msDesc/001.html`; when the live address is known, change `MSDESC` in the script and run it again, as also after `make_kometen.py`, `make_psychen.py` or `make_pasted.py`. With a description (31 December 2026): "Anne Lisbeth", "Den lille Havfrue", "Den store Søslange", "Hyrdinden og Skorsteensfeieren", "Iisjomfruen" (both manuscripts), "Psychen" and "Skarnbassen". `tests/manuscripts.test.ts` lists them.
+
 ## Sources
 
 | What | From |

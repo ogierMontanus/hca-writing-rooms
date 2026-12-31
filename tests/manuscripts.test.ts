@@ -25,6 +25,14 @@ describe("every manuscript file", () => {
       }
   });
 
+  // The works whose manuscript description manus-data lists and has (31 December 2026); see tools/link_msdesc.py.
+  const WITH_DESCRIPTION = ["anne-lisbeth", "den-lille-havfrue", "den-store-soeslange", "hyrdinden-og-skorsteensfeieren", "iisjomfruen", "psychen", "skarnbassen"];
+  it.each(readdirSync("public/manuscripts"))("%s refers to the description of its work only where it is published", (id) => {
+    const work = WITH_DESCRIPTION.find((w) => id.startsWith(w));
+    if (work) expect(load(id).msDesc).toBe(`https://beta.auh.sdu.dk/opm/${work}/msDesc/001.html`);
+    else expect(load(id).msDesc).toBeUndefined();
+  });
+
   it("the slip in the second draft can be lifted once leaf 1 is turned", () => {
     const s = new ManuscriptState(load("kometen-kladde2"));
     expect(s.show("lap", true)).toBe(true);

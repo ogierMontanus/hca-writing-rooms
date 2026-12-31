@@ -111,6 +111,10 @@ https://img.andersen.sdu.dk/iiif/2/{identifier}/{region}/{size}/{rotation}/{qual
 
 Size and scan data of one image: `.../{identifier}/info.json`. The resolution stated there (400 dpi) does not agree with the measured size of the leaves; do not use it as a scale.
 
+## Pages in the edition
+
+Under "Leaves and parts" the viewer links each side of each leaf and pasted section to the same page in the edition at <https://beta.auh.sdu.dk/opm/>; the links open in a new tab. The address is `page` on `front` and `back` in the data file, written by `tools/link_opm.py`, which matches the sides by the image on the image server. "Iisjomfruen" uses photographs kept here, so its sides are matched by the edition's name for the page; the strip is on leaf 13 recto there. Run the script again after `make_kometen.py` or `make_psychen.py`. The lost leaf of the first draft of "Kometen" has no link.
+
 ## Embed
 
 ```ts

@@ -217,3 +217,12 @@ test("can be embedded, closed and opened again", async ({ page }) => {
   });
   expect(log).toEqual(["true", "close", "true", "true", "0"]);
 });
+
+test("links each side to its page in the edition, in a new tab", async ({ page }) => {
+  await open(page);
+  const links = page.locator(".mv-edition a");
+  await expect(links).toHaveCount(8);
+  await expect(links.first()).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html");
+  for (const a of await links.all()) { await expect(a).toHaveAttribute("target", "_blank"); await expect(a).toHaveAttribute("rel", "noopener"); }
+  await expect(page.locator(".mv-edition").first()).toHaveText("Faksimile på beta.auh.sdu.dk/opm: forside · bagside");
+});

@@ -422,10 +422,12 @@
     270.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0001.tif/0,84,8256,10713/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0001.tif/0,84,8256,10713/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskrift_vor-gamle-skolemester/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0002.tif/66,0,8479,10729/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0002.tif/66,0,8479,10729/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskrift_vor-gamle-skolemester/facs/002.html"
    },
    "status": {
     "outline": "measured",
@@ -828,10 +830,12 @@
     270.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0003.tif/0,0,8234,10709/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0003.tif/0,0,8234,10709/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskrift_vor-gamle-skolemester/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0004.tif/38,0,8429,10706/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644064205763_0004.tif/38,0,8429,10706/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskrift_vor-gamle-skolemester/facs/004.html"
    },
    "status": {
     "outline": "measured",

@@ -10,6 +10,11 @@ describe("every manuscript file", () => {
     expect(load(id).id).toBe(id);
   });
 
+  it.each(readdirSync("public/manuscripts"))("%s links every side to its page in the edition", (id) => {
+    for (const p of load(id).pieces.filter((p) => !p.lost))
+      for (const side of [p.front, p.back]) expect(side.page, `${p.id} ${side.image}`).toMatch(/^https:\/\/beta\.auh\.sdu\.dk\/opm\/.+\/facs\/\d{3}\.html$/);
+  });
+
   it("the slip in the second draft can be lifted once leaf 1 is turned", () => {
     const s = new ManuscriptState(load("kometen-kladde2"));
     expect(s.show("lap", true)).toBe(true);

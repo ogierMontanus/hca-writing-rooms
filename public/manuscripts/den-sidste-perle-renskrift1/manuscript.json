@@ -1,0 +1,250 @@
+{
+ "format": 1,
+ "id": "den-sidste-perle-renskrift1",
+ "title": {
+  "da": "”Den sidste Perle”",
+  "en": "“Den sidste Perle” (The Last Pearl)"
+ },
+ "name": {
+  "da": "Første renskrift af ”Den sidste Perle”",
+  "en": "The first fair copy of “Den sidste Perle”"
+ },
+ "summary": {
+  "da": "1 dobbeltblad, sendt som brev; kan foldes ud.",
+  "en": "1 double leaf, sent as a letter; can be unfolded."
+ },
+ "shelfmark": "Museum Odense, HCA/2024/10",
+ "units": "mm",
+ "thickness": {
+  "value": 0.1,
+  "status": "assumed"
+ },
+ "about": {
+  "work": {
+   "da": "H.C. Andersen: ”Den sidste Perle”",
+   "en": "H.C. Andersen: “Den sidste Perle” (The Last Pearl)"
+  },
+  "paragraphs": [
+   {
+    "da": "Et dobbeltblad i kvart, som Andersen foldede og sendte som brev. Modellen ligger foldet sammen, som brevet så ud, da det blev sendt. Fold det ud trin for trin; hvert trin fortæller et stykke af overleveringen, bagfra.",
+    "en": "A double leaf in quarto that Andersen folded and sent as a letter. The model starts folded up, as the letter looked when it was sent. Unfold it step by step; each step tells part of how the manuscript came down to us, backwards in time."
+   }
+  ],
+  "stages": [],
+  "notes": [
+   {
+    "da": "Bladenes mål er fra manuskriptbeskrivelsen (213 × 275 mm). Fotografierne er skåret til ved papirets ydre kant og strakt til de mål; de er ikke rettet for skævhed.",
+    "en": "The size of the leaves is from the manuscript description (213 × 275 mm). The photographs are cut at the paper’s outer edge and fitted to that size; they are not corrected for skew."
+   },
+   {
+    "da": "I modellen bøjer papiret skarpt i foldene og ligger fladt imellem. Det virkelige papir er tykkere i foldene og buer.",
+    "en": "In the model the paper bends sharply at the creases and lies flat between them. The real paper is thicker at the folds and curves."
+   }
+  ],
+  "credit": {
+   "da": "Faksimiler: Museum Odense, hentet fra billedserveren img.andersen.sdu.dk. Ikke gennemset af en redaktør.",
+   "en": "Facsimiles: Museum Odense, fetched from the image server img.andersen.sdu.dk. Not reviewed by an editor."
+  }
+ },
+ "folding": {
+  "status": "derived",
+  "steps": [
+   {
+    "axis": "y",
+    "at": 138,
+    "moves": "after",
+    "towards": "front"
+   },
+   {
+    "axis": "x",
+    "at": 60,
+    "moves": "before",
+    "towards": "back"
+   },
+   {
+    "axis": "x",
+    "at": 137.5,
+    "moves": "after",
+    "towards": "back"
+   },
+   {
+    "turn": "round"
+   },
+   {
+    "turn": "over"
+   }
+  ],
+  "views": [
+   {
+    "at": 5,
+    "title": {
+     "da": "Solgt i 2024 og 1986",
+     "en": "Sold in 2024 and 1986"
+    },
+    "text": {
+     "da": "Museum Odense købte manuskriptet den 20. juni 2024 hos RR Auctions i Amherst, New Hampshire. Før det var det solgt hos Sotheby’s i London i november 1986, formodentlig fra dødsboet efter Henrik Nicolaj Abrahams (1907–84), barnebarn af Arthur Abrahams. Køberen dengang er ukendt.",
+     "en": "Museum Odense bought the manuscript on 20 June 2024 at RR Auctions in Amherst, New Hampshire. Before that it had been sold at Sotheby’s in London in November 1986, presumably from the estate of Henrik Nicolaj Abrahams (1907–84), grandson of Arthur Abrahams. The buyer then is not known."
+    }
+   },
+   {
+    "at": 4,
+    "title": {
+     "da": "Arvingens påskrift",
+     "en": "The heir’s note"
+    },
+    "text": {
+     "da": "Udenpå det foldede brev skrev Arthur Abrahams, søn af modtageren: ”H. C. Andersen sendte dette Eventyr til min Fader nogle Dage efter min Moders Død, som et Tegn paa hans Deltagelse. / Arthur Abrahams.” På den anden side står ”H. C. Andersen.” med hans latinske hånd. N.C.L. Abrahams var selv en stor samler, men lagde ikke manuskriptet i sin samling, måske fordi det var et for personligt minde. Det var ikke blandt hans manuskripter, som staten købte i 1878, og Arthur Abrahams havde det endnu i 1894.",
+     "en": "On the outside of the folded letter Arthur Abrahams, the recipient’s son, wrote: “H. C. Andersen sendte dette Eventyr til min Fader nogle Dage efter min Moders Død, som et Tegn paa hans Deltagelse. / Arthur Abrahams.” (H. C. Andersen sent this tale to my father a few days after my mother’s death, as a token of his sympathy.) The other side has “H. C. Andersen.” in his roman hand. N.C.L. Abrahams was a great collector, but he did not put the manuscript in his collection, perhaps because it was too personal a keepsake. It was not among his manuscripts that the state bought in 1878, and Arthur Abrahams still had it in 1894."
+    }
+   },
+   {
+    "at": 1,
+    "title": {
+     "da": "Foldet som et brev",
+     "en": "Folded as a letter"
+    },
+    "text": {
+     "da": "Arket var foldet to gange på langs og én gang på tværs, så det kunne ligge i en kuvert. Foldningerne ses stadig i papiret.",
+     "en": "The sheet was folded twice lengthwise and once across, so that it could go in an envelope. The creases can still be seen in the paper."
+    }
+   },
+   {
+    "at": 0,
+    "title": {
+     "da": "Andersens brev til N.C.L. Abrahams",
+     "en": "Andersen’s letter to N.C.L. Abrahams"
+    },
+    "text": {
+     "da": "Frederikke Abrahams døde den 26. oktober 1852. ”Den sidste Perle” blev skrevet som en trøst til hendes mand, N.C.L. Abrahams, og Andersen sendte ham manuskriptet nogle dage efter dødsfaldet, i de sidste dage af oktober 1852. Selv beholdt han en afskrift, den anden renskrift (Det Kgl. Bibliotek, Collinske Samling 36, 4°, I:31).",
+     "en": "Frederikke Abrahams died on 26 October 1852. “Den sidste Perle” (The Last Pearl) was written as a consolation for her husband, N.C.L. Abrahams, and Andersen sent him the manuscript a few days after her death, in the last days of October 1852. He kept a copy himself, the second fair copy (Royal Danish Library, Collin 36, 4°, I:31)."
+    }
+   }
+  ],
+  "text": {
+   "da": "Foldningen er sluttet fra papiret: foldelinjerne er målt på fotografierne (60 og 137,5 mm fra ryggen og 138 mm fra oven), og felterne er lagt, så de to påskrifter kommer udenpå, og så det smalle felt ved ryggen ligger inderst. Rækkefølgen af foldningerne er et gæt.",
+   "en": "The folding is inferred from the paper: the creases were measured on the photographs (60 and 137.5 mm from the spine and 138 mm from the top), and the panels are laid so that the two notes come on the outside and the narrow panel at the spine lies innermost. The order of the folds is a guess."
+  }
+ },
+ "pieces": [
+  {
+   "id": "leaf1",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 1",
+    "en": "Leaf 1"
+   },
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     213,
+     0
+    ],
+    [
+     213,
+     275
+    ],
+    [
+     0,
+     275
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    213,
+    275
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/Den%20sidste%20Perle_HCA-2024-10a_1%20recto.tif/232,76,6066,7832/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-sidste-perle/den-sidste-perle_foerste-renskrift-sendt-til-n-c-l-abrahams/facs/001.html"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/Den%20sidste%20Perle_HCA-2024-10b_1%20verso.tif/69,50,6059,7822/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-sidste-perle/den-sidste-perle_foerste-renskrift-sendt-til-n-c-l-abrahams/facs/002.html"
+   },
+   "documentedSize": {
+    "width": [
+     213,
+     213
+    ],
+    "height": [
+     275,
+     275
+    ],
+    "source": "Manuskriptbeskrivelse (Finn Gredal Jensen, rev. 24.9.2025)"
+   },
+   "description": {
+    "da": "Overskriften ”Den sidste Perle.” øverst på forsiden. Bagsiden var inderst, da brevet var foldet.",
+    "en": "The title “Den sidste Perle.” at the top of the recto. The verso was on the inside while the letter was folded."
+   },
+   "status": {
+    "outline": "assumed",
+    "position": "measured",
+    "order": "measured"
+   }
+  },
+  {
+   "id": "leaf2",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 2",
+    "en": "Leaf 2"
+   },
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     213,
+     0
+    ],
+    [
+     213,
+     275
+    ],
+    [
+     0,
+     275
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    213,
+    275
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/Den%20sidste%20Perle_HCA-2024-10b_2%20recto.tif/173,28,6063,7828/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-sidste-perle/den-sidste-perle_foerste-renskrift-sendt-til-n-c-l-abrahams/facs/003.html"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/Den%20sidste%20Perle_HCA-2024-10a_2%20verso.tif/85,76,6062,7826/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-sidste-perle/den-sidste-perle_foerste-renskrift-sendt-til-n-c-l-abrahams/facs/004.html"
+   },
+   "documentedSize": {
+    "width": [
+     213,
+     213
+    ],
+    "height": [
+     275,
+     275
+    ],
+    "source": "Manuskriptbeskrivelse (Finn Gredal Jensen, rev. 24.9.2025)"
+   },
+   "description": {
+    "da": "Teksten slutter øverst på forsiden med Andersens underskrift. På bagsiden står Arthur Abrahams’ påskrift og ”H. C. Andersen.”; den var udenpå, da brevet var foldet.",
+    "en": "The text ends at the top of the recto with Andersen’s signature. The verso carries Arthur Abrahams’ note and “H. C. Andersen.”; it was on the outside while the letter was folded."
+   },
+   "status": {
+    "outline": "assumed",
+    "position": "measured",
+    "order": "measured"
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+.tl {
+  --ink: #1f1b17; --quiet: #6b6156; --line: #c4b8a5; --ground: #e3dbcd; --sheet: #f2ece1;
+  --instant: #0000ff; --later: #ff0000; --unknown: #504471;
+  margin: 0; color: var(--ink); background: var(--ground);
+  font: 1rem/1.5 Georgia, "Times New Roman", serif;
+}
+.tl * { box-sizing: border-box; }
+.tl-head, .tl-main { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+.tl-head { padding-top: 1rem; }
+.tl-flag { display: inline-block; margin: 0 0 .25rem; padding: .05rem .5rem; font-size: .8rem; letter-spacing: .06em;
+  text-transform: uppercase; color: #fff; background: var(--unknown); border-radius: 2px; }
+.tl h1 { margin: 0; font-size: 1.6rem; font-weight: normal; }
+.tl h1 small { font-size: 1rem; color: var(--quiet); font-style: italic; }
+.tl-source { margin: .2rem 0 .8rem; color: var(--quiet); font-size: .95rem; }
+.tl-stage { position: relative; margin: 0; }
+.tl-sheet { position: relative; width: 100%; max-height: 72vh; aspect-ratio: 1336 / 1245; margin: 0 auto; }
+.tl-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.tl-stage:not(.ready) .tl-sheet { background: var(--sheet); }
+.tl-status { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; padding: .4rem .8rem;
+  background: #fffc; border: 1px solid var(--line); border-radius: 3px; }
+.tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .6rem 0 0; font-size: .95rem; }
+.tl-controls button { min-height: 2.3rem; min-width: 5.5rem; padding: .25rem .8rem; font: inherit; color: var(--ink);
+  background: var(--sheet); border: 1px solid #8a7f72; border-radius: 3px; cursor: pointer; }
+.tl-controls button[aria-pressed="true"] { color: #fff; background: var(--unknown); border-color: var(--unknown); }
+.tl-controls button:focus-visible, .tl-controls input:focus-visible, .tl-controls select:focus-visible { outline: 3px solid var(--unknown); outline-offset: 2px; }
+#scrub { flex: 1 1 14rem; accent-color: var(--unknown); }
+.tl-clock { font-variant-numeric: tabular-nums; color: var(--quiet); min-width: 6.5rem; }
+.tl-doing { min-height: 1.5em; margin: .3rem 0 0; color: var(--quiet); font-style: italic; }
+.tl-reading { margin: .4rem 0 0; padding: .7rem 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; }
+.tl-reading p { margin: 0; min-height: 4.5em; font-size: 1.05rem; line-height: 1.7; }
+.tl-reading .w { transition: color .3s; }
+.tl-reading .w.now { color: var(--quiet); background: #fff8; }
+.tl del { text-decoration-thickness: 2px; }
+.tl ins { text-decoration: none; border-bottom: 2px solid currentColor; }
+.tl mark { background: none; border-bottom: 2px dotted currentColor; }
+.c-true { color: var(--instant); }
+.c-false { color: var(--later); }
+.c-unknown { color: var(--unknown); }
+.tl-legend { margin: .7rem 0 0; padding-left: 1.2rem; font-size: .9rem; color: var(--quiet); }
+.tl-legend span { font-weight: bold; }
+.tl-about { margin: .8rem 0 2rem; font-size: .95rem; }
+.tl-about summary { cursor: pointer; }
+.tl code { font-size: .85em; }
+.tl a { color: var(--unknown); }
+.tl-credit { margin: .25rem 0 0; text-align: right; font-size: .85rem; color: var(--quiet); }

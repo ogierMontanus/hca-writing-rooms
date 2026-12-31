@@ -1,6 +1,7 @@
 {
   "language": "Dansk",
   "panelTitle": "Om manuskriptet",
+  "msDesc": "Manuskriptbeskrivelse",
   "showStage": "Vis",
   "pieces": "Bladets dele",
   "leaves": "Blade og dele",
@@ -31,5 +32,13 @@
   "verso": "bagside",
   "lifted": "løftet",
   "down": "ligger på",
-  "viewLabel": "Tredimensionel model. Piletast højre og venstre vender blade, pil op og ned løfter og sænker overklæbninger."
+  "edition": "Faksimile på beta.auh.sdu.dk/opm:",
+  "newTab": "åbnes i et nyt faneblad",
+  "viewLabel": "Tredimensionel model. Piletast højre og venstre vender blade, pil op og ned løfter og sænker overklæbninger.",
+  "unfold": "Fold ud",
+  "foldUp": "Fold sammen",
+  "foldViews": "Brevets overlevering",
+  "folded": "foldet sammen",
+  "open": "foldet ud",
+  "hintFolded": "Klik på ”Fold ud” for at folde brevet ud trin for trin."
 }

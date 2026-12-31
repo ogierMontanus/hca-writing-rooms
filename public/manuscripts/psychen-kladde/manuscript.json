@@ -14,6 +14,7 @@
   "en": "Six leaves with nine pasted slips."
  },
  "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:84",
+ "msDesc": "https://beta.auh.sdu.dk/opm/psychen/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -361,10 +362,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0003.tif/0,84,8307,10355/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0003.tif/0,84,8307,10355/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0006.tif/125,108,8262,10298/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0006.tif/125,108,8262,10298/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/004.html"
    }
   },
   {
@@ -640,10 +643,12 @@
     139.19
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0001.tif/311,0,8106,5415/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0001.tif/311,0,8106,5415/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/002.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0002.tif/68,0,8110,5505/1200,/359.3/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0002.tif/68,0,8110,5505/1200,/359.3/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/003.html"
    }
   },
   {
@@ -919,10 +924,12 @@
     196.98
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0004.tif/73,5728,8088,1945/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0004.tif/73,5728,8088,1945/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0005.tif/0,104,8091,1961/1200,/359.5/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0005.tif/0,104,8091,1961/1200,/359.5/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/006.html"
    }
   },
   {
@@ -1197,10 +1204,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0009.tif/0,129,8335,10389/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0009.tif/0,129,8335,10389/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0014.tif/137,124,8419,10495/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0014.tif/137,124,8419,10495/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/010.html"
    }
   },
   {
@@ -1476,10 +1485,12 @@
     320.88
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0007.tif/59,6842,8011,5651/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0007.tif/59,6842,8011,5651/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0008.tif/85,68,8010,5676/1200,/359.8/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0008.tif/85,68,8010,5676/1200,/359.8/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/009.html"
    }
   },
   {
@@ -1755,10 +1766,12 @@
     84.49
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0010.tif/628,105,8034,3475/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0010.tif/628,105,8034,3475/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0011.tif/192,122,8016,3447/1200,/359.6/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0011.tif/192,122,8016,3447/1200,/359.6/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/012.html"
    }
   },
   {
@@ -2034,10 +2047,12 @@
     247.15
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0012.tif/0,7008,8354,2859/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0012.tif/0,7008,8354,2859/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0013.tif/141,0,8294,2786/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0013.tif/141,0,8294,2786/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/014.html"
    }
   },
   {
@@ -2312,10 +2327,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0017.tif/141,120,8276,10316/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0017.tif/141,120,8276,10316/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0018.tif/122,122,8262,10299/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0018.tif/122,122,8262,10299/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/018.html"
    }
   },
   {
@@ -2591,10 +2608,12 @@
     139.76
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0015.tif/388,3888,8014,1591/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0015.tif/388,3888,8014,1591/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/016.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0016.tif/141,102,8007,1495/1200,/0.7/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0016.tif/141,102,8007,1495/1200,/0.7/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/017.html"
    }
   },
   {
@@ -2869,10 +2888,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0021.tif/0,110,8361,10423/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0021.tif/0,110,8361,10423/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0022.tif/229,110,8270,10309/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0022.tif/229,110,8270,10309/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/022.html"
    }
   },
   {
@@ -3148,10 +3169,12 @@
     199.25
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0019.tif/365,4550,8085,3289/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0019.tif/365,4550,8085,3289/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/020.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0020.tif/485,0,8085,3278/1200,/359.8/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0020.tif/485,0,8085,3278/1200,/359.8/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/021.html"
    }
   },
   {
@@ -3427,10 +3450,12 @@
     265.76
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0019.tif/212,7562,8306,2253/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0019.tif/212,7562,8306,2253/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/020.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0020.tif/121,3213,8419,2906/1200,/4.4/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0020.tif/121,3213,8419,2906/1200,/4.4/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/021.html"
    }
   },
   {
@@ -3705,10 +3730,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0025.tif/138,121,8415,10489/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0025.tif/138,121,8415,10489/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/023.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0026.tif/106,75,8469,10557/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0026.tif/106,75,8469,10557/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/026.html"
    }
   },
   {
@@ -3984,10 +4011,12 @@
     192.54
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0023.tif/67,5556,8398,1971/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0023.tif/67,5556,8398,1971/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/024.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0024.tif/51,68,8326,2030/1200,/359.3/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0024.tif/51,68,8326,2030/1200,/359.3/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/025.html"
    }
   },
   {
@@ -4262,10 +4291,12 @@
     268.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0027.tif/262,90,8253,10287/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0027.tif/262,90,8253,10287/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/027.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0028.tif/128,119,8398,10469/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644666605763_0028.tif/128,119,8398,10469/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/psychen/psychen_kladden_stjernen-fortalte-det-psycken/facs/028.html"
    }
   }
  ]

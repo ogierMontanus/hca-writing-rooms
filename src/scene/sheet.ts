@@ -4,8 +4,10 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import type { Box, Piece } from "../model/manuscript";
 import { bend, patchFromOutline, type Patch } from "./geometry";
+import type { Vertex } from "./fold";
 
-export interface Pose { angles: [number, number]; offset: number; z: number }
+/** `warp`, if given, moves every point afterwards (in mm on the leaf, y down); `warpKey` says when it has changed. */
+export interface Pose { angles: [number, number]; offset: number; z: number; warp?: (v: Vertex) => void; warpKey?: string }
 
 /** One piece of paper: two printed faces, a thin edge, an optional outline and optional highlights. */
 export class Sheet {
@@ -19,8 +21,9 @@ export class Sheet {
 
   /** facesUp: the front of the piece lies on the recto side of the leaf. */
   constructor(readonly piece: Piece, readonly facesUp: boolean, private hinge: number, private length: number,
-    private thickness: number, images: { front: THREE.Texture; back: THREE.Texture }, private plain: [string, string]) {
-    this.patch = patchFromOutline(piece.outline);
+    private thickness: number, images: { front: THREE.Texture; back: THREE.Texture }, private plain: [string, string],
+    creases: { across: number[]; down: number[] } = { across: [], down: [] }) {
+    this.patch = patchFromOutline(piece.outline, creases.across, creases.down);
     const { cols, rows, points, border } = this.patch;
     const n = points.length / 2, b = border.length;
     const g = new THREE.BufferGeometry();
@@ -93,16 +96,23 @@ export class Sheet {
 
   /** Whether the outline is drawn on the recto-facing side; it follows the side the reader sees. */
   update(pose: Pose, outlineUp: boolean): void {
-    const key = [...pose.angles, pose.offset, pose.z, outlineUp].join();
+    const key = [...pose.angles, pose.offset, pose.z, outlineUp, pose.warpKey ?? ""].join();
     if (key === this.key) return;
     this.key = key;
     const { points, border } = this.patch, n = points.length / 2, b = border.length, half = this.thickness / 2;
     const pos = this.mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
     const nor = this.mesh.geometry.getAttribute("normal") as THREE.BufferAttribute;
-    const put = (i: number, src: number, h: number, sign: number) => {
+    const v: Vertex = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0 }, warp = pose.warp;
+    const at = (src: number, h: number, sign: number) => {
       const p = bend(points[2 * src]! - this.hinge, pose.offset + h, this.length, pose.angles);
-      pos.setXYZ(i, this.hinge + p.x, -points[2 * src + 1]!, pose.z + p.z);
-      nor.setXYZ(i, sign * p.nx, 0, sign * p.nz);
+      Object.assign(v, { x: this.hinge + p.x, y: points[2 * src + 1]!, z: pose.z + p.z, nx: sign * p.nx, ny: 0, nz: sign * p.nz });
+      warp?.(v);
+      return v;
+    };
+    const put = (i: number, src: number, h: number, sign: number) => {
+      at(src, h, sign);
+      pos.setXYZ(i, v.x, -v.y, v.z);
+      nor.setXYZ(i, v.nx, -v.ny, v.nz);
     };
     for (let i = 0; i < n; i++) { put(i, i, half, 1); put(n + i, i, -half, -1); }
     for (let i = 0; i < b; i++) { put(2 * n + i, border[i]!, half, 1); put(2 * n + b + i, border[i]!, -half, 1); }
@@ -112,8 +122,8 @@ export class Sheet {
 
     const line: number[] = [], h = outlineUp ? half + 0.15 : -half - 0.15;
     for (let i = 0; i <= b; i++) {
-      const src = border[i % b]!, p = bend(points[2 * src]! - this.hinge, pose.offset + h, this.length, pose.angles);
-      line.push(this.hinge + p.x, -points[2 * src + 1]!, pose.z + p.z);
+      at(border[i % b]!, h, 1);
+      line.push(v.x, -v.y, v.z);
     }
     this.outline.geometry.setPositions(line);
   }

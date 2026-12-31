@@ -187,6 +187,25 @@ test("missing data gives a message, not an empty page", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveText("Manuskriptet kunne ikke hentes. Kontrollér forbindelsen, og indlæs siden igen.");
 });
 
+test("links each side to its page in the edition, in a new tab", async ({ page }) => {
+  await open(page, "?ms=iisjomfruen");
+  const links = page.locator(".mv-edition a");
+  await expect(links).toHaveCount(8);
+  await expect(links.first()).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html");
+  for (const a of await links.all()) { await expect(a).toHaveAttribute("target", "_blank"); await expect(a).toHaveAttribute("rel", "noopener"); }
+  await expect(page.locator(".mv-edition").first()).toHaveText("Faksimile på beta.auh.sdu.dk/opm: forside · bagside");
+});
+
+test("refers to the manuscript description where it is published, in a new tab", async ({ page }) => {
+  await open(page, "?ms=iisjomfruen");
+  const link = page.locator(".mv-msdesc a");
+  await expect(link).toHaveText("Manuskriptbeskrivelse");
+  await expect(link).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/msDesc/001.html");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await open(page, "?ms=kometen-kladde1");
+  await expect(page.locator(".mv-msdesc")).toHaveCount(0);
+});
+
 test("a missing image is named", async ({ page }) => {
   await page.route("**/B-back.jpg", (r) => r.abort());
   await page.goto("/manuscript.html");

@@ -14,6 +14,7 @@
   "en": "5 leaves with 6 pasted slips."
  },
  "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, IV:122",
+ "msDesc": "https://beta.auh.sdu.dk/opm/den-store-soeslange/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -468,10 +469,12 @@
     268
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0001.tif/0,112,8244,10324/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0001.tif/0,112,8244,10324/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0004.tif/106,94,8398,10517/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0004.tif/106,94,8398,10517/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/002.html"
    },
    "status": {
     "outline": "derived",
@@ -941,10 +944,12 @@
     271.16
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0002.tif/0,3653,8473,7066/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0002.tif/0,3653,8473,7066/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0003.tif/0,0,8276,5519/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0003.tif/0,0,8276,5519/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/004.html"
    }
   },
   {
@@ -1331,10 +1336,12 @@
     268
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0005.tif/0,75,8254,10336/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0005.tif/0,75,8254,10336/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0006.tif/112,81,8404,10524/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0006.tif/112,81,8404,10524/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -1737,10 +1744,12 @@
     268
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0007.tif/0,106,8329,10530/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0007.tif/0,106,8329,10530/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0010.tif/81,81,8235,10410/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0010.tif/81,81,8235,10410/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/008.html"
    },
    "status": {
     "outline": "derived",
@@ -1810,10 +1819,12 @@
     168.89
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0008.tif/2,2713,8334,3958/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0008.tif/2,2713,8334,3958/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0009.tif/100,0,8231,3967/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0009.tif/100,0,8231,3967/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/010.html"
    }
   },
   {
@@ -1871,10 +1882,12 @@
     409.49
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0011.tif/0,0,8375,10744/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0011.tif/0,0,8375,10744/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0012.tif/63,10516,8290,2345/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0012.tif/63,10516,8290,2345/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/012.html"
    },
    "description": {
     "da": "Stor overklæbning, der dækker den nederste halvdel af bl. 3v og når et godt stykke ned under bladet; i dag foldet vandret ca. 180 mm nede. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen.",
@@ -2265,10 +2278,12 @@
     268
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0015.tif/0,87,8168,10424/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0015.tif/0,87,8168,10424/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0018.tif/119,87,8378,10652/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0018.tif/119,87,8378,10652/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -2334,10 +2349,12 @@
     219.96
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0013.tif/108,7607,8263,1043/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0013.tif/108,7607,8263,1043/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/016.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0014.tif/94,0,8360,1278/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0014.tif/94,0,8360,1278/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/017.html"
    }
   },
   {
@@ -2391,10 +2408,12 @@
     266.85
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0016.tif/34,9589,8473,1164/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0016.tif/34,9589,8473,1164/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0017.tif/0,0,8475,1250/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0017.tif/0,0,8475,1250/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/020.html"
    }
   },
   {
@@ -2781,10 +2800,12 @@
     268
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0019.tif/0,87,8199,10463/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0019.tif/0,87,8199,10463/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0020.tif/94,81,8333,10627/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0020.tif/94,81,8333,10627/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/024.html"
    },
    "status": {
     "outline": "derived",
@@ -2850,10 +2871,12 @@
     211.42
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0022.tif/0,0,8402,8471/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0022.tif/0,0,8402,8471/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/022.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0021.tif/0,69,8492,8198/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261905763_0021.tif/0,69,8492,8198/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-store-soeslange/den-store-soeslange_kladde/facs/023.html"
    }
   }
  ]

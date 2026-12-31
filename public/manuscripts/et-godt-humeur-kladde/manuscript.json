@@ -468,10 +468,12 @@
     272.22
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0001.tif/0,100,8192,10616/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0001.tif/0,100,8192,10616/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0002.tif/81,113,8308,10595/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0002.tif/81,113,8308,10595/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/002.html"
    },
    "status": {
     "outline": "assumed",
@@ -863,10 +865,12 @@
     271.73
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0005.tif/0,106,8222,10598/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0005.tif/0,106,8222,10598/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/006.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0006.tif/475,156,8382,12595/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0006.tif/475,156,8382,12595/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/007.html"
    },
    "status": {
     "outline": "assumed",
@@ -929,10 +933,12 @@
     273.66
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0003.tif/0,7175,8313,3704/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0003.tif/0,7175,8313,3704/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0004.tif/94,0,8214,5351/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643769305763_0004.tif/94,0,8214,5351/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/et-godt-humeur/Collin-36-4o-I-26/facs/005.html"
    }
   },
   {

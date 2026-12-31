@@ -32,6 +32,7 @@ export class ManuscriptViewer extends EventTarget {
   private stage = h("div", { class: "mv-stage", tabindex: "0", role: "application" });
   private tip = h("p", { class: "mv-tip", hidden: true });
   private today = h("div", { class: "mv-today", hidden: true });
+  private caption = h("div", { class: "mv-caption", hidden: true, "aria-live": "polite" });
   private message = h("p", { class: "mv-message", role: "alert" });
   private status = h("p", { class: "mv-status", role: "status" });
   private bar = h("div", { class: "mv-bar" });
@@ -43,7 +44,7 @@ export class ManuscriptViewer extends EventTarget {
     super();
     this.lang = options.lang ?? "da";
     this.root.append(h("div", { class: "mv-main" }, this.stage, h("div", { class: "mv-foot" }, this.status, this.bar)), this.panel);
-    this.stage.append(this.message, this.tip, this.today);
+    this.stage.append(this.message, this.tip, this.today, this.caption);
     this.message.textContent = this.t.loading;
     this.root.addEventListener("keydown", this.key);
     container.append(this.root);
@@ -148,7 +149,9 @@ export class ManuscriptViewer extends EventTarget {
     });
     const highlights = m.pieces.flatMap((p) => p.highlights ?? []).map((x) =>
       this.button(`highlight:${x.id}`, this.say(x.label), () => this.setHighlight(this.highlight === x.id ? null : x.id), { class: "mv-toggle mv-blue" }));
+    const folding = m.folding ? [this.button("unfold", t.unfold, () => scene.fold(-1)), this.button("fold-up", t.foldUp, () => scene.fold(1))] : [];
     this.bar.replaceChildren(
+      ...(folding.length ? [h("div", { class: "mv-group" }, ...folding)] : []),
       h("div", { class: "mv-group" }, this.button("previous", t.previous, () => scene.turn(-1)), this.button("next", t.next, () => scene.turn(1)), ...lifts),
       h("div", { class: "mv-group" }, this.button("mark", t.mark, () => this.setMarked(!this.marked), { class: "mv-toggle" }), ...highlights,
         this.button("plain", t.plain, () => this.setPlain(!this.plain), { class: "mv-toggle" })),
@@ -162,7 +165,12 @@ export class ManuscriptViewer extends EventTarget {
     const a = m.about, all = (texts: Text[]) => texts.map((x) => h("p", {}, this.say(x)));
     this.panel.setAttribute("aria-label", t.panelTitle);
     this.panel.replaceChildren(
-      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark), ...all(a?.paragraphs ?? []),
+      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark),
+      ...(m.msDesc ? [h("p", { class: "mv-msdesc" }, h("a", { href: m.msDesc, target: "_blank", rel: "noopener" }, t.msDesc))] : []), ...all(a?.paragraphs ?? []),
+      ...(m.folding ? [h("h2", {}, t.foldViews), h("ol", { class: "mv-stages" }, ...[...m.folding.views].sort((x, y) => y.at - x.at).map((v) =>
+        h("li", { "data-fold": String(v.at) }, h("h3", {}, this.say(v.title)), h("p", {}, this.say(v.text)),
+          this.button(`fold:${v.at}`, t.showStage, () => scene.foldTo(v.at), { "aria-label": `${t.showStage}: ${this.say(v.title)}` })))),
+        h("p", {}, this.say(m.folding.text))] : []),
       ...(a?.stages.length ? [h("h2", {}, t.stages), h("ol", { class: "mv-stages" }, ...a.stages.map((s, i) => {
         const li = h("li", {}, h("h3", {}, this.say(s.title)), h("p", { class: "mv-place" }, this.say(s.place)), h("p", {}, this.say(s.text)));
         const entries = m.pieces.flatMap((p) => p.highlights ?? []).find((x) => x.id === s.show?.highlight)?.entries;
@@ -172,7 +180,7 @@ export class ManuscriptViewer extends EventTarget {
       }))] : []),
       h("h2", {}, m.pieces.filter((p) => p.kind === "leaf").length > 1 ? t.leaves : t.pieces),
       ...m.pieces.map((p) => h("div", { class: "mv-piece", "data-piece": p.id }, h("h3", {}, this.say(p.label)), h("p", { class: "mv-size" }, this.size(p)),
-        ...(p.description ? all([p.description]) : []),
+        ...(p.description ? all([p.description]) : []), ...this.pageLinks(p),
         ...(p.today ? [h("div", { class: "mv-now" }, h("p", {}, h("strong", {}, this.say(p.today.place))), h("p", {}, this.say(p.today.text)),
           this.button(`today:${p.id}`, t.todayPhoto, () => this.showToday(p)))] : []))),
       ...all(a?.notes ?? []),
@@ -192,6 +200,14 @@ export class ManuscriptViewer extends EventTarget {
     dialog.addEventListener("close", () => dialog.remove());
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });     // the area around the window
     this.root.append(dialog); dialog.showModal();
+  }
+
+  /** Links to the two sides of a piece in the edition, each opening in a new tab. */
+  private pageLinks(p: Piece): HTMLElement[] {
+    const { t } = this, sides = ([[p.front, t.recto], [p.back, t.verso]] as const).filter(([s]) => s?.page);
+    if (!sides.length) return [];
+    return [h("p", { class: "mv-edition" }, `${t.edition} `, ...sides.flatMap(([s, name], i) => [...(i ? [" · "] : []),
+      h("a", { href: s!.page!, target: "_blank", rel: "noopener", "data-side": s === p.front ? "front" : "back", "aria-label": `${this.say(p.label)}, ${name} (${t.newTab})`, title: t.newTab }, name)]))];
   }
 
   private size(p: Piece): string {
@@ -215,6 +231,17 @@ export class ManuscriptViewer extends EventTarget {
       if (b.getAttribute("aria-disabled") !== String(!on)) b.setAttribute("aria-disabled", String(!on));
     };
     enable("previous", s.canTurn(-1)); enable("next", s.canTurn(1));
+    if (m.folding) {
+      enable("unfold", s.canFold(-1)); enable("fold-up", s.canFold(1));
+      const view = m.folding.views.find((v) => v.at === s.foldGoal), key = view ? `${this.lang}:${view.at}` : "";
+      if (this.caption.dataset.shown !== key) {
+        this.caption.replaceChildren(...(view ? [h("h2", {}, this.say(view.title)), h("p", {}, this.say(view.text))] : []));
+        this.caption.dataset.shown = key;
+      }
+      // Once the letter lies open and the reader turns a leaf, the caption gives way
+      this.caption.hidden = !view || (s.foldGoal === 0 && s.position > 0);
+      for (const el of this.panel.querySelectorAll<HTMLElement>("[data-fold]")) el.classList.toggle("is-current", el.dataset.fold === String(s.foldGoal));
+    }
     for (const p of s.pasted) {
       const b = this.buttons.get(`lift:${p.id}`)!, there = open.includes(p);
       const up = s.goal(p.id);
@@ -230,7 +257,7 @@ export class ManuscriptViewer extends EventTarget {
 
     if (s.atRest) {
       const pages = [[s.leaves[s.position - 1], t.verso], [s.leaves[s.position], t.recto]] as const;
-      setText(this.status, [
+      setText(this.status, s.fold > 0 ? `${this.say(m.title)}, ${t.folded}` : [
         pages.flatMap(([leaf, side]) => (leaf ? [`${this.say(leaf.label)}, ${side}`] : [])).join(" · "),
         ...open.map((p) => `${this.say(p.label)}: ${s.goal(p.id) ? t.lifted : t.down}`),
       ].join(". "));
@@ -243,7 +270,7 @@ export class ManuscriptViewer extends EventTarget {
       h("p", {}, `${this.say(moved.label)}: `, h("strong", {}, this.say(moved.today!.place))), h("button", { type: "button", "data-action": "today", onclick: () => this.showToday(moved) }, t.todayPhoto));
     this.today.dataset.shown = shown;
     const name = m.pieces.find((p) => p.id === this.hovered);
-    const tip = name ? this.say(name.label) : t.hint;
+    const tip = name ? this.say(name.label) : s.fold > 0 ? t.hintFolded : t.hint;
     this.tip.hidden = this.loading;
     setText(this.tip, tip);
     for (const el of this.panel.querySelectorAll<HTMLElement>("[data-piece]")) el.classList.toggle("is-hovered", el.dataset.piece === this.hovered);
@@ -256,8 +283,8 @@ export class ManuscriptViewer extends EventTarget {
     if (e.key === "Escape" && this.options.closable) { this.close(); return; }
     if (this.panel.contains(e.target as Node)) return;    // arrow keys scroll the text there
     const open = s.state.reachable();
-    if (e.key === "ArrowRight") s.turn(1);
-    else if (e.key === "ArrowLeft") s.turn(-1);
+    if (e.key === "ArrowRight") { if (!s.turn(1)) s.fold(-1); }
+    else if (e.key === "ArrowLeft") { if (!s.turn(-1)) s.fold(1); }
     else if (e.key === "ArrowUp") { const p = open.find((q) => !s.state.goal(q.id)); if (p) s.lift(p.id, true); }
     else if (e.key === "ArrowDown") { const p = open.findLast((q) => s.state.goal(q.id)); if (p) s.lift(p.id, false); }
     else if (e.key === "+") s.zoom(1.3);

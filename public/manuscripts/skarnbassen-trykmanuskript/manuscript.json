@@ -14,6 +14,7 @@
   "en": "5 leaves with 1 pasted slip."
  },
  "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:71",
+ "msDesc": "https://beta.auh.sdu.dk/opm/skarnbassen/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -468,10 +469,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0001.tif/0,100,8343,10699/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0001.tif/0,100,8343,10699/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0002.tif/144,100,8539,10951/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0002.tif/144,100,8539,10951/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/002.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +877,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0005.tif/0,125,8410,10785/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0005.tif/0,125,8410,10785/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0006.tif/144,138,8582,11005/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0006.tif/144,138,8582,11005/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -947,10 +952,12 @@
     281.15
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0003_cut.tif/0,0,8513,2705/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0003_cut.tif/0,0,8513,2705/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/004.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0004.tif/94,0,8098,3147/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0004.tif/94,0,8098,3147/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/005.html"
    }
   },
   {
@@ -1337,10 +1344,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0005.tif/0,125,8410,10785/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0005.tif/0,125,8410,10785/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0008.tif/106,119,8566,10945/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0008.tif/106,119,8566,10945/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/008.html"
    },
    "status": {
     "outline": "derived",
@@ -1743,10 +1752,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0009.tif/0,119,8368,10730/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0009.tif/0,119,8368,10730/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0010.tif/100,131,8544,10957/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0010.tif/100,131,8544,10957/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -2149,10 +2160,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0011.tif/0,75,8385,10753/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0011.tif/0,75,8385,10753/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0012.tif/113,88,8602,10971/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644668005763_0012.tif/113,88,8602,10971/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/skarnbassen/skarnbassen_trykmanuskriptet/facs/012.html"
    },
    "status": {
     "outline": "derived",

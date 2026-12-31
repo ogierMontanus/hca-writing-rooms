@@ -9,6 +9,8 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
 | `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
 | `manuscript.html?ms=kometen-kladde2` | A manuscript of "Kometen", see below |
+| `manuscript.html?ms=den-sidste-perle-renskrift1` | The first fair copy of "Den sidste Perle", folded as the letter Andersen sent; unfold it step by step, see `docs/folded-letter.md` |
+| `timelapse.html` | Experiment: the end of "Keiserens nye Klæder" written again, stroke by stroke, see below |
 
 Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.
 
@@ -95,6 +97,15 @@ The sizes of the first draft are estimated from the photographs (the envelope as
 
 Twenty more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tandpine-renskrift`, …), made by `tools/make_pasted.py` from the TEI in `manus-data` and the photographs on the image server; A4 print PDFs by `tools/make_print.py`. Not yet reviewed by an editor. Method, settings, guesses and what was left out: [docs/pasted-slips.md](docs/pasted-slips.md).
 
+## Writing timelapse (experiment)
+
+`timelapse.html` shows the original ending of "Keiserens nye Klæder" (printer's copy, Odense Bys Museer HCA/XVIII-58-B, 4 recto, from "Saa gik Keiseren i Procession" to the signature) being written. Modelled on <http://omnitech.dk/handwriting/?speed=50&opacity=.2>, but nothing is typed in a font: the page fetches the facsimile, covers the ink with the colour of the paper, and gives the ink back pixel by pixel. The same address options: `?speed=` (50 is normal), `&opacity=` (how strongly the ink not yet written shows, 0–1, default .2); also `&colour=1` to keep the colours of the corrections.
+
+- **Order of words and corrections**: the TEI in `manus-data` (`trykmanuskript_OBM-HCA-XVIII-58-B.xml`), line by line. `instant` says whether a change was made before the sentence was finished. `instant="true"`: drawn where it stands, before the pen goes on, since the new reading continues in the same line (blue). `instant="false"`, readings marked *senere*: drawn when the sentence is finished (red). `instant="unknown"`: also when the sentence is finished (violet). The colours fade to ink.
+- **Order inside a word is computed, not observed**: the ink is thinned to a skeleton and walked from the left, keeping direction at branches; dots and ticks last. Where the strokes of two lines touch, and where a strike-through lies over the letters, the ink is divided approximately.
+- **Data**: `tools/timelapse/keiserens-nye-klaeder.json` says where the lines, words and corrections are (read off the facsimile by eye, with the TEI next to each correction). `python tools/make_timelapse.py tools/timelapse/keiserens-nye-klaeder.json --cache <folder>` writes `public/timelapse/keiserens-nye-klaeder/ink.png` (segment and pen position per pixel) and `timeline.json`. Needs numpy, scipy, scikit-image and Pillow.
+- **Not done**: the added ending on the loose slip (5 recto, "Men han har jo ikke noget paa!"), the rest of the manuscript, English.
+
 ## Image server
 
 The facsimiles come from the image server of the H.C. Andersen Centre, `img.andersen.sdu.dk`, which follows the [IIIF Image API 2](https://iiif.io/api/image/2.1/). They are fetched by the visitor's browser and are not stored in this repository. The server allows requests from other sites.
@@ -125,6 +136,14 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 // viewer.open(), viewer.close(), viewer.setLanguage("en"), viewer.dispose()
 ```
 
+## Pages in the edition
+
+Under "Leaves and parts" the viewer links each side of each leaf and pasted section to the same page in the edition at <https://beta.auh.sdu.dk/opm/>; the links open in a new tab. The address is `page` on `front` and `back` in the data file, written by `tools/link_opm.py`, which matches the sides by the image on the image server. "Iisjomfruen" uses photographs kept here, so its sides are matched by the edition's name for the page; the strip is on leaf 13 recto there. The script finds the editions itself from the list of works, and a photograph the edition shows cut out (`_cut`) counts as the same image. Run it again after `make_kometen.py`, `make_psychen.py` or `make_pasted.py`. Without a link (31 December 2026): the lost leaf of the first draft of "Kometen"; "Hjertesorg", "Lille Claus og store Claus" and "Veirmøllen", which are not in the edition; and the slips on 2 verso in "Et godt Humeur" and in the printer's copy of "Hyrdinden og Skorsteensfeieren", whose photographs the edition leaves out. `tests/manuscripts.test.ts` lists them.
+
+## Manuscript descriptions
+
+Under the shelfmark the viewer links to the manuscript description of the work, in a new tab, but only where manus-data says the description is published: the work's `data/articles/<work>/index.xml` lists `msDesc_<work>.xml` and the file is there. The address is `msDesc` in the data file, written by `tools/link_msdesc.py` from a checkout of manus-data (`python tools/link_msdesc.py ../manus-data`). The descriptions are on the edition's beta site for now, `https://beta.auh.sdu.dk/opm/<work>/msDesc/001.html`; when the live address is known, change `MSDESC` in the script and run it again, as also after `make_kometen.py`, `make_psychen.py` or `make_pasted.py`. With a description (31 December 2026): "Anne Lisbeth", "Den lille Havfrue", "Den store Søslange", "Hyrdinden og Skorsteensfeieren", "Iisjomfruen" (both manuscripts), "Psychen" and "Skarnbassen". `tests/manuscripts.test.ts` lists them.
+
 ## Sources
 
 | What | From |
@@ -148,6 +167,7 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 | Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
 | Facsimiles of "Kometen" (not in this repository) | On `img.andersen.sdu.dk`; rights not checked |
 | Facsimiles of the manuscripts with pasted slips (not in this repository) | Royal Danish Library and H.C. Andersens Hus, on `img.andersen.sdu.dk`; rights not checked |
+| Facsimile of "Keiserens nye Klæder" (not in this repository); `public/timelapse/keiserens-nye-klaeder/ink.png` is derived from it | © Odense Bys Museer (rights holder of the photograph), on `img.andersen.sdu.dk`; stated on the page under the facsimile |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy
@@ -209,10 +229,31 @@ Every folder in `public/manuscripts/` with a `manuscript.json` is a manuscript. 
 
 Then the manuscript
 
-- is listed on the entrance page, opening as `manuscript.html?ms=<id>`,
+- is counted under its work on the entrance page and listed in the two overviews (below), opening as `manuscript.html?ms=<id>`,
 - can be chosen at the desk in every room, once there is more than one,
 - lies on the desk as its first leaf, with what is pasted on that leaf's recto today (pieces with `today` are left out).
 
 Two optional fields in the data file are for the lists: `name`, e.g. "Kladden til ”Iisjomfruen”" (otherwise the `title`), and `summary`, one line for the entrance page. The list is ordered by `id`.
+
+## Overviews by work and by collection
+
+The entrance shows each work with its title and the number of its manuscripts, nothing more. Two pages list the manuscripts themselves, each with a small picture of its first leaf and the slips on it:
+
+| Address | Shows |
+|---|---|
+| `index.html#vaerker` | Each work, the number of its manuscripts, and the manuscripts; `#vaerker/<work>` goes to one work |
+| `index.html#samlinger` | Each collection (Collinske, Abrahamske, H.C. Andersens Hus …) with its manuscripts; `#samlinger/<collection>` goes to one |
+
+A collection with more than five manuscripts gets a filter menu: work (buttons, or a drop-down when there are more than eight works) and kind (preparatory work, draft, fair copy, printer's copy), each with its number, and a search field for title and shelfmark.
+
+Work and collection come from `src/data/register.json`, which is built into `manuscripts/overview.json`:
+
+- `works`: id, title in da and en, and `ehdm`, the work's dossier at beta.auh.sdu.dk/opm, where there is one. The ids are the folder names in manus-data.
+- `collections`: id, name, institution, and `match`, a regular expression on the shelfmark. A manuscript belongs to the first collection that matches, so differently spelled shelfmarks still land together.
+- `manuscripts` (optional per manuscript): `work`, `kind` and `collection` where they cannot be read from the id, the name or the shelfmark. Otherwise the work is the longest work id the manuscript's id begins with, and the kind is read from the name.
+
+**Manuscripts without a model.** Manuscripts from American collections and from Knuthenborg are not modelled, because the rights to them and to reproductions of them lie with the institution or owner. They are listed in `manuscripts` with `name`, `shelfmark`, `collection` and `withoutModel`: a text on the rights and a link to the manuscript in EHDM. The overviews show them as an empty sheet with that text and link, and they count under their work. Today this is one manuscript, the fair copy of "Psychen" at Knuthenborg.
+
+A manuscript that cannot be placed is still listed (under "Andre samlinger" if no collection matches), the build names it, and `npm test` fails until the register is filled in.
 
 `tools/extract_pieces.py` made the outlines and images. `tools/extract_strip.py` did the same for the strip. They replace only measured values in the data file, not the texts.

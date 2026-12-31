@@ -14,6 +14,7 @@
   "en": "7 leaves with 5 pasted slips."
  },
  "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:52",
+ "msDesc": "https://beta.auh.sdu.dk/opm/anne-lisbeth/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -468,10 +469,12 @@
     219.81
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0001.tif/0,75,5555,8573/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0001.tif/0,75,5555,8573/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0002.tif/87,87,5354,8559/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0002.tif/87,87,5354,8559/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/002.html"
    },
    "status": {
     "outline": "assumed",
@@ -863,10 +866,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0003.tif/0,56,8476,10760/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0003.tif/0,56,8476,10760/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0006.tif/113,88,8581,10893/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0006.tif/113,88,8581,10893/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -984,10 +989,12 @@
     280.41
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0004.tif/311,9952,8358,1107/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0004.tif/311,9952,8358,1107/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0005.tif/0,0,8496,1113/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0005.tif/0,0,8496,1113/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/006.html"
    }
   },
   {
@@ -1374,10 +1381,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0009.tif/0,81,8481,10766/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0009.tif/0,81,8481,10766/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0010.tif/62,100,8650,10980/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0010.tif/62,100,8650,10980/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -1447,10 +1456,12 @@
     81.98
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0007.tif/0,0,8517,3277/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0007.tif/0,0,8517,3277/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0008.tif/75,0,8365,3212/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0008.tif/75,0,8365,3212/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/008.html"
    }
   },
   {
@@ -1837,10 +1848,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0011.tif/0,75,8541,10842/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0011.tif/0,75,8541,10842/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0012.tif/94,87,8630,10956/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0012.tif/94,87,8630,10956/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -2243,10 +2256,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0015.tif/0,119,8533,10832/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0015.tif/0,119,8533,10832/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0016.tif/94,87,8660,10994/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0016.tif/94,87,8660,10994/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -2312,10 +2327,12 @@
     154.66
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0013.tif/21,3648,8632,2459/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0013.tif/21,3648,8632,2459/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/014.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0014.tif/106,0,8236,2268/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0014.tif/106,0,8236,2268/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/015.html"
    }
   },
   {
@@ -2702,10 +2719,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0017.tif/0,100,8563,10870/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0017.tif/0,100,8563,10870/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/017.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0020.tif/125,106,8644,10968/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0020.tif/125,106,8644,10968/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -2787,10 +2806,12 @@
     161.52
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0018.tif/71,10,8783,6498/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0018.tif/71,10,8783,6498/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0019.tif/0,0,8782,9276/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0019.tif/0,0,8782,9276/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/020.html"
    }
   },
   {
@@ -2840,10 +2861,12 @@
     277.75
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0018.tif/79,6505,8776,4603/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0018.tif/79,6505,8776,4603/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0019.tif/0,0,8782,9276/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0019.tif/0,0,8782,9276/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/020.html"
    }
   },
   {
@@ -3230,10 +3253,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0021.tif/0,87,8637,10965/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0021.tif/0,87,8637,10965/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0022.tif/81,81,8466,10747/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765405763_0022.tif/81,81,8466,10747/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/anne-lisbeth/anne-lisbeth_renskriften_trykmanuskript_anna-lisbeth/facs/022.html"
    },
    "status": {
     "outline": "derived",

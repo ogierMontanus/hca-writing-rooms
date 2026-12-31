@@ -14,6 +14,7 @@
   "en": "Leaf 1 with its three pasted sections."
  },
  "shelfmark": "Det Kgl. Bibliotek, Den Collinske Manuskriptsamling 36, 4°, III, nr. 82, bl. 1",
+ "msDesc": "https://beta.auh.sdu.dk/opm/iisjomfruen/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -194,11 +195,13 @@
    "box": [-0.8, -1.8, 215.8, 270.4],
    "front": {
     "image": "leaf1-front.jpg",
-    "photo": 3
+    "photo": 3,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html"
    },
    "back": {
     "image": "leaf1-back.jpg",
-    "photo": 6
+    "photo": 6,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/005.html"
    },
    "description": {
     "da": "Halvdelen af et dobbeltblad, skåret op. Den venstre kant af forsiden er revet og holdes af en fals. Omtrent halvdelen af forsidens oprindelige tekst er slettet.",
@@ -263,11 +266,13 @@
    "box": [1.5, 12.9, 218.5, 57.4],
    "front": {
     "image": "strip-front.jpg",
-    "photo": 69
+    "photo": 69,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/085.html"
    },
    "back": {
     "image": "strip-back.jpg",
-    "photo": 68
+    "photo": 68,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/084.html"
    },
    "description": {
     "da": "Tidligere udkast til eventyrets begyndelse: ”Iisjomfruen. Det er et herligt Land Schweitz”. Andersen kasserede strimlen, da han skrev hele siden om. Dens nøjagtige plads på blad 1 kendes ikke; her er den lagt over sidens første linjer.",
@@ -442,11 +447,13 @@
    "box": [0.4, 7.0, 223.6, 259.4],
    "front": {
     "image": "A-front.jpg",
-    "photo": 1
+    "photo": 1,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/003.html"
    },
    "back": {
     "image": "A-back.jpg",
-    "photo": 2
+    "photo": 2,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/004.html"
    },
    "description": {
     "da": "Erstatter hele den oprindelige tekst på forsiden og bærer overskriften ”Iisjomfruen”. Bagsiden er ubeskrevet.",
@@ -791,11 +798,13 @@
    "box": [-2.3, 187.6, 214.3, 275.8],
    "front": {
     "image": "B-front.jpg",
-    "photo": 4
+    "photo": 4,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/006.html"
    },
    "back": {
     "image": "B-back.jpg",
-    "photo": 5
+    "photo": 5,
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/007.html"
    },
    "description": {
     "da": "Dækker de sidste 10 linjer på bagsiden. Kraftigt ribbet papir. Overklæbningens egen bagside er ubeskrevet.",

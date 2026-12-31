@@ -1,0 +1,55 @@
+{
+  "id": "keiserens-nye-klaeder",
+  "title": "Keiserens nye Klæder",
+  "source": "Trykmanuskriptet, Odense Bys Museer HCA/XVIII-58-B, 4 recto, slutningen fra »Saa gik Keiseren i Procession«",
+  "tei": "manus-data/data/works/keiserens-nye-klaeder/trykmanuskript_OBM-HCA-XVIII-58-B.xml",
+  "facs": "OBM-HCA-XVIII-58-B_fax008.tif",
+  "iiif": "https://img.andersen.sdu.dk/iiif/2/",
+  "imageSize": [1426, 1899],
+  "region": [16, 455, 1336, 1245],
+  "notes": [
+    "All coordinates are pixels in the full IIIF image (1426 x 1899), read off the facsimile by eye.",
+    "lines: the centre of the x-height band of each written line at x = 200, 675 and 1100.",
+    "tokens: per line, [text, x where the next token starts]. The last token of a line runs to the edge.",
+    "A box [x0, y0, x1, y1] (or a stroke [x0, y0, x1, y1, width]) takes the ink inside it out of the line and gives it to that token or event.",
+    "A third token field \"+\" joins it to the next token without a space (e | r | er = eller).",
+    "events: on = [line, token]. strike: the ink in box is the stroke through the token; struck = the letters it deletes (default all). add: the ink in box is new text; result = the token text afterwards. retrace: re-drawn ink (box, or the token itself).",
+    "sentences: [line, token] of the last token of each sentence. paragraph: the line starts a new paragraph (for the reading text)."
+  ],
+  "lineX": [200, 675, 1100],
+  "before": {"box": [16, 455, 450, 470], "why": "the end of the previous paragraph, already written"},
+  "ignore": [[16, 455, 23, 1700, "the edge of the leaf"]],
+  "lines": [
+    {"y": [520, 514, 506], "tokens": [["Saa", 310], ["gik", 445], ["Keiseren", 708], ["i", 765], ["Procession", 1140], ["under", null]]},
+    {"y": [579, 571, 565], "tokens": [["den", 140], ["deilig", 340], ["Thronhimmel", 795], ["og", 865], ["alle", 1035], ["Mennesker", null]]},
+    {"y": [637, 628, 630], "tokens": [["paa", 150], ["Gaden", 352], ["og", 460], ["i", 510], ["Vinduerne", 890], ["sagde:", 1115], ["“Gud,", null]]},
+    {"y": [705, 695, 695], "tokens": [["hvor", 165], ["Keiserens", 475], ["nye", 608], ["Klæder", 815], ["d", 885], ["ere", 1020], ["mageløse!", null]]},
+    {"y": [769, 766, 765], "tokens": [["hvilket", 290], ["deiligt", 520], ["Slæb,", 695], ["og", 805], ["Kjolen,", 1040], ["hvor", 1240], ["den", null]]},
+    {"y": [829, 838, 836], "tokens": [["sidder", 220], ["smukt!", 485], ["velsignet!”", 790], ["–", 838], ["Ingen", 1035], ["vilde", 1200], ["lade", null]]},
+    {"y": [902, 898, 893], "tokens": [["sig", 115], ["mærke", 315], ["med", 480], ["at", 580], ["han", 730], ["intet", 935], ["saae,", 1082], ["for", 1220], ["saa", null]]},
+    {"y": [967, 957, 961], "tokens": [["havde", 230], ["han", 362], ["jo", 452], ["ikke", 582], ["duet", 780], ["i", 838], ["sit", 905], ["Embede,", 1210], ["eller", null]]},
+    {"y": [1023, 1019, 1025], "tokens": [["været", 238], ["meget", 470], ["dum.", 640], ["Ingen", 830], ["af", 970], ["Keiserens", null]]},
+    {"y": [1097, 1088, 1092], "tokens": [["Klæder", 235], ["havde", 440], ["s", 518], ["gjort", 665], ["saadan", 895], ["Lykke.", null]]},
+    {"y": [1192, 1184, 1163], "paragraph": true, "tokens": [["“Den", 320], ["Dragt", 510], ["maa", 652], ["jeg", 758], ["rigtig", 918], ["have", 1070], ["paa", 1190], ["hver", null]]},
+    {"y": [1257, 1245, 1227], "tokens": [["Gang", 180], ["jeg", 290], ["gaaer", 480], ["i", 552], ["Procession", 950], ["e", 1003, "+"], ["r", 1048, "+"], ["er", 1085], ["træder", 1285], ["op", null]]},
+    {"y": [1318, 1314, 1310], "tokens": [["i", 80], ["Folkeforsamling,", 600], ["sagde", 790], ["Keiseren", 1043], ["og", 1112], ["hele", null]]},
+    {"y": [1396, 1385, 1392], "tokens": [["Byen", 168], ["talte", 360], ["om", 470], ["hans", 615], ["prægtige", 925], ["nye", 1025], ["Klæder.", null]]},
+    {"y": [1494, 1494, 1494], "paragraph": true, "tokens": [["———", null]]},
+    {"y": [1598, 1598, 1598], "paragraph": true, "tokens": [["H.", 905], ["C.", 985], ["Andersen", null]]}
+  ],
+  "boxes": [
+    {"id": "doodle", "text": "[tegning]", "box": [395, 1585, 640, 1700], "after": "Andersen", "why": "figure type=doodle after the signature"}
+  ],
+  "events": [
+    {"id": "del-d-den", "kind": "strike", "on": [1, 0], "box": [21, 566, 68, 543, 9], "instant": "unknown", "tei": "<rdg rendition=\"#uvis\"><del instant=\"unknown\">d</del>en</rdg>", "label": "d slettet (tidspunkt uvist)", "struck": [0, 1]},
+    {"id": "del-d-ere", "kind": "strike", "on": [3, 4], "box": [830, 681, 879, 676, 9], "instant": "true", "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">d</del></rdg>", "label": "d slettet straks"},
+    {"id": "add-han-har", "kind": "add", "on": [4, 2], "box": [688, 705, 890, 748], "instant": "false", "tei": "<lem>Slæb <add>han har!</add></lem><rdg rendition=\"#senere\">Slæb<del instant=\"false\">,</del></rdg>", "label": "komma slettet og »han har!« tilføjet senere", "result": "Slæb han har!"},
+    {"id": "del-smukt", "kind": "strike", "on": [5, 1], "box": [226, 810, 483, 845], "instant": "true", "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">smukt!</del></rdg>", "label": "smukt! slettet straks"},
+    {"id": "del-s", "kind": "strike", "on": [9, 2], "box": [468, 1083, 512, 1068, 8], "instant": "true", "tei": "<rdg rendition=\"#straks\"><del instant=\"true\">s</del></rdg>", "label": "s slettet straks"},
+    {"id": "retrace-ll", "kind": "retrace", "on": [11, 6], "instant": "true", "tei": "<lem>e<retrace>ll</retrace>er</lem><rdg rendition=\"#straks\">e<retrace instant=\"true\">r</retrace></rdg>", "label": "r overskrevet til ll straks", "result": "ll"},
+    {"id": "retrace-bang", "kind": "retrace", "on": [12, 1], "box": [550, 1252, 590, 1304], "instant": "true", "tei": "<lem>Folkeforsamling<retrace>!</retrace>…</lem><rdg rendition=\"#senere\">Folkeforsamling<retrace instant=\"true\">,</retrace></rdg>", "label": "komma overskrevet til ! straks", "result": "Folkeforsamling!"},
+    {"id": "add-quote", "kind": "add", "on": [12, 1], "box": [584, 1254, 624, 1294], "instant": "false", "tei": "<rdg rendition=\"#senere\">…</rdg> (the add sits in lem, the reading without it is marked senere)", "label": "” tilføjet senere", "result": "Folkeforsamling!”"},
+    {"id": "add-semicolon", "kind": "add", "on": [12, 3], "box": [1043, 1292, 1064, 1342], "instant": "false", "tei": "<lem>Keiseren<add>;</add></lem><rdg rendition=\"#senere\">Keiseren</rdg>", "label": "; tilføjet senere", "result": "Keiseren;"}
+  ],
+  "sentences": [[5, 3], [8, 2], [9, 5], [13, 6]]
+}

@@ -14,6 +14,7 @@
   "en": "24 leaves with 2 pasted slips."
  },
  "shelfmark": "H.C. Andersens Hus, Odense, HCA XVIII 79 A",
+ "msDesc": "https://beta.auh.sdu.dk/opm/iisjomfruen/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -468,10 +469,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax003.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax003.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax004.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax004.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +877,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax005.tif/0,0,1176,1503/1176,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax005.tif/0,0,1176,1503/1176,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax006.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax006.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -1280,10 +1285,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax007.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax007.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax008.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax008.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/008.html"
    },
    "status": {
     "outline": "derived",
@@ -1686,10 +1693,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax009.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax009.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax010.tif/45,56,1128,1441/1128,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax010.tif/45,56,1128,1441/1128,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -2092,10 +2101,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax011.tif/45,54,1129,1443/1129,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax011.tif/45,54,1129,1443/1129,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax012.tif/50,53,1200,1533/1200,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax012.tif/50,53,1200,1533/1200,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -2498,10 +2509,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax013.tif/0,53,1175,1501/1175,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax013.tif/0,53,1175,1501/1175,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax014.tif/43,51,1131,1445/1131,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax014.tif/43,51,1131,1445/1131,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/014.html"
    },
    "status": {
     "outline": "derived",
@@ -2904,10 +2917,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax015.tif/48,50,1128,1441/1128,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax015.tif/48,50,1128,1441/1128,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax016.tif/40,50,1210,1546/1210,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax016.tif/40,50,1210,1546/1210,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -3310,10 +3325,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax017.tif/0,52,1179,1506/1179,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax017.tif/0,52,1179,1506/1179,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/017.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax018.tif/47,55,1124,1436/1124,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax018.tif/47,55,1124,1436/1124,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -3716,10 +3733,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax019.tif/52,54,1125,1438/1125,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax019.tif/52,54,1125,1438/1125,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax020.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax020.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/020.html"
    },
    "status": {
     "outline": "derived",
@@ -4122,10 +4141,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax021.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax021.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax022.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax022.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/022.html"
    },
    "status": {
     "outline": "derived",
@@ -4528,10 +4549,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax023.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax023.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/023.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax024.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax024.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/024.html"
    },
    "status": {
     "outline": "derived",
@@ -4934,10 +4957,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax025.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax025.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/025.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax026.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax026.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/026.html"
    },
    "status": {
     "outline": "derived",
@@ -5340,10 +5365,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax027.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax027.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/027.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax028.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax028.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/028.html"
    },
    "status": {
     "outline": "derived",
@@ -5746,10 +5773,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax029.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax029.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/029.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax030.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax030.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/030.html"
    },
    "status": {
     "outline": "derived",
@@ -6152,10 +6181,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax031.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax031.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/031.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax032.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax032.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/032.html"
    },
    "status": {
     "outline": "derived",
@@ -6558,10 +6589,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax033.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax033.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/033.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax034.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax034.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/034.html"
    },
    "status": {
     "outline": "derived",
@@ -6964,10 +6997,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax035.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax035.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/035.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax036.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax036.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/036.html"
    },
    "status": {
     "outline": "derived",
@@ -7370,10 +7405,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax037.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax037.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/037.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax038.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax038.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/038.html"
    },
    "status": {
     "outline": "derived",
@@ -7776,10 +7813,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax040.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax040.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/039.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax041.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax041.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/041.html"
    },
    "status": {
     "outline": "derived",
@@ -7877,10 +7916,12 @@
     261.1
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax039.tif/14,1189,1149,321/1149,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax039.tif/14,1189,1149,321/1149,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/040.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax040.tif/684,1404,144,144/144,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax040.tif/684,1404,144,144/144,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/039.html"
    },
    "description": {
     "da": "Lappens bagside er ikke fotograferet. Den er her vist som blankt papir.",
@@ -8271,10 +8312,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax042.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax042.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/042.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax043.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax043.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/043.html"
    },
    "status": {
     "outline": "derived",
@@ -8677,10 +8720,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax044.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax044.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/044.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax045.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax045.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/045.html"
    },
    "status": {
     "outline": "derived",
@@ -9083,10 +9128,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax048.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax048.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/048.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax049.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax049.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/049.html"
    },
    "status": {
     "outline": "derived",
@@ -9489,10 +9536,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax050.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax050.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/050.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax051.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax051.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/051.html"
    },
    "status": {
     "outline": "derived",
@@ -9895,10 +9944,12 @@
     276
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax054.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax054.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/052.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax055.tif/0,0,1250,1597/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax055.tif/0,0,1250,1597/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/055.html"
    },
    "status": {
     "outline": "derived",
@@ -9960,10 +10011,12 @@
     286.78
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax053.tif/0,0,1249,1666/1249,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax053.tif/0,0,1249,1666/1249,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/053.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax053b.tif/40,29,1210,939/1210,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/renskrift_HCA-XVIII-79-A_fax053b.tif/40,29,1210,939/1210,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_renskriften_et-eventyr/facs/054.html"
    },
    "description": {
     "da": "Stor overklæbning (215 × 156–160 mm), som har dækket den øverste halvdel af siden; i dag fastgjort med en fals. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen.",

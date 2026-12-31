@@ -1,7 +1,7 @@
-import { loadCatalogue, type CatalogueEntry } from "../model/catalogue";
 import type { Lang } from "../model/manuscript";
 import { h } from "../ui/dom";
 import { nyhavn } from "./nyhavn";
+import { collectionsPage, homeManuscripts, worksPage } from "./overview";
 import { rolighed } from "./rolighed";
 import { RoomViewer } from "./room-viewer";
 import { ROOM_TEXTS } from "./texts";
@@ -15,12 +15,17 @@ function remember(): void {
   const url = new URL(location.href); if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
   history.replaceState(null, "", url); document.documentElement.lang = lang;
 }
-/** The address decides what is shown: #rolighed, #nyhavn, or the entrance. `?ms=` names the manuscript on the desk. */
+/** The address decides what is shown: #rolighed, #nyhavn, the overviews #vaerker and #samlinger (with `/<id>` for one
+ * work or collection), or the entrance. `?ms=` names the manuscript on the desk. */
 function show(): void {
-  const def = ROOMS.find((r) => r.id === location.hash.slice(1)), t = ROOM_TEXTS[lang];
+  const [route, focus] = decodeURIComponent(location.hash.slice(1)).split("/") as [string, string | undefined];
+  const def = ROOMS.find((r) => r.id === route), t = ROOM_TEXTS[lang];
   viewer?.dispose(); viewer = null; app.replaceChildren(); document.documentElement.lang = lang;
-  document.title = def ? `${def.title[lang]} – ${t.title}` : t.title;
-  if (def) {
+  document.title = def ? `${def.title[lang]} – ${t.title}` : route === "vaerker" ? `${t.worksTitle} – ${t.title}` : route === "samlinger" ? `${t.collectionsTitle} – ${t.title}` : t.title;
+  const relang = () => { lang = lang === "da" ? "en" : "da"; remember(); show(); app.querySelector<HTMLElement>('[data-action="language"]')?.focus(); };
+  if (route === "vaerker") { app.append(worksPage(lang, focus, relang)); if (!focus) scrollTo(0, 0); }
+  else if (route === "samlinger") { app.append(collectionsPage(lang, focus, relang)); if (!focus) scrollTo(0, 0); }
+  else if (def) {
     const v = viewer = new RoomViewer(app, def, lang, new URLSearchParams(location.search).get("ms")); v.ready.catch(() => {});
     v.addEventListener("leave", () => { location.hash = ""; });
     v.addEventListener("manuscriptchange", () => { const url = new URL(location.href); url.searchParams.set("ms", v.manuscriptId!); history.replaceState(null, "", url); });
@@ -34,17 +39,8 @@ function home(): HTMLElement {
     h("header", {}, h("h1", {}, t.title), h("button", { type: "button", lang: other, "data-action": "language", onclick: () => { lang = other; remember(); show(); app.querySelector("button")?.focus(); } }, ROOM_TEXTS[other].language)),
     h("p", { class: "lead" }, t.lead),
     h("ul", { class: "home-rooms" }, ...ROOMS.map((r) => h("li", {}, h("a", { href: `#${r.id}` }, h("img", { src: `rooms/${r.id}.jpg`, alt: "" }), h("h2", {}, r.title[lang]), h("p", { class: "quiet" }, r.place[lang]), h("p", { class: "go" }, t.enter))))),
-    manuscripts(),
+    homeManuscripts(lang),
     h("footer", {}, h("p", { class: "quiet" }, t.copyright)));
-}
-/** Every manuscript in the list, each opened on its own. The list is filled in when it has been fetched. */
-function manuscripts(): HTMLElement {
-  const t = ROOM_TEXTS[lang], at = lang, list = h("ul", {}), text = h("p", { class: "quiet" }, t.manuscriptsText);
-  const item = (m: CatalogueEntry) => h("li", {}, h("a", { href: `manuscript.html?${lang === "en" ? "lang=en&" : ""}ms=${m.id}` },
-    h("h3", {}, m.name[lang]), ...(m.summary ? [h("p", {}, m.summary[lang])] : []), h("p", { class: "quiet" }, m.shelfmark), h("p", { class: "go" }, t.manuscriptOpen)));
-  loadCatalogue().then((all) => { if (lang !== at) return; list.replaceChildren(...all.map(item)); if (all.length > 1) text.append(" ", t.manuscriptsChoose); },
-    () => list.replaceChildren(h("li", { role: "alert" }, t.error)));
-  return h("section", { class: "home-ms" }, h("h2", {}, t.manuscripts), text, list);
 }
 addEventListener("hashchange", show);
 show();

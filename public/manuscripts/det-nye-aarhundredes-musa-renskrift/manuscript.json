@@ -468,10 +468,12 @@
     269
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0003.tif/0,106,8812,10396/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0003.tif/0,106,8812,10396/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0004.tif/137,100,9043,10607/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0004.tif/137,100,9043,10607/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -549,10 +551,12 @@
     125.32
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0001.tif/0,1009,8896,3918/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0001.tif/0,1009,8896,3918/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/002.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0002.tif/75,0,8760,3974/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0002.tif/75,0,8760,3974/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/003.html"
    }
   },
   {
@@ -939,10 +943,12 @@
     269
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0005.tif/0,94,8835,10423/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0005.tif/0,94,8835,10423/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0006.tif/131,69,9000,10618/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0006.tif/131,69,9000,10618/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -1345,10 +1351,12 @@
     269
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0009.tif/0,100,8857,10450/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0009.tif/0,100,8857,10450/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0010.tif/137,69,8998,10615/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0010.tif/137,69,8998,10615/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -1422,10 +1430,12 @@
     133.07
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0007.tif/16,1379,8991,3906/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0007.tif/16,1379,8991,3906/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0008.tif/94,0,8823,3834/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644667005763_0008.tif/94,0,8823,3834/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/det-nye-aarhundredes-musa_renskrift_trykmanuskript_poesiens-nye/facs/009.html"
    }
   }
  ]

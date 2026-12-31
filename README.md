@@ -127,7 +127,7 @@ viewer.addEventListener("close", () => { /* back to the room */ });
 
 ## Pages in the edition
 
-Under "Leaves and parts" the viewer links each side of each leaf and pasted section to the same page in the edition at <https://beta.auh.sdu.dk/opm/>; the links open in a new tab. The address is `page` on `front` and `back` in the data file, written by `tools/link_opm.py`, which matches the sides by the image on the image server. "Iisjomfruen" uses photographs kept here, so its sides are matched by the edition's name for the page; the strip is on leaf 13 recto there. Run the script again after `make_kometen.py` or `make_psychen.py`. The lost leaf of the first draft of "Kometen" has no link.
+Under "Leaves and parts" the viewer links each side of each leaf and pasted section to the same page in the edition at <https://beta.auh.sdu.dk/opm/>; the links open in a new tab. The address is `page` on `front` and `back` in the data file, written by `tools/link_opm.py`, which matches the sides by the image on the image server. "Iisjomfruen" uses photographs kept here, so its sides are matched by the edition's name for the page; the strip is on leaf 13 recto there. The script finds the editions itself from the list of works, and a photograph the edition shows cut out (`_cut`) counts as the same image. Run it again after `make_kometen.py`, `make_psychen.py` or `make_pasted.py`. Without a link (31 December 2026): the lost leaf of the first draft of "Kometen"; "Hjertesorg", "Lille Claus og store Claus" and "Veirmøllen", which are not in the edition; and the slips on 2 verso in "Et godt Humeur" and in the printer's copy of "Hyrdinden og Skorsteensfeieren", whose photographs the edition leaves out. `tests/manuscripts.test.ts` lists them.
 
 ## Sources
 

@@ -468,10 +468,12 @@
     270
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0001.tif/75,106,8531,10814/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0001.tif/75,106,8531,10814/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/hyrdinden-og-skorsteensfeieren_renskriften_skorsteensfeieren-og-hyrdinden/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0002.tif/94,94,8612,10794/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0002.tif/94,94,8612,10794/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/hyrdinden-og-skorsteensfeieren_renskriften_skorsteensfeieren-og-hyrdinden/facs/002.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +876,12 @@
     270
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0003.tif/0,112,8585,10800/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0003.tif/0,112,8585,10800/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/hyrdinden-og-skorsteensfeieren_renskriften_skorsteensfeieren-og-hyrdinden/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0006.tif/81,125,8527,10802/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0006.tif/81,125,8527,10802/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/hyrdinden-og-skorsteensfeieren_renskriften_skorsteensfeieren-og-hyrdinden/facs/004.html"
    },
    "status": {
     "outline": "derived",

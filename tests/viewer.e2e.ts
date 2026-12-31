@@ -188,7 +188,7 @@ test("missing data gives a message, not an empty page", async ({ page }) => {
 });
 
 test("links each side to its page in the edition, in a new tab", async ({ page }) => {
-  await open(page);
+  await open(page, "?ms=iisjomfruen");
   const links = page.locator(".mv-edition a");
   await expect(links).toHaveCount(8);
   await expect(links.first()).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html");

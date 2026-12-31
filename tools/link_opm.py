@@ -2,27 +2,23 @@
 
     python tools/link_opm.py
 
-Reads the facsimile pages of the editions below, page by page, and writes `page` next to `image`
+Reads the facsimile pages of every edition on the site, page by page, and writes `page` next to `image`
 in every `front` and `back` of the manuscript files. A side is matched by the image on the image
 server that both use. The pieces of "Iisjomfruen" use photographs kept in this repository, so they
 are matched by the edition's own name for the page instead (checked against the pictures).
 A side that cannot be matched gets no link, and the script says which.
 
-Run it again after make_kometen.py or make_psychen.py, which write the files without links.
+Run it again after make_kometen.py, make_psychen.py or make_pasted.py, which write the files without links.
 Only `page` lines are touched; the rest of each file stays as it is.
 """
 import json, re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 OPM = "https://beta.auh.sdu.dk/opm/"
-EDITIONS = [                        # facsimile editions, in the order they are searched
-    "kometen/kometen_anden-kladde_fragment",
-    "kometen/kometen_fragment-af-foerste-kladde",
-    "kometen/kometen_renskrift_vor-gamle-skolemester",
-    "kometen/kometen_renskriften",
-    "iisjomfruen/iisjomfruen_kladden",
-    "psychen/psychen_kladden_stjernen-fortalte-det-psycken",
-]
+# The facsimile editions are found from the list of works: index.html -> <work>/dossier/001.html
+# -> <work>/<source>/facs/001.html. Where two editions show the same image, the first one in
+# the work's dossier wins.
 # Iisjomfruen: number of the photograph in this repository -> the edition's name for the page.
 # The strip is on leaf 13 recto today (14 by Andersen's numbering, see README, "The strip").
 BY_LABEL = {
@@ -41,7 +37,7 @@ def pages(edition):
     n = 1
     while True:
         url = f"{OPM}{edition}/facs/{n:03d}.html"
-        html = urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+        html = get(url)
         for image, label in PB.findall(html):
             yield url, image, " ".join(label.split())
         if f'href="{n + 1:03d}.html"' not in html:
@@ -49,12 +45,32 @@ def pages(edition):
         n += 1
 
 
+def same(image):
+    """The edition sometimes shows a cut-out of a photograph, named <image>_cut.tif."""
+    return re.sub(r"_cut\.tif$", ".tif", image)
+
+
+def get(url):
+    return urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+
+
+def editions():
+    """<work>/<source> for every facsimile edition, in the order of the works and their dossiers."""
+    works = dict.fromkeys(re.findall(r'href="([^"/]+)/dossier/001\.html"', get(OPM + "index.html")))
+    with ThreadPoolExecutor(8) as pool:
+        dossiers = pool.map(lambda w: (w, get(f"{OPM}{w}/dossier/001.html")), works)
+        return [f"{w}/{src}" for w, html in dossiers
+                for src in dict.fromkeys(re.findall(r'href="\.\./([^"/]+)/facs/001\.html"', html))]
+
+
 def main():
     by_image, by_label = {}, {}
-    for edition in EDITIONS:
-        for url, image, label in pages(edition):
-            by_image.setdefault(image, url)
-            by_label.setdefault((edition, label), url)
+    found_editions = editions()
+    with ThreadPoolExecutor(8) as pool:
+        for edition, found in zip(found_editions, pool.map(lambda e: list(pages(e)), found_editions)):
+            for url, image, label in found:
+                by_image.setdefault(same(image), url)
+                by_label.setdefault((edition, label), url)
 
     missing = []
     for path in sorted(OUT.glob("*/manuscript.json")):
@@ -71,7 +87,7 @@ def main():
                     url = by_label.get((edition, labels.get(s.get("photo"))))
                 else:
                     hit = re.search(r"/iiif/2/([^/]+\.tif)/", s["image"])
-                    url = hit and by_image.get(hit.group(1))
+                    url = hit and by_image.get(same(hit.group(1)))
                 if url:
                     found[(s["image"], s.get("photo"))] = url
                 else:

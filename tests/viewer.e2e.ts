@@ -217,3 +217,14 @@ test("can be embedded, closed and opened again", async ({ page }) => {
   });
   expect(log).toEqual(["true", "close", "true", "true", "0"]);
 });
+
+test("every manuscript refers to its description", async ({ page }) => {
+  const { readdirSync } = await import("node:fs");
+  for (const id of readdirSync("public/manuscripts")) {
+    await page.route("https://img.andersen.sdu.dk/**", (r) => r.fulfill({ path: "public/manuscripts/iisjomfruen/leaf1-front.jpg", headers: { "access-control-allow-origin": "*" } }));
+    await open(page, `?ms=${id}`);
+    await expect(page.locator(".mv-msdesc a")).toHaveAttribute("href", "https://hca.sdu.dk/");
+  }
+  await act(page, "language").click();
+  await expect(page.locator(".mv-msdesc")).toHaveText("Manuscript description: hca.sdu.dk (the address is currently inactive)");
+});

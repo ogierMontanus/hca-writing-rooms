@@ -1,6 +1,8 @@
 {
   "language": "Dansk",
   "panelTitle": "Om manuskriptet",
+  "msDesc": "Manuskriptbeskrivelse:",
+  "msDescInactive": "adressen er p.t. ikke aktiv",
   "showStage": "Vis",
   "pieces": "Bladets dele",
   "leaves": "Blade og dele",

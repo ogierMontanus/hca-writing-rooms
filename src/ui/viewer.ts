@@ -6,6 +6,8 @@ import { h } from "./dom";
 import "./viewer.css";
 
 const TEXTS: Record<Lang, typeof da> = { da, en };
+/** Where the manuscript descriptions are published. The address is not active yet; drop `msDescInactive` when it is. */
+const MS_DESCRIPTIONS = "https://hca.sdu.dk/";
 
 export interface ViewerOptions {
   manuscriptUrl: string;
@@ -162,7 +164,8 @@ export class ManuscriptViewer extends EventTarget {
     const a = m.about, all = (texts: Text[]) => texts.map((x) => h("p", {}, this.say(x)));
     this.panel.setAttribute("aria-label", t.panelTitle);
     this.panel.replaceChildren(
-      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark), ...all(a?.paragraphs ?? []),
+      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark),
+      h("p", { class: "mv-msdesc" }, `${t.msDesc} `, h("a", { href: MS_DESCRIPTIONS, target: "_blank", rel: "noopener" }, "hca.sdu.dk"), ` (${t.msDescInactive})`), ...all(a?.paragraphs ?? []),
       ...(a?.stages.length ? [h("h2", {}, t.stages), h("ol", { class: "mv-stages" }, ...a.stages.map((s, i) => {
         const li = h("li", {}, h("h3", {}, this.say(s.title)), h("p", { class: "mv-place" }, this.say(s.place)), h("p", {}, this.say(s.text)));
         const entries = m.pieces.flatMap((p) => p.highlights ?? []).find((x) => x.id === s.show?.highlight)?.entries;

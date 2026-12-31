@@ -111,6 +111,10 @@ https://img.andersen.sdu.dk/iiif/2/{identifier}/{region}/{size}/{rotation}/{qual
 
 Size and scan data of one image: `.../{identifier}/info.json`. The resolution stated there (400 dpi) does not agree with the measured size of the leaves; do not use it as a scale.
 
+## Manuscript descriptions
+
+The viewer refers every manuscript to its description at <https://hca.sdu.dk/>. The address is currently inactive, and the viewer says so (`msDescInactive` in `src/i18n`).
+
 ## Embed
 
 ```ts

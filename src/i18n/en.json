@@ -1,6 +1,8 @@
 {
   "language": "English",
   "panelTitle": "About the manuscript",
+  "msDesc": "Manuscript description:",
+  "msDescInactive": "the address is currently inactive",
   "showStage": "Show",
   "pieces": "Parts of the leaf",
   "leaves": "Leaves and parts",

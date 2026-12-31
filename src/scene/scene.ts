@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Box, Manuscript, Piece } from "../model/manuscript";
 import { ManuscriptState } from "../model/state";
+import { Folder } from "./fold";
 import { turnAngles } from "./geometry";
 import { Sheet, type Pose } from "./sheet";
 
@@ -25,6 +26,7 @@ export class ManuscriptScene {
   private camera = new THREE.PerspectiveCamera(32, 1, 50, 6000);
   private controls: OrbitControls;
   private sheets = new Map<string, Sheet>();
+  readonly folder: Folder | null = null;
   private hinge: number;
   private length: number;
   private height: number;
@@ -76,10 +78,19 @@ export class ManuscriptScene {
       t.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
       return t;
     };
+    const ys = points.map((q) => q[1]);
+    if (m.folding) this.folder = new Folder(m.folding, [Math.min(...xs), Math.min(...ys), Math.max(...xs), this.height],
+      -m.thickness.value / 2, (this.state.leaves.length - 1) * GAP + m.thickness.value / 2);
+    const creases = (p: Piece) => {
+      const px = p.outline.map((q) => q[0]), py = p.outline.map((q) => q[1]);
+      const frac = (axis: "x" | "y", v: number[]) => (m.folding?.steps ?? []).flatMap((s) =>
+        s.turn || s.axis !== axis ? [] : [(s.at - Math.min(...v)) / (Math.max(...v) - Math.min(...v))]);
+      return { across: frac("x", px), down: frac("y", py) };
+    };
     const blank = () => ({ front: new THREE.Texture(), back: new THREE.Texture() });
     const add = (key: string, p: Piece) => {
       const images = p.lost ? blank() : { front: texture(p.front.image), back: texture(p.back.image) };
-      const sheet = new Sheet(p, p.attach?.side !== "verso", this.hinge, this.length, m.thickness.value, images, PLAIN[p.kind]);
+      const sheet = new Sheet(p, p.attach?.side !== "verso", this.hinge, this.length, m.thickness.value, images, PLAIN[p.kind], creases(p));
       for (const h of p.highlights ?? []) sheet.addHighlight(h.id, h.side, texture(h.image));
       this.sheets.set(key, sheet);
       this.scene.add(sheet.group);
@@ -113,11 +124,12 @@ export class ManuscriptScene {
   }
 
   resetView(): void {
-    const c = new THREE.Vector3(this.hinge, -this.height / 2, 0);
-    const spanX = 2 * this.length + 30, spanY = this.height + 40, tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const d = Math.max(spanY / (2 * tan), spanX / (2 * tan * this.camera.aspect)) * 1.06;
-    this.controls.target.copy(c);
-    this.camera.position.set(c.x, c.y - d * 0.36, d * 0.94);
+    this.aim = null;
+    if (this.folder && this.state.foldGoal > 0) this.aimAtFold();
+    const { target, position } = this.aim ?? this.home();
+    this.aim = null;
+    this.controls.target.copy(target);
+    this.camera.position.copy(position);
     this.controls.update();
     this.invalidate();
   }
@@ -133,6 +145,27 @@ export class ManuscriptScene {
   }
 
   turn(direction: 1 | -1): boolean { const ok = this.state.turn(direction); if (ok) this.changed(); return ok; }
+  /** Unfolds (-1) or folds (1) the letter to its next resting point, or to a given one. */
+  fold(direction: 1 | -1): boolean { const ok = this.state.foldStep(direction); if (ok) { this.aimAtFold(); this.changed(); } return ok; }
+  foldTo(at: number): boolean { const ok = this.state.foldTo(at); if (ok) { this.aimAtFold(); this.changed(); } return ok; }
+
+  /** Camera position and target the view glides to, e.g. the folded letter. */
+  private aim: { target: THREE.Vector3; position: THREE.Vector3 } | null = null;
+  private view(c: THREE.Vector3, spanX: number, spanY: number) {
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const d = Math.max(spanY / (2 * tan), spanX / (2 * tan * this.camera.aspect)) * 1.06;
+    return { target: c, position: new THREE.Vector3(c.x, c.y - d * 0.36, d * 0.94) };
+  }
+  private home() { return this.view(new THREE.Vector3(this.hinge, -this.height / 2, 0), 2 * this.length + 30, this.height + 40); }
+  /** While folded the camera looks at the packet, a little to the right of it so that the caption has room. */
+  private aimAtFold(): void {
+    const f = this.folder, goal = this.state.foldGoal;
+    if (!f) return;
+    if (goal === 0) { this.aim = this.home(); return; }
+    const [x0, y0, x1, y1] = f.boxes[goal]!, w = x1 - x0, hgt = y1 - y0;
+    const span = Math.max(w * 2.4, 200);
+    this.aim = this.view(new THREE.Vector3(x0 + w / 2 - span * 0.18, -(y0 + y1) / 2, 0), span, hgt + 70);
+  }
   lift(id: string, up?: boolean): boolean { const ok = this.state.lift(id, up); if (ok) this.changed(); return ok; }
   show(id: string, lifted: boolean): boolean { const ok = this.state.show(id, lifted); if (ok) this.changed(); return ok; }
 
@@ -167,8 +200,10 @@ export class ManuscriptScene {
   }
 
   private place(): void {
+    const done = this.state.fold, folder = this.folder;
+    const warp = folder && done > 0 ? { warp: (v: Parameters<Folder["apply"]>[0]) => folder.apply(v, done), warpKey: `${done}` } : {};
     for (const s of this.sheets.values()) {
-      const pose = this.pose(s.piece);
+      const pose = { ...this.pose(s.piece), ...warp };
       s.update(pose, (pose.angles[0] + pose.angles[1]) / 2 < Math.PI / 2);
       s.outline.visible = this.facing(s.piece) && (this.marked || this.pointed.has(s.piece.id));
     }
@@ -179,6 +214,13 @@ export class ManuscriptScene {
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     const moving = this.state.tick(this.reduced.matches ? 1 : dt / DURATION);
+    if (this.aim) {
+      const k = this.reduced.matches ? 1 : Math.min(1, dt * 3);
+      this.controls.target.lerp(this.aim.target, k); this.camera.position.lerp(this.aim.position, k);
+      this.controls.update();
+      if (this.camera.position.distanceTo(this.aim.position) < 0.5) this.aim = null;
+      this.dirty = true;
+    }
     if (moving) this.on.change();
     if (!moving && !this.dirty) return;
     this.dirty = false;

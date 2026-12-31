@@ -33,6 +33,14 @@
       "ehdm": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/dossier/001.html"
     },
     {
+      "id": "den-sidste-perle",
+      "title": {
+        "da": "Den sidste Perle",
+        "en": "The Last Pearl"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/den-sidste-perle/dossier/001.html"
+    },
+    {
       "id": "den-store-soeslange",
       "title": {
         "da": "Den store Søslange",

@@ -36,6 +36,22 @@ export interface Piece {
   missing?: Point[];
 }
 
+/**
+ * One fold of a letter, on the closed manuscript seen from the front (the recto of the first leaf). The crease is the
+ * line x = at or y = at in mm on the leaf (x from the spine, y down); the part beyond it (`after`) or before it turns
+ * over the front or under the back. `turn` turns the packet half round on the table instead.
+ */
+export type FoldStep = { turn?: undefined; axis: "x" | "y"; at: number; moves: "after" | "before"; towards: "front" | "back" }
+  | { turn: "round" | "over" };
+/** A resting point while the reader unfolds the letter: `at` is the number of steps still folded. */
+export interface FoldView { at: number; title: Text; text: Text }
+/**
+ * How the manuscript was folded when it was sent, in order. The viewer opens it folded up (all steps done); each click
+ * unfolds it to the next view, and at 0 it lies open. `turn: "round"` turns the packet half round on the table,
+ * `"over"` turns it over.
+ */
+export interface Folding { steps: FoldStep[]; views: FoldView[]; text: Text; status: Certainty }
+
 /** What the model shows when the reader chooses a stage. */
 export interface View { piece: string; lifted: boolean; marked?: boolean; highlight?: string }
 export interface Stage { title: Text; place: Text; text: Text; show?: View }
@@ -61,6 +77,7 @@ export interface Manuscript {
   units: "mm";
   thickness: { value: number; status: Certainty };
   about?: About;
+  folding?: Folding;
   pieces: Piece[];
 }
 
@@ -115,6 +132,18 @@ export function parseManuscript(raw: unknown): Manuscript {
     need(p?.today === undefined || (isText(p.today?.place) && isText(p.today?.text) && typeof p.today?.image === "string"), `${at}: today needs place, text and image`);
     for (const h of p?.highlights ?? [])
       need(typeof h?.image === "string" && Array.isArray(h?.entries) && isText(h?.label), `${at}: highlight ${h?.id} needs label, image and entries`);
+  }
+  const folding = m?.folding;
+  if (folding !== undefined) {
+    need(Array.isArray(folding?.steps) && folding.steps.length > 0, "folding: steps must be a list");
+    need(isText(folding?.text) && CERTAINTY.includes(folding?.status), "folding needs text in da and en and a status");
+    need(pieces.every((p) => p?.kind === "leaf"), "folding: only for manuscripts without pasted pieces");
+    for (const [i, s] of (folding?.steps ?? []).entries())
+      need(s?.turn === "round" || s?.turn === "over" || (["x", "y"].includes(s?.axis) && Number.isFinite(s?.at) && ["after", "before"].includes(s?.moves) && ["front", "back"].includes(s?.towards)),
+        `folding: step ${i + 1} needs axis x or y, at, moves after or before, and towards front or back (or turn: round or over)`);
+    const n = folding?.steps?.length ?? 0, views: any[] = Array.isArray(folding?.views) ? folding.views : [];
+    need(views.some((v) => v?.at === n) && views.some((v) => v?.at === 0), "folding: views must include at 0 (open) and at the number of steps (folded)");
+    for (const v of views) need(Number.isInteger(v?.at) && v.at >= 0 && v.at <= n && isText(v?.title) && isText(v?.text), `folding: view at ${v?.at} needs at, title and text`);
   }
   const about = m?.about;
   if (about !== undefined) {

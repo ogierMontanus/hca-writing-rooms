@@ -419,6 +419,14 @@ def build(entry, args):
             if p["n"] == fix["n"] and p["facs"] == fix["was"]:
                 p["facs"] = fix["is"]
                 notes.append(f"facs of “{fix['n']}” read as {fix['is']} instead of {fix['was']}: {fix['why']}")
+    fmap = entry.get("facsMap", {})
+    if fmap:                                                     # the same photographs, under other names on the image server
+        hit = 0
+        for p in pbs:
+            new = fmap.get(f"{p['n']}|{p['facs']}") or fmap.get(p["n"])
+            if new:
+                p["facs"], p["select"], hit = new, None, hit + 1
+        notes.append(f"{hit} @facs replaced after facsMap in the config: {entry.get('facsMapWhy', '')}")
     skip = set(entry.get("skip", []))
     pages, slips = {}, []                                        # side -> pb ; slip pbs with their back
     for p in pbs:
@@ -566,8 +574,21 @@ def locate(s, sides, notes, entry, args):
         else:
             raise ValueError(f"{F.facs} matches no page photograph (photographed on its own, or nearly all of the page covered)")
     M, inliers, tried = fit
+    against = pick(entry.get("against", {}), s["pb"])
+    if against:                                                  # several slips lifted one at a time: compare with the next photograph
+        A = Photo(against)
+        fa, al = register(F, A), register(A, L)
+        if not fa or not al:
+            raise ValueError(f"{F.facs} or {A.facs} does not match")
+        M = np.vstack([al[0], [0, 0, 1]]) @ np.vstack([fa[0], [0, 0, 1]])
+        M = np.float32(M[:2])
+        inliers, tried = min(fa[1], al[1]), min(fa[2], al[2])
+        notes.append(f"slip “{n}”: compared with {A.facs}, the photograph after it was lifted")
     count = entry.get("count", {}).get(n) or (2 if re.search(r"\bto\b|tosedler|2 lapper|to lapper", n) else 1)
     d, moved = difference(F, L, M, page.pxmm)
+    if against:
+        dA, _ = difference(F, A, fa[0], page.pxmm)
+        d = cv2.warpAffine(dA.astype(np.float32), al[0], L.grey.shape[::-1], flags=cv2.INTER_LINEAR)
     over = cv2.warpAffine(sheets(F)[0].astype(np.uint8), M, L.grey.shape[::-1], flags=cv2.INTER_NEAREST) > 0
     found = regions(d, page.pxmm, None, page.mask, over)
     if n in entry.get("split", []):                              # slips edge to edge, named in the config
@@ -636,7 +657,7 @@ def locate(s, sides, notes, entry, args):
         box = [round(v, 2) for v in (x0, y0, x1, y1)]
         pts = [[round(float(page.width - p.real if mirrored else p.real), 2), round(float(p.imag), 2)] for p in in_mm]
         on_photo, on_box = (L, bounds(ring)) if swapped else (F, bounds(transform(Minv, ring)))
-        rec = {"cornered": s.get("cornered", False), "side": s["side"], "n": n, "outline": pts, "box": box, "front": on_photo.address(on_box),
+        rec = {"cornered": s.get("cornered", False) or bool(place), "side": s["side"], "n": n, "outline": pts, "box": box, "front": on_photo.address(on_box),
                "size": [round(x1 - x0, 1), round(y1 - y0, 1)], "swapped": swapped, "matches": f"{inliers}/{tried}",
                "over": entry.get("over", {}).get(n, False)}
         if swapped:                                              # the slip pb shows the page beneath: use it as the leaf's picture

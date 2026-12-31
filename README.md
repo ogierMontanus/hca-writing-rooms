@@ -93,7 +93,7 @@ The sizes of the first draft are estimated from the photographs (the envelope as
 
 ## Manuscripts with pasted slips
 
-Eighteen more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tandpine-renskrift`, …), made by `tools/make_pasted.py` from the TEI in `manus-data` and the photographs on the image server; A4 print PDFs by `tools/make_print.py`. Not yet reviewed by an editor. Method, settings, guesses and what was left out: [docs/pasted-slips.md](docs/pasted-slips.md).
+Twenty more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tandpine-renskrift`, …), made by `tools/make_pasted.py` from the TEI in `manus-data` and the photographs on the image server; A4 print PDFs by `tools/make_print.py`. Not yet reviewed by an editor. Method, settings, guesses and what was left out: [docs/pasted-slips.md](docs/pasted-slips.md).
 
 ## Image server
 

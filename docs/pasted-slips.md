@@ -52,6 +52,9 @@ at in them.
 | `drop` | Left out, with the reason |
 | `blankVerso`, `blankBack` | Not photographed but empty after the description: shown as blank paper |
 | `facs` | A `facs` that is not on the image server, replaced by the whole photograph |
+| `facsMap` | The TEI's photographs replaced by the same photographs under other names on the image server (Iisjomfruen, kladde) |
+| `against` | Several slips lifted one at a time: the slip is found by comparing with the photograph taken after it was lifted |
+| `skip` | Page breaks left out (duplicates in the TEI) |
 
 ## Results
 
@@ -66,10 +69,12 @@ at in them.
 | `det-nye-aarhundredes-musa-renskrift` | KB, Collin 36, 4°, III:81 | 3 | 2 | |
 | `et-godt-humeur-kladde` | KB, Collin 36, 4°, I:26 | 2 | 2 | corner |
 | `hjertesorg-renskrift` | KB, Abrahams 3, nr. 3 (number not checked) | 1 | 1 | on |
+| `iisjomfruen-kladde` | KB, Collin 36, 4°, III:82 | 19 | 26 | facsMap, against, place, clip, corner, skip |
 | `hvad-gamle-johanne-fortalte-renskrift` | KB, Collin 36, 4°, IV:124 | 10 | 2 | corner |
 | `hyrdinden-og-skorsteensfeieren-trykmanuskript` | KB, Abrahams 3, nr. 1 | 2 | 1 | loose |
 | `iisjomfruen-renskrift` | H.C. Andersens Hus, HCA XVIII 79 A | 24 | 2 | loose |
 | `lille-claus-og-store-claus-kladde` | KB, Collin 36, 4°, I:2 | 4 | 1 | |
+| `paradisets-have-kladde` | H.C. Andersens Hus, HCA XVIII 59 A | 8 | 2 | loose, select, drop, facs |
 | `pigen-som-traadte-paa-broedet-kladde` | KB, Collin 36, 4°, II:47 | 3 | 2 | corner |
 | `skarnbassen-trykmanuskript` | KB, Collin 36, 4°, III:71 | 5 | 1 | |
 | `tante-tandpine-renskrift` | KB, Collin 36, 4°, IV:128 | 6 | 4 | place, clip, blankVerso |
@@ -88,6 +93,21 @@ at in them.
   The slip on 3 recto reaches 40 mm above the leaf according to the description; the photographs do not show
   that part, so the model has only the part on the leaf (92 mm of 126 mm).
 - **Det nye Aarhundredes Musa, renskrift:** leaf 4 has no photograph of its verso and is left out.
+- **Iisjomfruen, kladde (whole manuscript):** the TEI points to photographs (`Collin_ms-2_036_lll_082_*`)
+  that are on the image server only 105–1250 px wide. The same photographs in full size are
+  `99123644666905763_0001`–`0098`. 61 were matched by image features; the rest, above all leaves 1–4,
+  by the order of the series (slip in place, its back, the page beneath) and by eye. The three slips on
+  2 recto were lifted one at a time and are found by comparing each photograph with the next. Many
+  slips were set or cut to the sizes and places in the manuscript description (`place`, `clip`, status
+  `derived`); the slips on 2 recto, 3 recto, 5 verso and 8 recto are placed from the description, not
+  measured. Inserted extensions (*indklæbninger*) are not modelled as pieces of their own: where the TEI
+  has no plain page break for a side, the photograph of the side with its extension is the leaf's picture.
+  Erik Dal's notes, "[10] recto" and duplicated page breaks are left out.
+- **Paradisets Have:** the cut-outs in the TEI are on the image server, as are the uncut originals with
+  a scale bar. Both slips were photographed on their own and are laid after the description (upper half
+  of 1r and 3r, 206 × 126 and 208 × 123 mm). Leaf 2 is left out: its photographs (`76A4265_cut`,
+  `76A4266_cut`) are not on the image server under any name tried. The TEI gives 6 recto and 7 recto the
+  same photograph; 7 recto is here the other half of that spread (`76A4275_cut_02`), a guess.
 - **Iisjomfruen, renskrift:** leaf 22 recto has no photograph and is left out; the slip on 25 recto was
   photographed on its own and laid at the top of the leaf, scaled to the documented width of 215 mm.
 - **Tante Tandpine:** heights cut to the description (4 recto 36 and 18 mm, 4 verso 72 mm). The slip on
@@ -104,13 +124,11 @@ at in them.
 | Manuscript | Why |
 |---|---|
 | Psychen, renskrift (Knuthenborg) | Manuscripts from Knuthenborg and American collections get no 3D model (decision of 31 December 2026) |
-| Iisjomfruen, kladde (KB, Collin 36, 4°, III:82) | Most photographs in the TEI are 105–1250 px wide; the slips cannot be found reliably |
-| Paradisets Have, kladde (H.C. Andersens Hus, HCA XVIII 59 A) | No slip could be placed: the photographs of 2r/2v are not on the image server, and the photographs of the slips do not match the pages |
 | Keiserens nye Klæder | No pasted slips, only a loose enclosed one |
 | Det nye Aarhundredes Musa, kladde B (III:79) | Holds only the back of a slip from III:80 |
 
 The leaf 1 model of the Iisjomfruen draft (`iisjomfruen`), Psychen kladde and Kometen were made earlier and
-are not touched.
+are not touched; `iisjomfruen-kladde` is the whole draft.
 
 ## Print PDFs
 

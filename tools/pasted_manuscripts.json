@@ -309,6 +309,290 @@
       }
     },
     {
+      "id": "iisjomfruen-kladde",
+      "tei": "data/works/iisjomfruen/koncept_Collin_36-4o-III-82.xml",
+      "title": {
+        "da": "”Iisjomfruen”",
+        "en": "“Iisjomfruen” (The Ice Maiden)"
+      },
+      "name": {
+        "da": "Kladden til ”Iisjomfruen”, hele manuskriptet",
+        "en": "The draft of “Iisjomfruen”, the whole manuscript"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Iisjomfruen”",
+        "en": "H.C. Andersen: “Iisjomfruen” (The Ice Maiden)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:82",
+      "size": [
+        215,
+        269
+      ],
+      "leaves": {
+        "5": [
+          213,
+          269
+        ],
+        "6": [
+          228,
+          282
+        ],
+        "7": [
+          216,
+          263
+        ],
+        "9": [
+          230,
+          284
+        ],
+        "8": [
+          214,
+          268
+        ],
+        "10": [
+          215,
+          268
+        ],
+        "11": [
+          229,
+          283
+        ],
+        "12": [
+          230,
+          283
+        ],
+        "13": [
+          221,
+          281
+        ],
+        "14": [
+          222,
+          282
+        ],
+        "15": [
+          230,
+          285
+        ],
+        "16": [
+          228,
+          285
+        ],
+        "17": [
+          228,
+          285
+        ],
+        "18": [
+          227,
+          284
+        ],
+        "19": [
+          217,
+          278
+        ]
+      },
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "facsMap": {
+        "5 recto, 1. overklæbning|Collin_ms-2_036_lll_082_077B_cut.tif": "99123644666905763_0023.tif",
+        "5 recto, overklæbning, bagside|Collin_ms-2_036_lll_082_072B_1a.tif": "99123644666905763_0024.tif",
+        "5 recto, indklæbning|Collin_ms-2_036_lll_082_081B.tif": "99123644666905763_0027.tif",
+        "5 recto, indklæbning, fortsat|Collin_ms-2_036_lll_082_081B.tif": "99123644666905763_0027.tif",
+        "5 recto, indklæbning, bagside|Collin_ms-2_036_lll_082_081B.tif": "99123644666905763_0027.tif",
+        "7 recto|Collin_ms-2_036_lll_082_091B_cut.tif": "99123644666905763_0037.tif",
+        "6 recto, indklæbning|Collin_ms-2_036_lll_082_087B.tif": "99123644666905763_0033.tif",
+        "6 recto, indklæbning, fortsat|Collin_ms-2_036_lll_082_087B.tif": "99123644666905763_0033.tif",
+        "6 verso, indklæbning|Collin_ms-2_036_lll_082_080B.tif": "99123644666905763_0034.tif",
+        "6 recto, indklæbning; overklæbning|Collin_ms-2_036_lll_082_083B_cut.tif": "99123644666905763_0031.tif",
+        "6 verso, indklæbning, fortsat|Collin_ms-2_036_lll_082_080B.tif": "99123644666905763_0034.tif",
+        "6 verso, overklæbning|Collin_ms-2_036_lll_082_082B.tif": "99123644666905763_0036.tif",
+        "5 recto, indklæbning, 1. overklæbning, bagside|Collin_ms-2_036_lll_082_072B_1b.tif": "99123644666905763_0024.tif",
+        "6 verso, overklæbning, bagside|Collin_ms-2_036_lll_082_089B.tif": "99123644666905763_0035.tif",
+        "7 recto, fortsat|Collin_ms-2_036_lll_082_091B_cut.tif": "99123644666905763_0037.tif",
+        "7 verso|Collin_ms-2_036_lll_082_084B_cut.tif": "99123644666905763_0040.tif",
+        "7 verso, overklæbning|Collin_ms-2_036_lll_082_086B_cut.tif": "99123644666905763_0038.tif",
+        "8 recto|Collin_ms-2_036_lll_082_099B.tif": "99123644666905763_0043.tif",
+        "8 recto, overklæbning|Collin_ms-2_036_lll_082_097B_cut.tif": "99123644666905763_0041.tif",
+        "8 recto, overklæbning, bagside|Collin_ms-2_036_lll_082_088B_cut.tif": "99123644666905763_0042.tif",
+        "8 verso|Collin_ms-2_036_lll_082_094B.tif": "99123644666905763_0046.tif",
+        "8 verso, overklæbning|Collin_ms-2_036_lll_082_090B_cut.tif": "99123644666905763_0044.tif",
+        "9 recto, tilføjelse|Collin_ms-2_036_lll_082_101B.tif": "99123644666905763_0047.tif",
+        "9 verso, tilføjelse|Collin_ms-2_036_lll_082_096B.tif": "99123644666905763_0048.tif",
+        "[10] recto|Collin_ms-2_036_lll_082_111B.tif": "99123644666905763_0055.tif",
+        "10 verso|Collin_ms-2_036_lll_082_100B.tif": "99123644666905763_0054.tif",
+        "10 recto, indklæbning|Collin_ms-2_036_lll_082_107B.tif": "99123644666905763_0051.tif",
+        "10 recto, overklæbning af indklæbningen|Collin_ms-2_036_lll_082_103B_cut.tif": "99123644666905763_0049.tif",
+        "10 recto, overklæbning af indklæbningen, bagside|Collin_ms-2_036_lll_082_026B_cut.tif": "99123644666905763_0050.tif",
+        "seddel, Erik Dal, forside|Collin_ms-2_036_lll_082_098B_cut.tif": "99123644666905763_0057.tif",
+        "10 verso, overklæbning|Collin_ms-2_036_lll_082_029B_cut.tif": "99123644666905763_0053.tif",
+        "11 recto, 1. overklæbning|Collin_ms-2_036_lll_082_113B_cut.tif": "99123644666905763_0058.tif",
+        "11 recto, 2. overklæbning|Collin_ms-2_036_lll_082_115B_cut.tif": "99123644666905763_0060.tif",
+        "11 recto, 2. overklæbning, fortsat|Collin_ms-2_036_lll_082_115B_cut.tif": "99123644666905763_0060.tif",
+        "12 recto|Collin_ms-2_036_lll_082_121B.tif": "99123644666905763_0064.tif",
+        "12 verso|Collin_ms-2_036_lll_082_108B.tif": "99123644666905763_0067.tif",
+        "12 verso, overklæbning|Collin_ms-2_036_lll_082_112B_cut.tif": "99123644666905763_0065.tif",
+        "13 recto|Collin_ms-2_036_lll_082_131B.tif": "99123644666905763_0072.tif",
+        "13 recto, overklæbning|Collin_ms-2_036_lll_082_127B_cut.tif": "99123644666905763_0070.tif",
+        "13 recto, overklæbning, bagside|Collin_ms-2_036_lll_082_116B_cut.tif": "99123644666905763_0071.tif",
+        "13 recto, indklæbning|Collin_ms-2_036_lll_082_123B_cut.tif": "99123644666905763_0068.tif",
+        "indlagt notits af Erik Dal og Helge Topsøe-Jensen, forside|Collin_ms-2_036_lll_082_122B_cut.tif": "99123644666905763_0073.tif",
+        "13 verso|Collin_ms-2_036_lll_082_118B.tif": "99123644666905763_0076.tif",
+        "13 verso, overklæbning|Collin_ms-2_036_lll_082_120B.tif": "99123644666905763_0074.tif",
+        "14 verso|Collin_ms-2_036_lll_082_124B.tif": "99123644666905763_0078.tif",
+        "15 recto|Collin_ms-2_036_lll_082_141B.tif": "99123644666905763_0081.tif",
+        "15 recto, overklæbning|Collin_ms-2_036_lll_082_137B_cut.tif": "99123644666905763_0079.tif",
+        "16 recto|Collin_ms-2_036_lll_082_143B.tif": "99123644666905763_0083.tif",
+        "17 recto|Collin_ms-2_036_lll_082_145B.tif": "99123644666905763_0087.tif",
+        "17 verso|Collin_ms-2_036_lll_082_134B_cut_2.tif": "99123644666905763_0089.tif",
+        "17 verso, indklæbning|Collin_ms-2_036_lll_082_134B_cut_1.tif": "99123644666905763_0090.tif",
+        "18 recto|Collin_ms-2_036_lll_082_151B.tif": "99123644666905763_0093.tif",
+        "18 recto, overklæbning|Collin_ms-2_036_lll_082_147B_cut.tif": "99123644666905763_0091.tif",
+        "18 recto, overklæbning, bagside|Collin_ms-2_036_lll_082_136B_cut.tif": "99123644666905763_0092.tif",
+        "19 recto|Collin_ms-2_036_lll_082_153B.tif": "99123644666905763_0097.tif",
+        "1 recto": "99123644666905763_0003.tif",
+        "1 recto, overklæbning": "99123644666905763_0001.tif",
+        "1 recto, overklæbning, bagside": "99123644666905763_0002.tif",
+        "1 verso": "99123644666905763_0006.tif",
+        "1 verso, overklæbning": "99123644666905763_0004.tif",
+        "1 verso, overklæbning, bagside": "99123644666905763_0005.tif",
+        "2 recto": "99123644666905763_0013.tif",
+        "2 recto, 2. overklæbning": "99123644666905763_0007.tif",
+        "2 recto, 2. overklæbning, bagside": "99123644666905763_0008.tif",
+        "2 recto, 1. overklæbning": "99123644666905763_0009.tif",
+        "2 recto, 1. overklæbning, bagside": "99123644666905763_0010.tif",
+        "2 recto, 3. overklæbning": "99123644666905763_0011.tif",
+        "2 recto, 3. overklæbning, bagside": "99123644666905763_0012.tif",
+        "2 verso": "99123644666905763_0016.tif",
+        "2 verso, overklæbning": "99123644666905763_0014.tif",
+        "2 verso, overklæbning, bagside": "99123644666905763_0015.tif",
+        "3 recto": "99123644666905763_0019.tif",
+        "3 recto, overklæbning": "99123644666905763_0017.tif",
+        "3 recto, overklæbning, bagside": "99123644666905763_0018.tif",
+        "3 verso": "99123644666905763_0020.tif",
+        "4 recto": "99123644666905763_0021.tif",
+        "4 verso": "99123644666905763_0022.tif",
+        "5 recto, indklæbning, 2. overklæbning, bagside": "99123644666905763_0026.tif",
+        "5 verso, indklæbning": "99123644666905763_0030.tif",
+        "5 verso, indklæbning; overklæbning": "99123644666905763_0028.tif",
+        "5 verso, indklæbning; overklæbning, bagside": "99123644666905763_0029.tif",
+        "6 recto, indklæbning; overklæbning, bagside": "99123644666905763_0032.tif",
+        "7 verso, overklæbning, bagside": "99123644666905763_0039.tif",
+        "8 verso, overklæbning, bagside": "99123644666905763_0045.tif",
+        "11 recto, 1. overklæbning, bagside": "99123644666905763_0059.tif",
+        "11 recto, 2. overklæbning, bagside": "99123644666905763_0061.tif",
+        "11 recto": "99123644666905763_0062.tif",
+        "11 verso": "99123644666905763_0063.tif",
+        "12 verso, overklæbning, bagside": "99123644666905763_0066.tif",
+        "13 recto, indklæbning, bagside": "99123644666905763_0069.tif",
+        "13 verso, overklæbning, bagside": "99123644666905763_0075.tif",
+        "15 verso": "99123644666905763_0082.tif",
+        "15 recto, overklæbning, bagside": "99123644666905763_0080.tif",
+        "16 verso": "99123644666905763_0086.tif",
+        "16 verso, overklæbning": "99123644666905763_0084.tif",
+        "16 verso, overklæbning, bagside": "99123644666905763_0085.tif",
+        "18 verso": "99123644666905763_0096.tif",
+        "18 verso, overklæbning": "99123644666905763_0094.tif",
+        "18 verso, overklæbning, bagside": "99123644666905763_0095.tif",
+        "19 verso": "99123644666905763_0098.tif",
+        "10 verso, overklæbning|Collin_ms-2_036_lll_082_104B_cut.tif": "99123644666905763_0052.tif",
+        "14 recto": "99123644666905763_0077.tif",
+        "5 recto, indklæbning, 2. overklæbning": "99123644666905763_0025.tif"
+      },
+      "facsMapWhy": "the TEI's photographs (Collin_ms-2_036_lll_082_*) are on the image server only 105–1250 px wide; the same photographs in full size are 99123644666905763_0001–0098, matched by image features and, for leaves 1–4, by their order and by eye",
+      "against": {
+        "2 recto, 2. overklæbning": "99123644666905763_0009.tif",
+        "2 recto, 1. overklæbning": "99123644666905763_0011.tif",
+        "5 recto, 1. overklæbning": "99123644666905763_0025.tif"
+      },
+      "skip": [
+        "2 recto, 2. overklæbning, bagside. Den her foreslåede oprindelige placering er usikker. Se Tilblivelseshistorien.",
+        "2 recto, anden overklæbning, bagside",
+        "3 recto, overklæbning, bagsiden",
+        "4 verso, fortsat",
+        "11 recto, 2. overklæbning, fortsat"
+      ],
+      "drop": {
+        "10 verso, overklæbning|99123644666905763_0053.tif": "a second page break for the same slip; the photograph shows its back"
+      },
+      "corner": {
+        "6 verso, overklæbning": true,
+        "11 recto, 1. overklæbning": true,
+        "13 verso, overklæbning": true
+      },
+      "place": {
+        "1 recto, overklæbning": [
+          0,
+          14,
+          218,
+          245
+        ],
+        "2 recto, 1. overklæbning": [
+          5,
+          97,
+          205,
+          74
+        ],
+        "2 recto, 2. overklæbning": [
+          0,
+          150,
+          222,
+          50
+        ],
+        "2 recto, 3. overklæbning": [
+          1,
+          212,
+          213,
+          55
+        ],
+        "3 recto, overklæbning": [
+          4,
+          197,
+          205,
+          70
+        ],
+        "5 verso, indklæbning; overklæbning": [
+          0,
+          219,
+          220,
+          48
+        ],
+        "8 recto, overklæbning": [
+          0,
+          99,
+          218,
+          70
+        ]
+      },
+      "clip": {
+        "2 verso, overklæbning": [
+          107,
+          "top"
+        ],
+        "7 verso, overklæbning": [
+          218,
+          "top"
+        ],
+        "10 recto, overklæbning af indklæbningen": [
+          76,
+          "top"
+        ],
+        "15 recto, overklæbning": [
+          120,
+          "bottom"
+        ],
+        "18 recto, overklæbning": [
+          91,
+          "top"
+        ],
+        "18 verso, overklæbning": [
+          74,
+          "top"
+        ],
+        "5 recto, 1. overklæbning": [
+          50,
+          "top"
+        ]
+      }
+    },
+    {
       "id": "iisjomfruen-renskrift",
       "tei": "data/works/iisjomfruen/renskrift_HCA-XVIII-79-A.xml",
       "title": {
@@ -360,6 +644,66 @@
         "en": "H.C. Andersen: “Lille Claus og store Claus” (Little Claus and Big Claus)"
       },
       "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, I:2"
+    },
+    {
+      "id": "paradisets-have-kladde",
+      "tei": "data/works/paradisets-have/OBM-HCA-XVIII-59-A.xml",
+      "title": {
+        "da": "”Paradisets Have”",
+        "en": "“Paradisets Have” (The Garden of Paradise)"
+      },
+      "name": {
+        "da": "Kladden til ”Paradisets Have”",
+        "en": "The draft of “Paradisets Have”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Paradisets Have”",
+        "en": "H.C. Andersen: “Paradisets Have” (The Garden of Paradise)"
+      },
+      "shelfmark": "H.C. Andersens Hus, Odense, HCA XVIII 59 A",
+      "size": [
+        212,
+        262
+      ],
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "loose": {
+        "1 recto, overklæbning|hca_xviii-59-a_76A4262_cut.tif": {
+          "at": [
+            3,
+            0
+          ],
+          "width": 206,
+          "description": {
+            "da": "Overklæbning på øverste halvdel af bl. 1r med den nye titel ”Paradisets Have”, i dag løsnet og hængslet ved øverste kant. Fotograferet for sig; pladsen er sat efter manuskriptbeskrivelsen og fotografiet af den opslåede lap. Bagsiden er ubeskreven.",
+            "en": "Slip on the upper half of leaf 1r with the new title “Paradisets Have”, now loose and hinged at its top edge. Photographed on its own; its place follows the manuscript description and the photograph of the slip folded back. The back is blank."
+          }
+        },
+        "3 recto, overklæbende": {
+          "at": [
+            2,
+            3
+          ],
+          "width": 208,
+          "description": {
+            "da": "Overklæbning på øverste halvdel af bl. 3r, i dag løsnet og hængslet i venstre side. Fotograferet for sig; pladsen er sat efter manuskriptbeskrivelsen og fotografiet af den opslåede lap.",
+            "en": "Slip on the upper half of leaf 3r, now loose and hinged on its left. Photographed on its own; its place follows the manuscript description and the photograph of the slip folded back."
+          }
+        }
+      },
+      "drop": {
+        "1 recto, overklæbning|hca_xviii-59-a_76A4263_cut_02.tif": "the same slip, folded back over the top of the page (its blank back, upside down); the back is shown as blank paper"
+      },
+      "facs": [
+        {
+          "n": "7 recto",
+          "was": "hca_xviii-59-a-0005_76A4275_cut_01.tif",
+          "is": "hca_xviii-59-a-0005_76A4275_cut_02.tif",
+          "why": "the TEI gives 6 recto and 7 recto the same photograph; the other half of the same spread is a guess"
+        }
+      ],
+      "select": {
+        "1 recto": "0,140,3385,3799"
+      }
     },
     {
       "id": "pigen-som-traadte-paa-broedet-kladde",
@@ -578,14 +922,6 @@
     {
       "id": "psychen-renskrift",
       "why": "Knuthenborg: Nils 31-12-2026, ingen 3D-model for manuskripter fra Knuthenborg og amerikanske samlinger (ophavsret hos institutionen)"
-    },
-    {
-      "id": "iisjomfruen-kladde",
-      "why": "De fleste fotografier i TEI'en (Collin_ms-2_036_lll_082_*) er kun 105-1250 px brede; sedlerne kan ikke findes pålideligt. Kræver de fulde KB-fotografier."
-    },
-    {
-      "id": "paradisets-have-kladde",
-      "why": "Ingen af sedlerne kunne placeres: fotografierne af 2r/2v (76A4265_cut, 76A4266_cut) findes ikke på billedserveren, og seddelfotografierne passer ikke på sidefotografierne."
     }
   ]
 }

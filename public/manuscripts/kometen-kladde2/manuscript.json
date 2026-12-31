@@ -464,10 +464,12 @@
     270.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0001.tif/0,0,8319,10759/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0001.tif/0,0,8319,10759/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0004.tif/57,0,8449,10746/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0004.tif/57,0,8449,10746/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/002.html"
    },
    "status": {
     "outline": "measured",
@@ -546,10 +548,12 @@
     226.11
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0002.tif/104,4643,8291,4387/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0002.tif/104,4643,8291,4387/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0003.tif/0,92,8199,3947/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0003.tif/0,92,8199,3947/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/004.html"
    },
    "attach": {
     "to": "leaf1",
@@ -958,10 +962,12 @@
     270.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0005.tif/0,0,8254,10734/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0005.tif/0,0,8254,10734/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0006.tif/57,0,8443,10804/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0006.tif/57,0,8443,10804/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/006.html"
    },
    "status": {
     "outline": "measured",
@@ -1364,10 +1370,12 @@
     270.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0007.tif/0,0,8425,5557/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0007.tif/0,0,8425,5557/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0008.tif/56,0,8402,5582/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262505763_0008.tif/56,0,8402,5582/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_anden-kladde_fragment/facs/008.html"
    },
    "status": {
     "outline": "measured",

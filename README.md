@@ -9,6 +9,7 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
 | `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
 | `manuscript.html?ms=kometen-kladde2` | A manuscript of "Kometen", see below |
+| `timelapse.html` | Experiment: the end of "Keiserens nye Klæder" written again, stroke by stroke, see below |
 
 Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.
 
@@ -95,6 +96,15 @@ The sizes of the first draft are estimated from the photographs (the envelope as
 
 Eighteen more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tandpine-renskrift`, …), made by `tools/make_pasted.py` from the TEI in `manus-data` and the photographs on the image server; A4 print PDFs by `tools/make_print.py`. Not yet reviewed by an editor. Method, settings, guesses and what was left out: [docs/pasted-slips.md](docs/pasted-slips.md).
 
+## Writing timelapse (experiment)
+
+`timelapse.html` shows the original ending of "Keiserens nye Klæder" (printer's copy, Odense Bys Museer HCA/XVIII-58-B, 4 recto, from "Saa gik Keiseren i Procession" to the signature) being written. Modelled on <http://omnitech.dk/handwriting/?speed=50&opacity=.2>, but nothing is typed in a font: the page fetches the facsimile, covers the ink with the colour of the paper, and gives the ink back pixel by pixel. The same address options: `?speed=` (50 is normal), `&opacity=` (how strongly the ink not yet written shows, 0–1, default .2); also `&colour=1` to keep the colours of the corrections.
+
+- **Order of words and corrections**: the TEI in `manus-data` (`trykmanuskript_OBM-HCA-XVIII-58-B.xml`), line by line. `instant` says whether a change was made before the sentence was finished. `instant="true"`: drawn where it stands, before the pen goes on, since the new reading continues in the same line (blue). `instant="false"`, readings marked *senere*: drawn when the sentence is finished (red). `instant="unknown"`: also when the sentence is finished (violet). The colours fade to ink.
+- **Order inside a word is computed, not observed**: the ink is thinned to a skeleton and walked from the left, keeping direction at branches; dots and ticks last. Where the strokes of two lines touch, and where a strike-through lies over the letters, the ink is divided approximately.
+- **Data**: `tools/timelapse/keiserens-nye-klaeder.json` says where the lines, words and corrections are (read off the facsimile by eye, with the TEI next to each correction). `python tools/make_timelapse.py tools/timelapse/keiserens-nye-klaeder.json --cache <folder>` writes `public/timelapse/keiserens-nye-klaeder/ink.png` (segment and pen position per pixel) and `timeline.json`. Needs numpy, scipy, scikit-image and Pillow.
+- **Not done**: the added ending on the loose slip (5 recto, "Men han har jo ikke noget paa!"), the rest of the manuscript, English.
+
 ## Image server
 
 The facsimiles come from the image server of the H.C. Andersen Centre, `img.andersen.sdu.dk`, which follows the [IIIF Image API 2](https://iiif.io/api/image/2.1/). They are fetched by the visitor's browser and are not stored in this repository. The server allows requests from other sites.
@@ -152,6 +162,7 @@ Under "Leaves and parts" the viewer links each side of each leaf and pasted sect
 | Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
 | Facsimiles of "Kometen" (not in this repository) | On `img.andersen.sdu.dk`; rights not checked |
 | Facsimiles of the manuscripts with pasted slips (not in this repository) | Royal Danish Library and H.C. Andersens Hus, on `img.andersen.sdu.dk`; rights not checked |
+| Facsimile of "Keiserens nye Klæder" (not in this repository); `public/timelapse/keiserens-nye-klaeder/ink.png` is derived from it | © Odense Bys Museer (rights holder of the photograph), on `img.andersen.sdu.dk`; stated on the page under the facsimile |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy

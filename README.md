@@ -213,10 +213,31 @@ Every folder in `public/manuscripts/` with a `manuscript.json` is a manuscript. 
 
 Then the manuscript
 
-- is listed on the entrance page, opening as `manuscript.html?ms=<id>`,
+- is counted under its work on the entrance page and listed in the two overviews (below), opening as `manuscript.html?ms=<id>`,
 - can be chosen at the desk in every room, once there is more than one,
 - lies on the desk as its first leaf, with what is pasted on that leaf's recto today (pieces with `today` are left out).
 
 Two optional fields in the data file are for the lists: `name`, e.g. "Kladden til ”Iisjomfruen”" (otherwise the `title`), and `summary`, one line for the entrance page. The list is ordered by `id`.
+
+## Overviews by work and by collection
+
+The entrance shows each work with its title and the number of its manuscripts, nothing more. Two pages list the manuscripts themselves, each with a small picture of its first leaf and the slips on it:
+
+| Address | Shows |
+|---|---|
+| `index.html#vaerker` | Each work, the number of its manuscripts, and the manuscripts; `#vaerker/<work>` goes to one work |
+| `index.html#samlinger` | Each collection (Collinske, Abrahamske, H.C. Andersens Hus …) with its manuscripts; `#samlinger/<collection>` goes to one |
+
+A collection with more than five manuscripts gets a filter menu: work (buttons, or a drop-down when there are more than eight works) and kind (preparatory work, draft, fair copy, printer's copy), each with its number, and a search field for title and shelfmark.
+
+Work and collection come from `src/data/register.json`, which is built into `manuscripts/overview.json`:
+
+- `works`: id, title in da and en, and `ehdm`, the work's dossier at beta.auh.sdu.dk/opm, where there is one. The ids are the folder names in manus-data.
+- `collections`: id, name, institution, and `match`, a regular expression on the shelfmark. A manuscript belongs to the first collection that matches, so differently spelled shelfmarks still land together.
+- `manuscripts` (optional per manuscript): `work`, `kind` and `collection` where they cannot be read from the id, the name or the shelfmark. Otherwise the work is the longest work id the manuscript's id begins with, and the kind is read from the name.
+
+**Manuscripts without a model.** Manuscripts from American collections and from Knuthenborg are not modelled, because the rights to them and to reproductions of them lie with the institution or owner. They are listed in `manuscripts` with `name`, `shelfmark`, `collection` and `withoutModel`: a text on the rights and a link to the manuscript in EHDM. The overviews show them as an empty sheet with that text and link, and they count under their work. Today this is one manuscript, the fair copy of "Psychen" at Knuthenborg.
+
+A manuscript that cannot be placed is still listed (under "Andre samlinger" if no collection matches), the build names it, and `npm test` fails until the register is filled in.
 
 `tools/extract_pieces.py` made the outlines and images. `tools/extract_strip.py` did the same for the strip. They replace only measured values in the data file, not the texts.

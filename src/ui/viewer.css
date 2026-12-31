@@ -36,7 +36,7 @@
 .mv-panel h2 { margin: 1.75rem 0 .75rem; font-size: 1.1rem; }
 .mv-panel h3 { margin: 0; font-size: 1rem; }
 .mv-panel a { color: var(--teal); }
-.mv-shelfmark, .mv-place, .mv-size, .mv-credit { font-size: .875rem; color: var(--quiet); }
+.mv-shelfmark, .mv-msdesc, .mv-place, .mv-size, .mv-credit { font-size: .875rem; color: var(--quiet); }
 .mv-panel .mv-place, .mv-panel .mv-size { margin-bottom: .3rem; }
 .mv-edition { font-size: .875rem; color: var(--quiet); }
 .mv-stages { margin: 0; padding-left: 1.4rem; }

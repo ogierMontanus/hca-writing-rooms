@@ -58,6 +58,8 @@ export interface Manuscript {
   /** One line for the list on the entrance page. */
   summary?: Text;
   shelfmark: string;
+  /** Address of the manuscript description of the work, where it is published (tools/link_msdesc.py). */
+  msDesc?: string;
   units: "mm";
   thickness: { value: number; status: Certainty };
   about?: About;
@@ -84,6 +86,7 @@ export function parseManuscript(raw: unknown): Manuscript {
   need(m?.name === undefined || isText(m.name), "name needs da and en");
   need(m?.summary === undefined || isText(m.summary), "summary needs da and en");
   need(typeof m?.shelfmark === "string", "shelfmark is missing");
+  need(m?.msDesc === undefined || /^https:\/\/\S+$/.test(m.msDesc), "msDesc must be an https address");
   need(m?.thickness?.value > 0, "thickness.value must be positive");
   const pieces: any[] = Array.isArray(m?.pieces) ? m.pieces : [];
   need(pieces.some((p) => p?.kind === "leaf"), "at least one piece must be a leaf");

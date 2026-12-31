@@ -162,7 +162,8 @@ export class ManuscriptViewer extends EventTarget {
     const a = m.about, all = (texts: Text[]) => texts.map((x) => h("p", {}, this.say(x)));
     this.panel.setAttribute("aria-label", t.panelTitle);
     this.panel.replaceChildren(
-      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark), ...all(a?.paragraphs ?? []),
+      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark),
+      ...(m.msDesc ? [h("p", { class: "mv-msdesc" }, h("a", { href: m.msDesc, target: "_blank", rel: "noopener" }, t.msDesc))] : []), ...all(a?.paragraphs ?? []),
       ...(a?.stages.length ? [h("h2", {}, t.stages), h("ol", { class: "mv-stages" }, ...a.stages.map((s, i) => {
         const li = h("li", {}, h("h3", {}, this.say(s.title)), h("p", { class: "mv-place" }, this.say(s.place)), h("p", {}, this.say(s.text)));
         const entries = m.pieces.flatMap((p) => p.highlights ?? []).find((x) => x.id === s.show?.highlight)?.entries;

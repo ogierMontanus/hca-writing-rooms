@@ -11,7 +11,7 @@ A side that cannot be matched gets no link, and the script says which.
 Run it again after make_kometen.py, make_psychen.py or make_pasted.py, which write the files without links.
 Only `page` lines are touched; the rest of each file stays as it is.
 """
-import json, re, sys, urllib.request
+import json, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -87,7 +87,7 @@ def main():
                     url = by_label.get((edition, labels.get(s.get("photo"))))
                 else:
                     hit = re.search(r"/iiif/2/([^/]+\.tif)/", s["image"])
-                    url = hit and by_image.get(same(hit.group(1)))
+                    url = hit and by_image.get(same(urllib.parse.unquote(hit.group(1))))
                 if url:
                     found[(s["image"], s.get("photo"))] = url
                 else:

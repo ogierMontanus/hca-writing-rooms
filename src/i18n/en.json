@@ -34,5 +34,11 @@
   "down": "in place",
   "edition": "Facsimile at beta.auh.sdu.dk/opm:",
   "newTab": "opens in a new tab",
-  "viewLabel": "Three-dimensional model. The right and left arrow keys turn leaves, up and down lift and lower pasted sections."
+  "viewLabel": "Three-dimensional model. The right and left arrow keys turn leaves, up and down lift and lower pasted sections.",
+  "unfold": "Unfold",
+  "foldUp": "Fold up",
+  "foldViews": "How the letter came down to us",
+  "folded": "folded",
+  "open": "unfolded",
+  "hintFolded": "Click “Unfold” to open the letter step by step."
 }

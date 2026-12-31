@@ -9,6 +9,7 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `index.html#nyhavn` | The Nyhavn room at the museum in Odense |
 | `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
 | `manuscript.html?ms=kometen-kladde2` | A manuscript of "Kometen", see below |
+| `manuscript.html?ms=den-sidste-perle-renskrift1` | The first fair copy of "Den sidste Perle", folded as the letter Andersen sent; unfold it step by step, see `docs/folded-letter.md` |
 | `timelapse.html` | Experiment: the end of "Keiserens nye Klæder" written again, stroke by stroke, see below |
 
 Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.

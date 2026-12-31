@@ -14,6 +14,7 @@
   "en": "8 leaves with 2 pasted slips."
  },
  "shelfmark": "H.C. Andersens Hus, Odense, HCA XVIII 59 A",
+ "msDesc": "https://beta.auh.sdu.dk/opm/paradisets-have/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -468,10 +469,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4263_cut_01.tif/0,137,3385,3802/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4263_cut_01.tif/0,137,3385,3802/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4264_cut.tif/0,0,3294,3917/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4264_cut.tif/0,0,3294,3917/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -533,10 +536,12 @@
     120.38
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4262_cut.tif/0,0,3444,2012/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4262_cut.tif/0,0,3444,2012/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4263_cut_01.tif/2611,2942,393,393/393,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a_76A4263_cut_01.tif/2611,2942,393,393/393,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/003.html"
    },
    "description": {
     "da": "Overklæbning på øverste halvdel af bl. 1r med den nye titel ”Paradisets Have”, i dag løsnet og hængslet ved øverste kant. Fotograferet for sig; pladsen er sat efter manuskriptbeskrivelsen og fotografiet af den opslåede lap. Bagsiden er ubeskreven.",
@@ -927,10 +932,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4269_cut_02.tif/0,0,3257,4025/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4269_cut_02.tif/0,0,3257,4025/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4270_cut.tif/0,0,3293,3945/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4270_cut.tif/0,0,3293,3945/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -992,10 +999,12 @@
     128.12
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4268_cut.tif/0,0,3297,1983/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4268_cut.tif/0,0,3297,1983/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4269_cut_01.tif/0,0,3256,2000/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0002_76A4269_cut_01.tif/0,0,3256,2000/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/008.html"
    },
    "description": {
     "da": "Overklæbning på øverste halvdel af bl. 3r, i dag løsnet og hængslet i venstre side. Fotograferet for sig; pladsen er sat efter manuskriptbeskrivelsen og fotografiet af den opslåede lap.",
@@ -1386,10 +1395,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0003_76A4271_cut.tif/0,0,3321,3991/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0003_76A4271_cut.tif/0,0,3321,3991/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0003_76A4272_cut.tif/0,0,3412,3973/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0003_76A4272_cut.tif/0,0,3412,3973/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -1792,10 +1803,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0004_76A4273_cut.tif/0,0,3496,4129/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0004_76A4273_cut.tif/0,0,3496,4129/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0004_76A4274_cut.tif/0,0,3339,3954/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0004_76A4274_cut.tif/0,0,3339,3954/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/014.html"
    },
    "status": {
     "outline": "derived",
@@ -2198,10 +2211,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4275_cut_01.tif/0,0,3296,3916/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4275_cut_01.tif/0,0,3296,3916/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4277_cut_01.tif/0,0,3342,3963/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4277_cut_01.tif/0,0,3342,3963/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -2607,7 +2622,8 @@
     "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4275_cut_02.tif/0,0,3276,3954/1400,/0/default.jpg"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4277_cut_02.tif/0,0,3170,3918/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0005_76A4277_cut_02.tif/0,0,3170,3918/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -3010,10 +3026,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0006_76A4279_cut.tif/0,0,3239,3958/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0006_76A4279_cut.tif/0,0,3239,3958/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0006_76A4280_cut.tif/0,0,3199,3875/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0006_76A4280_cut.tif/0,0,3199,3875/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/020.html"
    },
    "status": {
     "outline": "derived",
@@ -3416,10 +3434,12 @@
     262
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0007_76A4281_cut.tif/0,0,3261,3905/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0007_76A4281_cut.tif/0,0,3261,3905/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0007_76A4282_cut.tif/0,0,3255,3858/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/hca_xviii-59-a-0007_76A4282_cut.tif/0,0,3255,3858/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/paradisets-have/paradisets-have_kladden_trykmanuskript/facs/022.html"
    },
    "status": {
     "outline": "derived",

@@ -14,6 +14,7 @@
   "en": "19 leaves with 26 pasted slips."
  },
  "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:82",
+ "msDesc": "https://beta.auh.sdu.dk/opm/iisjomfruen/msDesc/001.html",
  "units": "mm",
  "thickness": {
   "value": 0.1,
@@ -7332,7 +7333,8 @@
     282
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/Collin_ms-2_036_lll_082_114B_cut.tif/0,5,109,26/109,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/Collin_ms-2_036_lll_082_114B_cut.tif/0,5,109,26/109,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/002.html"
    },
    "back": {
     "image": "https://img.andersen.sdu.dk/iiif/2/99123644666905763_0078.tif/106,112,8781,11154/1400,/0/default.jpg"

@@ -31,5 +31,7 @@
   "verso": "back",
   "lifted": "lifted",
   "down": "in place",
+  "edition": "Facsimile at beta.auh.sdu.dk/opm:",
+  "newTab": "opens in a new tab",
   "viewLabel": "Three-dimensional model. The right and left arrow keys turn leaves, up and down lift and lower pasted sections."
 }

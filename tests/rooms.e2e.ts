@@ -85,7 +85,38 @@ test("the language follows from the entrance to the room, the manuscript and bac
 });
 test("the entrance shows its pictures and leads to the manuscript alone", async ({ page }) => {
   await page.goto("/?lang=en"); await expect.poll(() => page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0) && document.images.length)).toBe(2);
-  await page.locator('.home-ms a[href$="ms=iisjomfruen"]').click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.locator('.ov-works a[data-work="iisjomfruen"]').click(); await expect(page).toHaveURL(/\?lang=en#vaerker\/iisjomfruen$/);
+  await page.locator('.ov-ms a[href$="ms=iisjomfruen"]').click(); await expect(page).toHaveURL(/manuscript\.html\?lang=en/); await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+test("the entrance lists each work with its title and number of manuscripts, nothing more", async ({ page }) => {
+  await page.goto("/"); const works = page.locator(".ov-works li");
+  await expect(works.filter({ hasText: "Kometen" })).toHaveText("Kometen4 manuskripter");
+  await expect(works.filter({ hasText: "Psychen" })).toHaveText("Psychen2 manuskripter");   // the fair copy without a model counts too
+  await expect(page.locator(".home-ms img, .home-ms .ov-ms")).toHaveCount(0);
+  await page.locator(".ov-ways a", { hasText: "Efter samling" }).click(); await expect(page).toHaveURL(/#samlinger$/); await expect(page.locator("h1")).toHaveText("Manuskripterne efter samling");
+});
+test("a manuscript without a model points to the owner's rights and to EHDM", async ({ page }) => {
+  await page.goto("/#vaerker/psychen"); const card = page.locator('.ov-ms[data-ms="psychen-renskrift"]');
+  await expect(card).toContainText("Ingen 3D-model"); await expect(card).toContainText("rettighederne til det og til gengivelser af det ligger hos ejeren");
+  await expect(card.locator("a")).toHaveCount(1);
+  const link = card.locator("a"); await expect(link).toHaveAttribute("href", /^https:\/\/beta\.auh\.sdu\.dk\/opm\/psychen\//); await expect(link).toHaveAttribute("target", "_blank");
+  await page.goto("/#samlinger/knuthenborg"); await expect(page.locator('[data-section="knuthenborg"] .ov-ms')).toHaveCount(1);
+  await expect(page.locator('[data-section="knuthenborg"] h2')).toBeFocused();
+});
+test("a collection with more than five manuscripts can be narrowed down by work, kind and search", async ({ page }) => {
+  await page.route("**/manuscripts/overview.json", async (r) => {
+    const o = await (await r.fetch()).json(), col = o.manuscripts.filter((m: { collection: string }) => m.collection === "collin");
+    o.manuscripts.push(...col.map((m: { id: string }) => ({ ...m, id: `${m.id}-kopi` }))); return r.fulfill({ json: o });
+  });
+  await page.goto("/#samlinger/collin"); const section = page.locator('[data-section="collin"]'), shown = section.locator(".ov-ms:visible");
+  const all = await section.locator(".ov-ms").count(); expect(all).toBeGreaterThan(5);
+  await expect(shown).toHaveCount(all); await expect(section.locator(".ov-status")).toHaveText(`Alle ${all} vises`);
+  const work = section.locator('[data-filter="work"]').first();
+  if (await work.evaluate((e) => e.tagName) === "SELECT") await work.selectOption("kometen"); else await section.locator('[data-filter="work"][data-value="kometen"]').click(); await expect(shown).toHaveCount(6);   // three manuscripts of Kometen in the collection, each twice
+  await section.locator('[data-filter="kind"][data-value="renskrift"]').click(); await expect(shown).toHaveCount(2); await expect(section.locator(".ov-status")).toHaveText(`2 af ${all} vises`);
+  await section.locator('[data-filter="q"]').fill("Psychen"); await expect(shown).toHaveCount(0); await expect(section.locator(".ov-none")).toBeVisible();
+  await section.locator(".ov-none button").click(); await expect(shown).toHaveCount(all); await expect(section.locator('[data-filter="q"]')).toHaveValue("");
+  await expect(page.locator('[data-section="nks"] .ov-filters')).toHaveCount(0);   // one manuscript: no menu
 });
 
 /** The list cut down to Iisjomfruen, so that a test decides for itself how many manuscripts there are. */
@@ -107,12 +138,12 @@ async function secondManuscript(page: Page): Promise<string[]> {
   return asked;
 }
 
-test("every manuscript in the list can be opened from the entrance", async ({ page }) => {
-  await secondManuscript(page); await page.goto("/");
-  const links = page.locator(".home-ms li a"); await expect(links).toHaveCount(2);
-  await expect(links.nth(0)).toContainText("Kladden til ”Iisjomfruen”"); await expect(page.locator(".home-ms")).toContainText("vælger du manuskriptet ved skrivebordet");
-  await links.nth(1).click(); await expect(page).toHaveURL(/manuscript\.html\?ms=proeve$/);
-  await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready); await expect(page).toHaveTitle("Prøvemanuskript, blad 1 i 3D");
+test("every manuscript with a model can be opened from the overview by collection", async ({ page }) => {
+  await page.goto("/#samlinger"); const links = page.locator(".ov-ms a[href*='ms=']");
+  const ids = await page.evaluate(() => fetch("manuscripts/index.json").then((r) => r.json()).then((l: { id: string }[]) => l.map((m) => m.id)));
+  await expect(links).toHaveCount(ids.length);
+  await page.locator('.ov-ms a[href$="ms=kometen-kladde2"]').click(); await expect(page).toHaveURL(/manuscript\.html\?ms=kometen-kladde2$/);
+  await page.waitForFunction(() => (window as any).viewer); await page.evaluate(() => (window as any).viewer.ready);
 });
 for (const id of ["rolighed", "nyhavn"]) {
   test(`${id}: another manuscript can be chosen at the desk`, async ({ page }) => {

@@ -172,7 +172,7 @@ export class ManuscriptViewer extends EventTarget {
       }))] : []),
       h("h2", {}, m.pieces.filter((p) => p.kind === "leaf").length > 1 ? t.leaves : t.pieces),
       ...m.pieces.map((p) => h("div", { class: "mv-piece", "data-piece": p.id }, h("h3", {}, this.say(p.label)), h("p", { class: "mv-size" }, this.size(p)),
-        ...(p.description ? all([p.description]) : []),
+        ...(p.description ? all([p.description]) : []), ...this.pageLinks(p),
         ...(p.today ? [h("div", { class: "mv-now" }, h("p", {}, h("strong", {}, this.say(p.today.place))), h("p", {}, this.say(p.today.text)),
           this.button(`today:${p.id}`, t.todayPhoto, () => this.showToday(p)))] : []))),
       ...all(a?.notes ?? []),
@@ -192,6 +192,14 @@ export class ManuscriptViewer extends EventTarget {
     dialog.addEventListener("close", () => dialog.remove());
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });     // the area around the window
     this.root.append(dialog); dialog.showModal();
+  }
+
+  /** Links to the two sides of a piece in the edition, each opening in a new tab. */
+  private pageLinks(p: Piece): HTMLElement[] {
+    const { t } = this, sides = ([[p.front, t.recto], [p.back, t.verso]] as const).filter(([s]) => s?.page);
+    if (!sides.length) return [];
+    return [h("p", { class: "mv-edition" }, `${t.edition} `, ...sides.flatMap(([s, name], i) => [...(i ? [" · "] : []),
+      h("a", { href: s!.page!, target: "_blank", rel: "noopener", "data-side": s === p.front ? "front" : "back", "aria-label": `${this.say(p.label)}, ${name} (${t.newTab})`, title: t.newTab }, name)]))];
   }
 
   private size(p: Piece): string {

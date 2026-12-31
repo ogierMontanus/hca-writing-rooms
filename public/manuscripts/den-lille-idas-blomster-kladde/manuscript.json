@@ -468,10 +468,12 @@
     239.03
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0001.tif/0,112,6985,9323/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0001.tif/0,112,6985,9323/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0003.tif/94,88,7131,9324/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0003.tif/94,88,7131,9324/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/002.html"
    },
    "status": {
     "outline": "assumed",
@@ -550,10 +552,12 @@
     221.31
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0002.tif/305,7822,6801,939/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0002.tif/305,7822,6801,939/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0003.tif/4238,4231,974,975/400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0003.tif/4238,4231,974,975/400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/002.html"
    },
    "description": {
     "da": "Lappens bagside er ikke fotograferet. Den er her vist som blankt papir.",
@@ -944,10 +948,12 @@
     212.51
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0004.tif/0,69,6863,8288/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0004.tif/0,69,6863,8288/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/004.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0005.tif/113,106,6896,8272/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0005.tif/113,106,6896,8272/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/005.html"
    },
    "status": {
     "outline": "assumed",
@@ -1339,10 +1345,12 @@
     216.98
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0006.tif/0,119,6887,8462/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0006.tif/0,119,6887,8462/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/006.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0007.tif/106,113,6914,8445/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0007.tif/106,113,6914,8445/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/007.html"
    },
    "status": {
     "outline": "assumed",
@@ -1734,10 +1742,12 @@
     216.58
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0008.tif/0,169,6802,8446/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0008.tif/0,169,6802,8446/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0009.tif/131,131,6966,8459/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123640569205763_0009.tif/131,131,6966,8459/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/den-lille-idas-blomster_kladde-renskrift_trykmanuskript/facs/009.html"
    },
    "status": {
     "outline": "assumed",

@@ -165,7 +165,8 @@ export class ManuscriptViewer extends EventTarget {
     const a = m.about, all = (texts: Text[]) => texts.map((x) => h("p", {}, this.say(x)));
     this.panel.setAttribute("aria-label", t.panelTitle);
     this.panel.replaceChildren(
-      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark), ...all(a?.paragraphs ?? []),
+      h("h1", {}, this.say(a?.work ?? m.title)), h("p", { class: "mv-shelfmark" }, m.shelfmark),
+      ...(m.msDesc ? [h("p", { class: "mv-msdesc" }, h("a", { href: m.msDesc, target: "_blank", rel: "noopener" }, t.msDesc))] : []), ...all(a?.paragraphs ?? []),
       ...(m.folding ? [h("h2", {}, t.foldViews), h("ol", { class: "mv-stages" }, ...[...m.folding.views].sort((x, y) => y.at - x.at).map((v) =>
         h("li", { "data-fold": String(v.at) }, h("h3", {}, this.say(v.title)), h("p", {}, this.say(v.text)),
           this.button(`fold:${v.at}`, t.showStage, () => scene.foldTo(v.at), { "aria-label": `${t.showStage}: ${this.say(v.title)}` })))),

@@ -1,44 +1,277 @@
 {
   "works": [
-    { "id": "abc-bogen", "title": { "da": "ABC-Bogen", "en": "The ABC Book" }, "ehdm": "https://beta.auh.sdu.dk/opm/abc-bogen/dossier/001.html" },
-    { "id": "anne-lisbeth", "title": { "da": "Anne Lisbeth", "en": "Anne Lisbeth" }, "ehdm": "https://beta.auh.sdu.dk/opm/anne-lisbeth/dossier/001.html" },
-    { "id": "den-lille-havfrue", "title": { "da": "Den lille Havfrue", "en": "The Little Mermaid" }, "ehdm": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/dossier/001.html" },
-    { "id": "den-lille-idas-blomster", "title": { "da": "Den lille Idas Blomster", "en": "Little Ida's Flowers" }, "ehdm": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/dossier/001.html" },
-    { "id": "den-store-soeslange", "title": { "da": "Den store Søslange", "en": "The Great Sea Serpent" }, "ehdm": "https://beta.auh.sdu.dk/opm/den-store-soeslange/dossier/001.html" },
-    { "id": "det-nye-aarhundredes-musa", "title": { "da": "Det nye Aarhundredes Musa", "en": "The Muse of the New Century" }, "ehdm": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/dossier/001.html" },
-    { "id": "dynd-kongens-datter", "title": { "da": "Dynd-Kongens Datter", "en": "The Marsh King's Daughter" }, "ehdm": "https://beta.auh.sdu.dk/opm/dynd-kongens-datter/dossier/001.html" },
-    { "id": "et-godt-humeur", "title": { "da": "Et godt Humeur", "en": "A Good Temper" }, "ehdm": "https://beta.auh.sdu.dk/opm/et-godt-humeur/dossier/001.html" },
-    { "id": "hjertesorg", "title": { "da": "Hjertesorg", "en": "Heartache" } },
-    { "id": "hvad-gamle-johanne-fortalte", "title": { "da": "Hvad gamle Johanne fortalte", "en": "What Old Johanne Told" }, "ehdm": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/dossier/001.html" },
-    { "id": "hyrdinden-og-skorsteensfeieren", "title": { "da": "Hyrdinden og Skorsteensfeieren", "en": "The Shepherdess and the Chimney Sweep" }, "ehdm": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/dossier/001.html" },
-    { "id": "iisjomfruen", "title": { "da": "Iisjomfruen", "en": "The Ice Maiden" }, "ehdm": "https://beta.auh.sdu.dk/opm/iisjomfruen/dossier/001.html" },
-    { "id": "kometen", "title": { "da": "Kometen", "en": "The Comet" }, "ehdm": "https://beta.auh.sdu.dk/opm/kometen/dossier/001.html" },
-    { "id": "lille-claus-og-store-claus", "title": { "da": "Lille Claus og store Claus", "en": "Little Claus and Big Claus" } },
-    { "id": "paradisets-have", "title": { "da": "Paradisets Have", "en": "The Garden of Paradise" }, "ehdm": "https://beta.auh.sdu.dk/opm/paradisets-have/dossier/001.html" },
-    { "id": "pigen-som-traadte-paa-broedet", "title": { "da": "Pigen, som traadte paa Brødet", "en": "The Girl Who Trod on the Loaf" }, "ehdm": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/dossier/001.html" },
-    { "id": "psychen", "title": { "da": "Psychen", "en": "The Psyche" }, "ehdm": "https://beta.auh.sdu.dk/opm/psychen/dossier/001.html" },
-    { "id": "skarnbassen", "title": { "da": "Skarnbassen", "en": "The Dung Beetle" }, "ehdm": "https://beta.auh.sdu.dk/opm/skarnbassen/dossier/001.html" },
-    { "id": "tante-tandpine", "title": { "da": "Tante Tandpine", "en": "Auntie Toothache" }, "ehdm": "https://beta.auh.sdu.dk/opm/tante-tandpine/dossier/001.html" },
-    { "id": "veirmoellen", "title": { "da": "Veirmøllen", "en": "The Windmill" } },
-    { "id": "vinden-fortaeller-om-valdemar-daae-og-hans-doettre", "title": { "da": "Vinden fortæller om Valdemar Daae og hans Døttre", "en": "The Wind Tells about Valdemar Daae and His Daughters" }, "ehdm": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/dossier/001.html" }
+    {
+      "id": "abc-bogen",
+      "title": {
+        "da": "ABC-Bogen",
+        "en": "The ABC Book"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/abc-bogen/dossier/001.html"
+    },
+    {
+      "id": "anne-lisbeth",
+      "title": {
+        "da": "Anne Lisbeth",
+        "en": "Anne Lisbeth"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/anne-lisbeth/dossier/001.html"
+    },
+    {
+      "id": "den-lille-havfrue",
+      "title": {
+        "da": "Den lille Havfrue",
+        "en": "The Little Mermaid"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/dossier/001.html"
+    },
+    {
+      "id": "den-lille-idas-blomster",
+      "title": {
+        "da": "Den lille Idas Blomster",
+        "en": "Little Ida's Flowers"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/den-lille-idas-blomster/dossier/001.html"
+    },
+    {
+      "id": "den-store-soeslange",
+      "title": {
+        "da": "Den store Søslange",
+        "en": "The Great Sea Serpent"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/den-store-soeslange/dossier/001.html"
+    },
+    {
+      "id": "det-nye-aarhundredes-musa",
+      "title": {
+        "da": "Det nye Aarhundredes Musa",
+        "en": "The Muse of the New Century"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/det-nye-aarhundredes-musa/dossier/001.html"
+    },
+    {
+      "id": "dynd-kongens-datter",
+      "title": {
+        "da": "Dynd-Kongens Datter",
+        "en": "The Marsh King's Daughter"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/dynd-kongens-datter/dossier/001.html"
+    },
+    {
+      "id": "et-godt-humeur",
+      "title": {
+        "da": "Et godt Humeur",
+        "en": "A Good Temper"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/et-godt-humeur/dossier/001.html"
+    },
+    {
+      "id": "hjertesorg",
+      "title": {
+        "da": "Hjertesorg",
+        "en": "Heartache"
+      }
+    },
+    {
+      "id": "hvad-gamle-johanne-fortalte",
+      "title": {
+        "da": "Hvad gamle Johanne fortalte",
+        "en": "What Old Johanne Told"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/dossier/001.html"
+    },
+    {
+      "id": "hyrdinden-og-skorsteensfeieren",
+      "title": {
+        "da": "Hyrdinden og Skorsteensfeieren",
+        "en": "The Shepherdess and the Chimney Sweep"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/hyrdinden-og-skorsteensfeieren/dossier/001.html"
+    },
+    {
+      "id": "iisjomfruen",
+      "title": {
+        "da": "Iisjomfruen",
+        "en": "The Ice Maiden"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/iisjomfruen/dossier/001.html"
+    },
+    {
+      "id": "kometen",
+      "title": {
+        "da": "Kometen",
+        "en": "The Comet"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/kometen/dossier/001.html"
+    },
+    {
+      "id": "lille-claus-og-store-claus",
+      "title": {
+        "da": "Lille Claus og store Claus",
+        "en": "Little Claus and Big Claus"
+      }
+    },
+    {
+      "id": "paradisets-have",
+      "title": {
+        "da": "Paradisets Have",
+        "en": "The Garden of Paradise"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/paradisets-have/dossier/001.html"
+    },
+    {
+      "id": "pigen-som-traadte-paa-broedet",
+      "title": {
+        "da": "Pigen, som traadte paa Brødet",
+        "en": "The Girl Who Trod on the Loaf"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/dossier/001.html"
+    },
+    {
+      "id": "psychen",
+      "title": {
+        "da": "Psychen",
+        "en": "The Psyche"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/psychen/dossier/001.html"
+    },
+    {
+      "id": "skarnbassen",
+      "title": {
+        "da": "Skarnbassen",
+        "en": "The Dung Beetle"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/skarnbassen/dossier/001.html"
+    },
+    {
+      "id": "tante-tandpine",
+      "title": {
+        "da": "Tante Tandpine",
+        "en": "Auntie Toothache"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/tante-tandpine/dossier/001.html"
+    },
+    {
+      "id": "veirmoellen",
+      "title": {
+        "da": "Veirmøllen",
+        "en": "The Windmill"
+      }
+    },
+    {
+      "id": "vinden-fortaeller-om-valdemar-daae-og-hans-doettre",
+      "title": {
+        "da": "Vinden fortæller om Valdemar Daae og hans Døttre",
+        "en": "The Wind Tells about Valdemar Daae and His Daughters"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/dossier/001.html"
+    }
   ],
   "collections": [
-    { "id": "collin", "name": { "da": "Den Collinske Manuskriptsamling", "en": "The Collin Manuscript Collection" }, "institution": { "da": "Det Kgl. Bibliotek", "en": "Royal Danish Library" }, "match": "Collin" },
-    { "id": "nks", "name": { "da": "Ny Kongelig Samling", "en": "New Royal Collection" }, "institution": { "da": "Det Kgl. Bibliotek", "en": "Royal Danish Library" }, "match": "Ny Kongelige? Samling|\\bNKS\\b" },
-    { "id": "abrahams", "name": { "da": "Den Abrahamske Samling", "en": "The Abrahams Collection" }, "institution": { "da": "Det Kgl. Bibliotek", "en": "Royal Danish Library" }, "match": "Abraham" },
-    { "id": "hca-hus", "name": { "da": "H.C. Andersens Hus", "en": "Hans Christian Andersen's House" }, "institution": { "da": "Museum Odense", "en": "Museum Odense" }, "match": "H\\.C\\. Andersens Hus|\\bHCA[ /]XVIII\\b|Odense Bys Museer|Museum Odense" },
-    { "id": "knuthenborg", "name": { "da": "Knuthenborg Gods", "en": "Knuthenborg Estate" }, "institution": { "da": "Privateje", "en": "Private ownership" }, "match": "Knuthenborg" }
+    {
+      "id": "collin",
+      "name": {
+        "da": "Den Collinske Manuskriptsamling",
+        "en": "The Collin Manuscript Collection"
+      },
+      "institution": {
+        "da": "Det Kgl. Bibliotek",
+        "en": "Royal Danish Library"
+      },
+      "match": "Collin"
+    },
+    {
+      "id": "nks",
+      "name": {
+        "da": "Ny Kongelig Samling",
+        "en": "New Royal Collection"
+      },
+      "institution": {
+        "da": "Det Kgl. Bibliotek",
+        "en": "Royal Danish Library"
+      },
+      "match": "Ny Kongelige? Samling|\\bNKS\\b"
+    },
+    {
+      "id": "abrahams",
+      "name": {
+        "da": "Abrahams’ske Autograf- og Manuskriptsamling",
+        "en": "The Abrahams Autograph and Manuscript Collection"
+      },
+      "institution": {
+        "da": "Det Kgl. Bibliotek",
+        "en": "Royal Danish Library"
+      },
+      "match": "Abraham"
+    },
+    {
+      "id": "hca-hus",
+      "name": {
+        "da": "H.C. Andersens Hus",
+        "en": "Hans Christian Andersen's House"
+      },
+      "institution": {
+        "da": "Museum Odense",
+        "en": "Museum Odense"
+      },
+      "match": "H\\.C\\. Andersens Hus|\\bHCA[ /]XVIII\\b|Odense Bys Museer|Museum Odense"
+    },
+    {
+      "id": "knuthenborg",
+      "name": {
+        "da": "Knuthenborg Gods",
+        "en": "Knuthenborg Estate"
+      },
+      "institution": {
+        "da": "Privateje",
+        "en": "Private ownership"
+      },
+      "match": "Knuthenborg"
+    }
   ],
   "manuscripts": [
-    { "id": "iisjomfruen", "work": "iisjomfruen", "kind": "kladde" },
-    { "id": "kometen-skolemester", "work": "kometen", "kind": "forarbejde" },
-    { "id": "kometen-kladde1", "work": "kometen", "kind": "kladde" },
-    { "id": "kometen-kladde2", "work": "kometen", "kind": "kladde" },
-    { "id": "kometen-renskrift", "work": "kometen", "kind": "renskrift" },
-    { "id": "psychen-kladde", "work": "psychen", "kind": "kladde" },
     {
-      "id": "psychen-renskrift", "work": "psychen", "kind": "renskrift", "collection": "knuthenborg",
-      "name": { "da": "Renskriften af ”Psychen”", "en": "The fair copy of “Psychen”" },
+      "id": "iisjomfruen",
+      "work": "iisjomfruen",
+      "kind": "kladde"
+    },
+    {
+      "id": "kometen-skolemester",
+      "work": "kometen",
+      "kind": "forarbejde"
+    },
+    {
+      "id": "kometen-kladde1",
+      "work": "kometen",
+      "kind": "kladde"
+    },
+    {
+      "id": "kometen-kladde2",
+      "work": "kometen",
+      "kind": "kladde"
+    },
+    {
+      "id": "kometen-renskrift",
+      "work": "kometen",
+      "kind": "renskrift"
+    },
+    {
+      "id": "psychen-kladde",
+      "work": "psychen",
+      "kind": "kladde"
+    },
+    {
+      "id": "valdemar-daae-kladde",
+      "work": "vinden-fortaeller-om-valdemar-daae-og-hans-doettre"
+    },
+    {
+      "id": "psychen-renskrift",
+      "work": "psychen",
+      "kind": "renskrift",
+      "collection": "knuthenborg",
+      "name": {
+        "da": "Renskriften af ”Psychen”",
+        "en": "The fair copy of “Psychen”"
+      },
       "shelfmark": "Knuthenborg Gods, privateje",
       "withoutModel": {
         "rights": {

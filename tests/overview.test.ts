@@ -34,7 +34,8 @@ describe("overview by work and collection", () => {
     const o = makeOverview(catalogue(), register());
     expect(o.manuscripts.filter((m) => m.work === "kometen").map((m) => m.id)).toEqual(["kometen-skolemester", "kometen-kladde1", "kometen-kladde2", "kometen-renskrift"]);
     expect(o.manuscripts.filter((m) => m.work === "psychen")).toHaveLength(2);
-    expect(o.works.map((w) => w.id)).toEqual(["iisjomfruen", "kometen", "psychen"]);   // only works that have manuscripts here
+    expect(o.works.map((w) => w.id)).toEqual(expect.arrayContaining(["iisjomfruen", "kometen", "psychen"]));
+    for (const w of o.works) expect(o.manuscripts.some((m) => m.work === w.id), w.id).toBe(true);   // only works that have manuscripts here
   });
   it("finds work and collection from the id and the shelfmark, however the shelfmark is spelled", () => {
     const o = makeOverview([entry("anne-lisbeth-kladde", "Det Kgl. Bibliotek, Collin 36, 4°, II:52"), entry("hjertesorg", "KB, Abrahams 3, 3"),

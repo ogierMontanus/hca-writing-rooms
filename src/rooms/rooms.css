@@ -95,6 +95,7 @@
 .home .ov-chip { min-height: 2.1rem; padding: .2rem .7rem; border-radius: 999px; border-color: #c3cacb; }
 .home .ov-chip[aria-pressed="true"] { color: #fff; background: var(--teal); border-color: var(--teal); }
 .ov-n { margin-left: .4rem; font-size: .8125rem; opacity: .75; }
+.ov-filters select { min-height: 2.1rem; max-width: 100%; padding: .2rem .5rem; font: inherit; background: #fff; border: 1px solid #8d9698; border-radius: 3px; }
 .ov-filters input { min-height: 2.1rem; min-width: min(100%, 15rem); padding: .2rem .6rem; font: inherit; border: 1px solid #8d9698; border-radius: 3px; }
 .ov-filters .ov-status { flex-basis: 100%; }
 .ov-none[hidden] { display: none; }

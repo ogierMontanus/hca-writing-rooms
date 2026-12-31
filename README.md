@@ -224,7 +224,7 @@ The entrance shows each work with its title and the number of its manuscripts, n
 | `index.html#vaerker` | Each work, the number of its manuscripts, and the manuscripts; `#vaerker/<work>` goes to one work |
 | `index.html#samlinger` | Each collection (Collinske, Abrahamske, H.C. Andersens Hus …) with its manuscripts; `#samlinger/<collection>` goes to one |
 
-A collection with more than five manuscripts gets a filter menu: buttons for work and for kind (preparatory work, draft, fair copy, printer's copy), each with its number, and a search field for title and shelfmark.
+A collection with more than five manuscripts gets a filter menu: work (buttons, or a drop-down when there are more than eight works) and kind (preparatory work, draft, fair copy, printer's copy), each with its number, and a search field for title and shelfmark.
 
 Work and collection come from `src/data/register.json`, which is built into `manuscripts/overview.json`:
 

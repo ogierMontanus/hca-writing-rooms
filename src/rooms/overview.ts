@@ -8,6 +8,8 @@ import { ROOM_TEXTS } from "./texts";
 /** A collection with more than this many manuscripts gets a filter menu. */
 export const FILTER_FROM = 6;
 const MAX_STACK = 6;
+/** More works than this in a collection's filter menu: a drop-down instead of buttons. */
+const MAX_CHIPS = 8;
 
 const msLink = (lang: Lang, id: string) => `manuscript.html?${lang === "en" ? "lang=en&" : ""}ms=${id}`;
 const external = (href: string, text: string, lang: Lang, cls = "go") =>
@@ -115,6 +117,9 @@ function filters(mss: OverviewEntry[], o: Overview, lang: Lang, list: HTMLElemen
   };
   const workOptions = o.works.filter((w) => mss.some((m) => m.work === w.id)).map((w) => [w.id, w.title[lang], mss.filter((m) => m.work === w.id).length] as [string, string, number]);
   const kindOptions = KINDS.filter((k) => mss.some((m) => m.kind === k)).map((k) => [k, t.kinds[k] ?? k, mss.filter((m) => m.kind === k).length] as [string, string, number]);
+  // Many works: one drop-down rather than a wall of buttons.
+  const workSelect = h("select", { "aria-label": t.allWorks, "data-filter": "work", class: "ov-select", onchange: () => { state.work = workSelect.value; apply(); } },
+    h("option", { value: "" }, `${t.allWorks} (${mss.length})`), ...workOptions.map(([v, text, n]) => h("option", { value: v }, `${text} (${n})`)));
   const search = h("input", { type: "search", placeholder: t.search, "aria-label": t.search, "data-filter": "q", oninput: () => { state.q = search.value.trim().toLowerCase(); apply(); } });
   const text = (m: OverviewEntry) => `${m.name.da} ${m.name.en} ${m.shelfmark} ${o.works.find((w) => w.id === m.work)?.title[lang] ?? ""}`.toLowerCase();
   function apply(): void {
@@ -126,9 +131,9 @@ function filters(mss: OverviewEntry[], o: Overview, lang: Lang, list: HTMLElemen
     }
     status.textContent = t.shown(shown, mss.length); empty.hidden = shown > 0;
   }
-  function reset(): void { state.work = state.kind = state.q = ""; search.value = ""; menu.querySelectorAll("[data-filter][aria-pressed]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.value === ""))); apply(); }
+  function reset(): void { state.work = state.kind = state.q = ""; search.value = ""; workSelect.value = ""; menu.querySelectorAll("[data-filter][aria-pressed]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.value === ""))); apply(); }
   const menu = h("div", { class: "ov-filters" }, h("p", { class: "ov-label" }, t.filter),
-    ...(workOptions.length > 1 ? [group(t.allWorks, "work", t.allWorks, workOptions)] : []),
+    ...(workOptions.length > MAX_CHIPS ? [workSelect] : workOptions.length > 1 ? [group(t.allWorks, "work", t.allWorks, workOptions)] : []),
     ...(kindOptions.length > 1 ? [group(t.allKinds, "kind", t.allKinds, kindOptions)] : []), search, status, empty);
   apply();
   return menu;

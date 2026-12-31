@@ -422,10 +422,12 @@
     265.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0001.tif/0,0,8064,10619/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0001.tif/0,0,8064,10619/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskriften/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0002.tif/83,0,8173,10577/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0002.tif/83,0,8173,10577/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskriften/facs/002.html"
    },
    "status": {
     "outline": "measured",
@@ -828,10 +830,12 @@
     265.0
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0003.tif/0,54,8011,10468/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0003.tif/0,54,8011,10468/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskriften/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0004.tif/101,0,8153,10593/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644262405763_0004.tif/101,0,8153,10593/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/kometen/kometen_renskriften/facs/004.html"
    },
    "status": {
     "outline": "measured",

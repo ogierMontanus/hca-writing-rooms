@@ -468,10 +468,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0001.tif/0,94,8588,13354/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0001.tif/0,94,8588,13354/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0002.tif/94,94,8236,13300/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0002.tif/94,94,8236,13300/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/002.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +876,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0003.tif/0,69,8123,13200/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0003.tif/0,69,8123,13200/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0004.tif/100,100,8252,13302/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0004.tif/100,100,8252,13302/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -1280,10 +1284,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0005.tif/0,94,8042,13068/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0005.tif/0,94,8042,13068/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0006.tif/94,119,8208,13288/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0006.tif/94,119,8208,13288/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -1686,10 +1692,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0011.tif/0,50,8005,13009/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0011.tif/0,50,8005,13009/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0014.tif/131,112,8187,13304/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0014.tif/131,112,8187,13304/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -1855,10 +1863,12 @@
     294.87
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0007.tif/65,10082,8090,1356/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0007.tif/65,10082,8090,1356/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0011.tif/3087,2187,956,956/400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0011.tif/3087,2187,956,956/400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/007.html"
    },
    "description": {
     "da": "Lappens bagside er ikke fotograferet. Den er her vist som blankt papir.",
@@ -1908,10 +1918,12 @@
     336.92
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0009.tif/28,12342,8006,695/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0009.tif/28,12342,8006,695/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/010.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0010.tif/69,0,8098,819/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0010.tif/69,0,8098,819/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/011.html"
    }
   },
   {
@@ -1965,10 +1977,12 @@
     71.29
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0012.tif/238,0,8062,2925/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0012.tif/238,0,8062,2925/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0013.tif/0,0,8038,3188/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0013.tif/0,0,8038,3188/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/014.html"
    }
   },
   {
@@ -2355,10 +2369,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0015.tif/0,94,8081,13132/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0015.tif/0,94,8081,13132/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0016.tif/94,94,8240,13353/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0016.tif/94,94,8240,13353/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -2761,10 +2777,12 @@
     338
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0019.tif/0,88,8044,13071/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0019.tif/0,88,8044,13071/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/017.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0019.tif/6012,11875,963,963/400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0019.tif/6012,11875,963,963/400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/017.html"
    },
    "status": {
     "outline": "derived",
@@ -2830,10 +2848,12 @@
     117.98
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0017.tif/164,3788,7812,853/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0017.tif/164,3788,7812,853/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/018.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0018.tif/0,0,7800,1068/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261005763_0018.tif/0,0,7800,1068/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/tante-tandpine/tante-tandpine_renskrift_trykmanuskript/facs/019.html"
    }
   }
  ]

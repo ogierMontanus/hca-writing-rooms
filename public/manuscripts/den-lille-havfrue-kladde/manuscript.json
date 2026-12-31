@@ -468,10 +468,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax003.tif/0,0,1250,1577/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax003.tif/0,0,1250,1577/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax004.tif/0,0,1250,1517/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax004.tif/0,0,1250,1517/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +876,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_cut.tif/0,0,1250,1569/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_cut.tif/0,0,1250,1569/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006.tif/0,0,1250,1521/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006.tif/0,0,1250,1521/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -959,10 +963,12 @@
     236.65
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_overklaebning.tif/24,21,1226,1184/1226,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_overklaebning.tif/24,21,1226,1184/1226,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_overklaebning_bagside.tif/0,0,1097,1037/1097,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax005_overklaebning_bagside.tif/0,0,1097,1037/1097,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/009.html"
    }
   },
   {
@@ -1048,10 +1054,12 @@
     220.51
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006_overklaebning.tif/22,0,1228,578/1228,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006_overklaebning.tif/22,0,1228,578/1228,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006_overklaebning_bagside.tif/0,0,2104,665/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax006_overklaebning_bagside.tif/0,0,2104,665/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/012.html"
    }
   },
   {
@@ -1438,10 +1446,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax007.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax007.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax008.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax008.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/014.html"
    },
    "status": {
     "outline": "derived",
@@ -1844,10 +1854,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax009.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax009.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax010.tif/0,0,1250,1577/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax010.tif/0,0,1250,1577/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -2250,10 +2262,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax011.tif/0,0,1250,1565/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax011.tif/0,0,1250,1565/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/017.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax012.tif/0,0,1250,1560/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax012.tif/0,0,1250,1560/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -2656,10 +2670,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax013.tif/0,0,1250,1558/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax013.tif/0,0,1250,1558/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax014.tif/0,0,1250,1570/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax014.tif/0,0,1250,1570/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/020.html"
    },
    "status": {
     "outline": "derived",
@@ -3062,10 +3078,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax015.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax015.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax016.tif/0,0,1250,1558/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax016.tif/0,0,1250,1558/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/022.html"
    },
    "status": {
     "outline": "derived",
@@ -3468,10 +3486,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax017.tif/0,0,1250,1549/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax017.tif/0,0,1250,1549/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/023.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax018.tif/0,0,1250,1560/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax018.tif/0,0,1250,1560/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/024.html"
    },
    "status": {
     "outline": "derived",
@@ -3874,10 +3894,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax019.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax019.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/025.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax020.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax020.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/026.html"
    },
    "status": {
     "outline": "derived",
@@ -4280,10 +4302,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax021.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax021.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/027.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax022.tif/0,0,1250,1568/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax022.tif/0,0,1250,1568/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/028.html"
    },
    "status": {
     "outline": "derived",
@@ -4686,10 +4710,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax023.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax023.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/029.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax024.tif/0,0,1250,1558/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax024.tif/0,0,1250,1558/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/030.html"
    },
    "status": {
     "outline": "derived",
@@ -5092,10 +5118,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax025.tif/0,0,1250,1549/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax025.tif/0,0,1250,1549/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/031.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax026.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax026.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/032.html"
    },
    "status": {
     "outline": "derived",
@@ -5498,10 +5526,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax027.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax027.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/033.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax028.tif/0,0,1250,1554/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax028.tif/0,0,1250,1554/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/034.html"
    },
    "status": {
     "outline": "derived",
@@ -5904,10 +5934,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax029.tif/0,0,1250,1575/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax029.tif/0,0,1250,1575/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/035.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax030.tif/0,0,1250,1551/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax030.tif/0,0,1250,1551/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/036.html"
    },
    "status": {
     "outline": "derived",
@@ -6310,10 +6342,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax031.tif/0,0,1250,1581/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax031.tif/0,0,1250,1581/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/037.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax032.tif/0,0,1250,1541/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax032.tif/0,0,1250,1541/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/038.html"
    },
    "status": {
     "outline": "derived",
@@ -6716,10 +6750,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax033.tif/48,0,1202,1521/1202,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax033.tif/48,0,1202,1521/1202,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/039.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax034.tif/0,0,1250,1521/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax034.tif/0,0,1250,1521/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/040.html"
    },
    "status": {
     "outline": "derived",
@@ -7122,10 +7158,12 @@
     315
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax035.tif/0,0,1250,1558/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax035.tif/0,0,1250,1558/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/041.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax036.tif/0,0,1250,1562/1250,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/OBM-HCA-XVIII-58-A_fax036.tif/0,0,1250,1562/1250,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/den-lille-havfrue/den-lille-havfrue_kladde_trykmanuskript/facs/042.html"
    },
    "status": {
     "outline": "derived",

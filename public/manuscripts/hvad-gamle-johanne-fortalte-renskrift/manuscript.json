@@ -468,10 +468,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0001.tif/0,100,8289,10536/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0001.tif/0,100,8289,10536/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0002.tif/125,75,8421,10684/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0002.tif/125,75,8421,10684/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/002.html"
    },
    "status": {
     "outline": "derived",
@@ -874,10 +876,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0003.tif/0,112,8423,10698/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0003.tif/0,112,8423,10698/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0004.tif/125,94,8252,10488/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0004.tif/125,94,8252,10488/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/004.html"
    },
    "status": {
     "outline": "derived",
@@ -1280,10 +1284,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0005.tif/0,81,8250,10486/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0005.tif/0,81,8250,10486/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0006.tif/100,100,8443,10678/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0006.tif/100,100,8443,10678/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -1686,10 +1692,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0007.tif/0,81,8226,10456/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0007.tif/0,81,8226,10456/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0010.tif/194,62,8398,10664/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0010.tif/194,62,8398,10664/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -1763,10 +1771,12 @@
     271.64
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0008.tif/150,0,8335,10723/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0008.tif/150,0,8335,10723/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/008.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0009.tif/0,0,8152,10665/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0009.tif/0,0,8152,10665/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/009.html"
    }
   },
   {
@@ -2153,10 +2163,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0011.tif/0,63,8307,10558/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0011.tif/0,63,8307,10558/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0012.tif/106,75,8450,10668/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0012.tif/106,75,8450,10668/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -2559,10 +2571,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0013.tif/0,75,8308,10559/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0013.tif/0,75,8308,10559/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0014.tif/113,94,8394,10669/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0014.tif/113,94,8394,10669/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/014.html"
    },
    "status": {
     "outline": "derived",
@@ -2965,10 +2979,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0015.tif/0,94,8326,10582/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0015.tif/0,94,8326,10582/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/015.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0016.tif/119,75,8414,10695/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0016.tif/119,75,8414,10695/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/016.html"
    },
    "status": {
     "outline": "derived",
@@ -3371,10 +3387,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0017.tif/0,75,8295,10543/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0017.tif/0,75,8295,10543/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/017.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0018.tif/94,106,8372,10642/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0018.tif/94,106,8372,10642/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -3777,10 +3795,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0019.tif/0,88,8365,10632/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0019.tif/0,88,8365,10632/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0020.tif/150,81,8452,10710/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0020.tif/150,81,8452,10710/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/020.html"
    },
    "status": {
     "outline": "derived",
@@ -4183,10 +4203,12 @@
     272
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0023.tif/0,63,8294,10542/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0023.tif/0,63,8294,10542/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0024.tif/131,88,8472,10709/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0024.tif/131,88,8472,10709/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/024.html"
    },
    "status": {
     "outline": "derived",
@@ -4440,10 +4462,12 @@
     206.58
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0021.tif/0,6192,8390,1925/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0021.tif/0,6192,8390,1925/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/022.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0022.tif/81,0,8129,1809/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644261605763_0022.tif/81,0,8129,1809/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/hvad-gamle-johanne-fortalte/hvad-gamle-johanne-fortalte_renskrift/facs/023.html"
    }
   }
  ]

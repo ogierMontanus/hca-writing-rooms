@@ -6,7 +6,8 @@ export type Point = [number, number];
 export type Box = [number, number, number, number];
 export type Certainty = "measured" | "derived" | "assumed";
 
-export interface Side { image: string; photo?: number }
+/** `page`: the same side in the edition on beta.auh.sdu.dk/opm, written by tools/link_opm.py. */
+export interface Side { image: string; photo?: number; page?: string }
 export interface HighlightEntry { text: string; boxes: Box[] }
 export interface Highlight { id: string; label: Text; side: "front" | "back"; image: string; entries: HighlightEntry[] }
 
@@ -98,6 +99,8 @@ export function parseManuscript(raw: unknown): Manuscript {
     need(isBox(p?.box), `${at}: box must be [x0, y0, x1, y1]`);
     need(p?.backBox === undefined || isBox(p.backBox), `${at}: backBox must be [x0, y0, x1, y1]`);
     if (p?.lost !== true) for (const side of ["front", "back"]) need(typeof p?.[side]?.image === "string", `${at}: ${side}.image is missing`);
+    for (const side of ["front", "back"])
+      need(p?.[side]?.page === undefined || /^https:\/\/\S+$/.test(p[side].page), `${at}: ${side}.page must be an https address`);
     need(p?.missing === undefined || (p.kind === "leaf" && Array.isArray(p.missing) && p.missing.length >= 4 && p.missing.every(isPair)), `${at}: missing needs four or more points, on a leaf`);
     for (const key of ["outline", "position", "order"])
       need(CERTAINTY.includes(p?.status?.[key]), `${at}: status.${key} must be ${CERTAINTY.join(", ")}`);

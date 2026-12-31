@@ -468,10 +468,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0005.tif/0,106,8509,10812/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0005.tif/0,106,8509,10812/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/005.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0006.tif/106,113,8633,10930/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0006.tif/106,113,8633,10930/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -549,10 +551,12 @@
     136.63
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0001.tif/0,0,8065,5424/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0001.tif/0,0,8065,5424/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0002.tif/0,0,7880,5366/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0002.tif/0,0,7880,5366/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/002.html"
    }
   },
   {
@@ -622,10 +626,12 @@
     70.8
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0003.tif/16,554,8209,2298/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0003.tif/16,554,8209,2298/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0004.tif/0,0,8058,2398/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0004.tif/0,0,8058,2398/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/004.html"
    }
   },
   {
@@ -1012,10 +1018,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0007.tif/0,138,8507,10809/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0007.tif/0,138,8507,10809/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0008.tif/106,100,8652,10973/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0008.tif/106,100,8652,10973/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/008.html"
    },
    "status": {
     "outline": "derived",
@@ -1418,10 +1426,12 @@
     277
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0009.tif/0,75,7967,10123/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0009.tif/0,75,7967,10123/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0010.tif/56,106,7857,9983/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643765905763_0010.tif/56,106,7857,9983/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/pigen-som-traadte-paa-broedet/pigen-som-traadte-paa-broedet_kladden-fragment/facs/010.html"
    },
    "status": {
     "outline": "derived",

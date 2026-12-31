@@ -468,10 +468,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0003.tif/0,1619,8545,10896/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0003.tif/0,1619,8545,10896/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/003.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0004.tif/75,144,8674,11010/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0004.tif/75,144,8674,11010/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/006.html"
    },
    "status": {
     "outline": "derived",
@@ -533,10 +535,12 @@
     41.94
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0001.tif/343,169,7910,1577/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0001.tif/343,169,7910,1577/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0003.tif/6094,2350,976,975/400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0003.tif/6094,2350,976,975/400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/003.html"
    },
    "description": {
     "da": "Lappens bagside er ikke fotograferet. Den er her vist som blankt papir.",
@@ -586,10 +590,12 @@
     250.85
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0001.tif/75,5534,8462,4394/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0001.tif/75,5534,8462,4394/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/001.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0002.tif/81,0,8591,4630/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0002.tif/81,0,8591,4630/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/002.html"
    }
   },
   {
@@ -976,10 +982,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0005.tif/0,125,8506,10847/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0005.tif/0,125,8506,10847/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/007.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0006.tif/112,81,8704,10982/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0006.tif/112,81,8704,10982/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/008.html"
    },
    "status": {
     "outline": "derived",
@@ -1382,10 +1390,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0007.tif/0,94,8472,10804/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0007.tif/0,94,8472,10804/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/009.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0008.tif/94,100,8660,11000/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0008.tif/94,100,8660,11000/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/010.html"
    },
    "status": {
     "outline": "derived",
@@ -1788,10 +1798,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0009.tif/0,87,8542,10794/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0009.tif/0,87,8542,10794/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/011.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0010.tif/119,69,8694,10986/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0010.tif/119,69,8694,10986/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/012.html"
    },
    "status": {
     "outline": "derived",
@@ -2194,10 +2206,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0013.tif/0,94,8464,10696/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0013.tif/0,94,8464,10696/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/013.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0016.tif/112,100,8636,10912/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0016.tif/112,100,8636,10912/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/018.html"
    },
    "status": {
     "outline": "derived",
@@ -2271,10 +2285,12 @@
     158.74
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0011.tif/0,3129,8566,3066/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0011.tif/0,3129,8566,3066/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/014.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0012.tif/94,0,8427,3295/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0012.tif/94,0,8427,3295/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/015.html"
    }
   },
   {
@@ -2336,10 +2352,12 @@
     112.23
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0014.tif/20,0,8711,4518/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0014.tif/20,0,8711,4518/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/016.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0015.tif/0,0,8375,4788/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0015.tif/0,0,8375,4788/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/017.html"
    }
   },
   {
@@ -2726,10 +2744,12 @@
     278
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0019.tif/0,94,8474,10806/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0019.tif/0,94,8474,10806/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/021.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0020.tif/100,88,8632,10989/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0020.tif/100,88,8632,10989/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/022.html"
    },
    "status": {
     "outline": "derived",
@@ -2819,10 +2839,12 @@
     61.73
    ],
    "front": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0017.tif/0,0,7916,2502/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0017.tif/0,0,7916,2502/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/019.html"
    },
    "back": {
-    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0018.tif/63,0,7906,2587/1400,/0/default.jpg"
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123643766105763_0018.tif/63,0,7906,2587/1400,/0/default.jpg",
+    "page": "https://beta.auh.sdu.dk/opm/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/vinden-fortaeller-om-valdemar-daae-og-hans-doettre_kladde_hvad-vinden-fortalte/facs/020.html"
    }
   }
  ]

@@ -187,6 +187,15 @@ test("missing data gives a message, not an empty page", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveText("Manuskriptet kunne ikke hentes. Kontrollér forbindelsen, og indlæs siden igen.");
 });
 
+test("links each side to its page in the edition, in a new tab", async ({ page }) => {
+  await open(page);
+  const links = page.locator(".mv-edition a");
+  await expect(links).toHaveCount(8);
+  await expect(links.first()).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html");
+  for (const a of await links.all()) { await expect(a).toHaveAttribute("target", "_blank"); await expect(a).toHaveAttribute("rel", "noopener"); }
+  await expect(page.locator(".mv-edition").first()).toHaveText("Faksimile på beta.auh.sdu.dk/opm: forside · bagside");
+});
+
 test("a missing image is named", async ({ page }) => {
   await page.route("**/B-back.jpg", (r) => r.abort());
   await page.goto("/manuscript.html");
@@ -199,15 +208,6 @@ test("reduced motion moves in one step", async ({ page }) => {
   await open(page);
   await act(page, "next").click();
   await expect(status(page)).toContainText("bagside", { timeout: 1000 });
-});
-
-test("links each side to its page in the edition, in a new tab", async ({ page }) => {
-  await open(page);
-  const links = page.locator(".mv-edition a");
-  await expect(links).toHaveCount(8);
-  await expect(links.first()).toHaveAttribute("href", "https://beta.auh.sdu.dk/opm/iisjomfruen/iisjomfruen_kladden/facs/001.html");
-  for (const a of await links.all()) { await expect(a).toHaveAttribute("target", "_blank"); await expect(a).toHaveAttribute("rel", "noopener"); }
-  await expect(page.locator(".mv-edition").first()).toHaveText("Faksimile på beta.auh.sdu.dk/opm: forside · bagside");
 });
 
 test("can be embedded, closed and opened again", async ({ page }) => {

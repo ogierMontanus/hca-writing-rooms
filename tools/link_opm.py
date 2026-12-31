@@ -28,6 +28,9 @@ BY_LABEL = {
         68: "13 recto, indklæbning", 69: "13 recto, indklæbning, bagside",
     }),
 }
+# Manuscripts made by make_pasted.py whose photographs have other names than in the edition (facsMap in
+# tools/pasted_manuscripts.json): matched by the edition's name for the page, which is the TEI's pb/@n.
+BY_PASTED_LABEL = {"iisjomfruen-kladde": "iisjomfruen/iisjomfruen_kladden"}
 OUT = Path(__file__).resolve().parent.parent / "public" / "manuscripts"
 PB = re.compile(r'<pb-facs-link[^>]*\bfacs="([^"]+)"[^>]*>(.*?)</pb-facs-link>', re.S)
 
@@ -63,6 +66,16 @@ def editions():
                 for src in dict.fromkeys(re.findall(r'href="\.\./([^"/]+)/facs/001\.html"', html))]
 
 
+def pasted_labels(id):
+    """image -> pb/@n, from the facsMap of one manuscript in tools/pasted_manuscripts.json (first n wins)."""
+    config = json.loads((Path(__file__).resolve().parent / "pasted_manuscripts.json").read_text(encoding="utf-8"))
+    entry = next(e for e in config["manuscripts"] if e["id"] == id)
+    labels = {}
+    for key, image in entry.get("facsMap", {}).items():
+        labels.setdefault(image, key.split("|")[0])
+    return labels
+
+
 def main():
     by_image, by_label = {}, {}
     found_editions = editions()
@@ -82,7 +95,10 @@ def main():
                 s = p.get(side)
                 if not s:
                     continue
-                if m["id"] in BY_LABEL:
+                if m["id"] in BY_PASTED_LABEL:
+                    hit = re.search(r"/iiif/2/([^/]+\.tif)/", s["image"])
+                    url = by_label.get((BY_PASTED_LABEL[m["id"]], pasted_labels(m["id"]).get(hit and hit.group(1))))
+                elif m["id"] in BY_LABEL:
                     edition, labels = BY_LABEL[m["id"]]
                     url = by_label.get((edition, labels.get(s.get("photo"))))
                 else:

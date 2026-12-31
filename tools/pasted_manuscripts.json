@@ -1,0 +1,591 @@
+{
+  "manuscripts": [
+    {
+      "id": "abc-bogen-renskrift",
+      "tei": "data/works/abc-bogen/Collin-36-4o-II-39.xml",
+      "title": {
+        "da": "”ABC-Bogen”",
+        "en": "“ABC-Bogen” (The ABC Book)"
+      },
+      "name": {
+        "da": "Renskriften (fragment) til ”ABC-Bogen”",
+        "en": "The fair copy (fragment) of “ABC-Bogen”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”ABC-Bogen”",
+        "en": "H.C. Andersen: “ABC-Bogen” (The ABC Book)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:39",
+      "size": [
+        220,
+        278
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "on": {
+        "1 recto, overklæbning": "page"
+      }
+    },
+    {
+      "id": "anne-lisbeth-renskrift",
+      "tei": "data/works/anne-lisbeth/Collin_36-4o-II-52.xml",
+      "title": {
+        "da": "”Anne Lisbeth”",
+        "en": "“Anne Lisbeth”"
+      },
+      "name": {
+        "da": "Renskriften til ”Anne Lisbeth”",
+        "en": "The fair copy of “Anne Lisbeth”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Anne Lisbeth”",
+        "en": "H.C. Andersen: “Anne Lisbeth”"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:52",
+      "split": [
+        "6 verso, overklæbning (to sedler), forside"
+      ],
+      "size": [
+        219,
+        278
+      ],
+      "leaves": {
+        "1": null
+      },
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+    },
+    {
+      "id": "den-lille-havfrue-kladde",
+      "tei": "data/works/den-lille-havfrue/trykmanuskript_OBM-HCA-XVIII-58-A.xml",
+      "title": {
+        "da": "”Den lille Havfrue”",
+        "en": "“Den lille Havfrue” (The Little Mermaid)"
+      },
+      "name": {
+        "da": "Kladden til ”Den lille Havfrue”",
+        "en": "The draft of “Den lille Havfrue”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Den lille Havfrue”",
+        "en": "H.C. Andersen: “Den lille Havfrue” (The Little Mermaid)"
+      },
+      "shelfmark": "H.C. Andersens Hus, Odense, HCA XVIII 58 A",
+      "paginated": true,
+      "size": [
+        249,
+        315
+      ],
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+    },
+    {
+      "id": "den-lille-idas-blomster-kladde",
+      "tei": "data/works/den-lille-idas-blomster/Collin-36-I-4.xml",
+      "title": {
+        "da": "”Den lille Idas Blomster”",
+        "en": "“Den lille Idas Blomster” (Little Ida's Flowers)"
+      },
+      "name": {
+        "da": "Kladden til ”Den lille Idas Blomster”",
+        "en": "The draft of “Den lille Idas Blomster”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Den lille Idas Blomster”",
+        "en": "H.C. Andersen: “Den lille Idas Blomster” (Little Ida's Flowers)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, I:4",
+      "clip": {
+        "1 verso, overklæbning": [
+          25,
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "den-store-soeslange-kladde",
+      "tei": "data/works/den-store-soeslange/Collin-36-4o-IV-24.xml",
+      "title": {
+        "da": "”Den store Søslange”",
+        "en": "“Den store Søslange” (The Great Sea Serpent)"
+      },
+      "name": {
+        "da": "Kladden til ”Den store Søslange”",
+        "en": "The draft of “Den store Søslange”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Den store Søslange”",
+        "en": "H.C. Andersen: “Den store Søslange” (The Great Sea Serpent)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, IV:122",
+      "size": [
+        214,
+        268
+      ],
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "leaves": {
+        "3": [
+          212,
+          268
+        ],
+        "4": [
+          210,
+          268
+        ],
+        "5": [
+          210,
+          268
+        ]
+      },
+      "loose": {
+        "3 verso, 1. overklæbning, forside": {
+          "at": [
+            2,
+            134
+          ],
+          "description": {
+            "da": "Stor overklæbning, der dækker den nederste halvdel af bl. 3v og når et godt stykke ned under bladet; i dag foldet vandret ca. 180 mm nede. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen.",
+            "en": "A large slip covering the lower half of leaf 3v and reaching well below the leaf; today folded across about 180 mm down. It was photographed on its own, so its place follows the manuscript description."
+          }
+        }
+      },
+      "drop": {
+        "4 recto, overklæbning, forside|99123644261905763_0011.tif": "the slip called “4a” (223 × 57 mm); the manuscript description does not say where on 4 recto it sat"
+      },
+      "over": {
+        "3 verso, 2. overklæbning, forside": true
+      },
+      "corner": {
+        "5 verso, overklæbning, forside": true
+      }
+    },
+    {
+      "id": "det-nye-aarhundredes-musa-kladde-c",
+      "tei": "data/works/det-nye-aarhundredes-musa/Collin-36-4o-III-80.xml",
+      "title": {
+        "da": "”Det nye Aarhundredes Musa”",
+        "en": "“Det nye Aarhundredes Musa” (The Muse of the New Century)"
+      },
+      "name": {
+        "da": "Kladde C til ”Det nye Aarhundredes Musa”",
+        "en": "Draft C of “Det nye Aarhundredes Musa”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Det nye Aarhundredes Musa”",
+        "en": "H.C. Andersen: “Det nye Aarhundredes Musa” (The Muse of the New Century)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:80",
+      "size": [
+        215,
+        275
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "facs": [
+        {
+          "n": "2 verso, overklæbning, forsiden",
+          "was": "99123644667105763_0006_cut.tif",
+          "is": "99123644667105763_0006.tif",
+          "why": "the cut-out is not on the image server; the whole photograph is"
+        },
+        {
+          "n": "3 recto, overklæbning, forsiden",
+          "was": "99123644667105763_0009_cut.tif",
+          "is": "99123644667105763_0009.tif",
+          "why": "the cut-out is not on the image server; the whole photograph is"
+        }
+      ],
+      "place": {
+        "1 recto, overklæbninger, forside": [
+          [
+            1,
+            24,
+            213,
+            138
+          ],
+          [
+            3,
+            115,
+            210,
+            160
+          ]
+        ]
+      },
+      "over": {
+        "1 recto, overklæbninger, forside": true
+      },
+      "clip": {
+        "2 verso, overklæbning, forsiden": [
+          55,
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "det-nye-aarhundredes-musa-renskrift",
+      "tei": "data/works/det-nye-aarhundredes-musa/Collin-36-4o-III-81.xml",
+      "title": {
+        "da": "”Det nye Aarhundredes Musa”",
+        "en": "“Det nye Aarhundredes Musa” (The Muse of the New Century)"
+      },
+      "name": {
+        "da": "Renskriften til ”Det nye Aarhundredes Musa”",
+        "en": "The fair copy of “Det nye Aarhundredes Musa”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Det nye Aarhundredes Musa”",
+        "en": "H.C. Andersen: “Det nye Aarhundredes Musa” (The Muse of the New Century)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:81",
+      "size": [
+        228,
+        269
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+    },
+    {
+      "id": "et-godt-humeur-kladde",
+      "tei": "data/works/et-godt-humeur/Collin-36-4o-I-26.xml",
+      "title": {
+        "da": "”Et godt Humeur”",
+        "en": "“Et godt Humeur” (A Good Temper)"
+      },
+      "name": {
+        "da": "Kladden til ”Et godt Humeur”",
+        "en": "The draft of “Et godt Humeur”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Et godt Humeur”",
+        "en": "H.C. Andersen: “Et godt Humeur” (A Good Temper)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, I:26",
+      "corner": {
+        "2 verso, overklæbning, forsiden": true
+      }
+    },
+    {
+      "id": "hjertesorg-renskrift",
+      "tei": "data/works/hjertesorg/Abrahams-3-3.xml",
+      "title": {
+        "da": "”Hjertesorg”",
+        "en": "“Hjertesorg” (Heartache)"
+      },
+      "name": {
+        "da": "Renskriften (?) til ”Hjertesorg”",
+        "en": "The fair copy (?) of “Hjertesorg”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Hjertesorg”",
+        "en": "H.C. Andersen: “Hjertesorg” (Heartache)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Abrahams’ske Autograf- og Manuskriptsamling 3, nr. 3 (?)",
+      "on": {
+        "1 recto, overklæbning, forsiden": "page"
+      }
+    },
+    {
+      "id": "hvad-gamle-johanne-fortalte-renskrift",
+      "tei": "data/works/hvad-gamle-johanne-fortalte/Collin-36-4o-IV-124.xml",
+      "title": {
+        "da": "”Hvad gamle Johanne fortalte”",
+        "en": "“Hvad gamle Johanne fortalte” (What Old Johanne Told)"
+      },
+      "name": {
+        "da": "Renskriften til ”Hvad gamle Johanne fortalte”",
+        "en": "The fair copy of “Hvad gamle Johanne fortalte”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Hvad gamle Johanne fortalte”",
+        "en": "H.C. Andersen: “Hvad gamle Johanne fortalte” (What Old Johanne Told)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, IV:124",
+      "size": [
+        214,
+        272
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "corner": {
+        "4 verso, overklæbning, forsiden": true
+      }
+    },
+    {
+      "id": "iisjomfruen-renskrift",
+      "tei": "data/works/iisjomfruen/renskrift_HCA-XVIII-79-A.xml",
+      "title": {
+        "da": "”Iisjomfruen”",
+        "en": "“Iisjomfruen” (The Ice Maiden)"
+      },
+      "name": {
+        "da": "Renskriften til ”Iisjomfruen”",
+        "en": "The fair copy of “Iisjomfruen”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Iisjomfruen”",
+        "en": "H.C. Andersen: “Iisjomfruen” (The Ice Maiden)"
+      },
+      "shelfmark": "H.C. Andersens Hus, Odense, HCA XVIII 79 A",
+      "size": [
+        216,
+        276
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "loose": {
+        "25 recto, overklæbende": {
+          "at": [
+            0,
+            0
+          ],
+          "width": 215,
+          "description": {
+            "da": "Stor overklæbning (215 × 156–160 mm), som har dækket den øverste halvdel af siden; i dag fastgjort med en fals. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen.",
+            "en": "A large slip (215 × 156–160 mm) that covered the upper half of the page; today it hangs on a guard. It was photographed on its own, so its place follows the manuscript description."
+          }
+        }
+      }
+    },
+    {
+      "id": "lille-claus-og-store-claus-kladde",
+      "tei": "data/works/lille-claus-og-store-claus/Collin-36-4o-I-2.xml",
+      "title": {
+        "da": "”Lille Claus og store Claus”",
+        "en": "“Lille Claus og store Claus” (Little Claus and Big Claus)"
+      },
+      "name": {
+        "da": "Kladden (fragment) til ”Lille Claus og store Claus”",
+        "en": "The draft (fragment) of “Lille Claus og store Claus”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Lille Claus og store Claus”",
+        "en": "H.C. Andersen: “Lille Claus og store Claus” (Little Claus and Big Claus)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, I:2"
+    },
+    {
+      "id": "pigen-som-traadte-paa-broedet-kladde",
+      "tei": "data/works/pigen-som-traadte-paa-broedet/Collin-36-4o-II-47.xml",
+      "title": {
+        "da": "”Pigen, som traadte paa Brødet”",
+        "en": "“Pigen, som traadte paa Brødet” (The Girl Who Trod on the Loaf)"
+      },
+      "name": {
+        "da": "Kladden (fragment) til ”Pigen, som traadte paa Brødet”",
+        "en": "The draft (fragment) of “Pigen, som traadte paa Brødet”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Pigen, som traadte paa Brødet”",
+        "en": "H.C. Andersen: “Pigen, som traadte paa Brødet” (The Girl Who Trod on the Loaf)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:47",
+      "size": [
+        218,
+        277
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "corner": {
+        "1 recto, 1. overklæbning, forsiden": true
+      }
+    },
+    {
+      "id": "skarnbassen-trykmanuskript",
+      "tei": "data/works/skarnbassen/Collin-36-4-III-71.xml",
+      "title": {
+        "da": "”Skarnbassen”",
+        "en": "“Skarnbassen” (The Dung Beetle)"
+      },
+      "name": {
+        "da": "Trykmanuskriptet til ”Skarnbassen”",
+        "en": "The printer's copy of “Skarnbassen”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Skarnbassen”",
+        "en": "H.C. Andersen: “Skarnbassen” (The Dung Beetle)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, III:71",
+      "size": [
+        216,
+        277
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+    },
+    {
+      "id": "tante-tandpine-renskrift",
+      "tei": "data/works/tante-tandpine/Collin-36-4o-IV-128.xml",
+      "title": {
+        "da": "”Tante Tandpine”",
+        "en": "“Tante Tandpine” (Auntie Toothache)"
+      },
+      "name": {
+        "da": "Renskriften til ”Tante Tandpine”",
+        "en": "The fair copy of “Tante Tandpine”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Tante Tandpine”",
+        "en": "H.C. Andersen: “Tante Tandpine” (Auntie Toothache)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, IV:128",
+      "size": [
+        208,
+        338
+      ],
+      "leaves": {},
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "clip": {
+        "4 recto, 1. overklæbning, forsiden": [
+          36,
+          "top"
+        ],
+        "4 verso, overklæbning, forsiden": [
+          72,
+          "top"
+        ]
+      },
+      "blankVerso": [
+        "6"
+      ],
+      "place": {
+        "6 recto, overklæbning, forsiden": [
+          4,
+          96,
+          202,
+          22
+        ],
+        "4 recto, 2. overklæbning, forsiden": [
+          0,
+          319,
+          208,
+          18
+        ]
+      }
+    },
+    {
+      "id": "veirmoellen-renskrift",
+      "tei": "data/works/veirmoellen/veirmoellen_Collin-37-4o.xml",
+      "title": {
+        "da": "”Veirmøllen”",
+        "en": "“Veirmøllen” (The Windmill)"
+      },
+      "name": {
+        "da": "Renskriften til ”Veirmøllen”",
+        "en": "The fair copy of “Veirmøllen”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Veirmøllen”",
+        "en": "H.C. Andersen: “Veirmøllen” (The Windmill)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 37, 4°"
+    },
+    {
+      "id": "valdemar-daae-kladde",
+      "tei": "data/works/vinden-fortaeller-om-valdemar-daae-og-hans-doettre/Collin_36-4o-II-45.xml",
+      "title": {
+        "da": "”Hvad Vinden fortalte om Valdemar Daae og hans Døttre”",
+        "en": "“Hvad Vinden fortalte om Valdemar Daae og hans Døttre” (What the Wind Told about Valdemar Daae and His Daughters)"
+      },
+      "name": {
+        "da": "Kladden til ”Hvad Vinden fortalte om Valdemar Daae og hans Døttre”",
+        "en": "The draft of “Hvad Vinden fortalte om Valdemar Daae og hans Døttre”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Hvad Vinden fortalte om Valdemar Daae og hans Døttre”",
+        "en": "H.C. Andersen: “Hvad Vinden fortalte om Valdemar Daae og hans Døttre” (What the Wind Told about Valdemar Daae and His Daughters)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Collinske Samling 36, 4°, II:45",
+      "size": [
+        218,
+        278
+      ],
+      "leaves": {
+        "4": [
+          220,
+          278
+        ],
+        "5": [
+          220,
+          278
+        ]
+      },
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "clip": {
+        "5 recto, overklæbning, forsiden": [
+          80,
+          "top"
+        ],
+        "5 verso, overklæbning, forsiden": [
+          115,
+          "top"
+        ]
+      },
+      "place": {
+        "1 recto, 2. overklæbning, forsiden": [
+          8,
+          2,
+          202,
+          40
+        ],
+        "1 recto, 1. overklæbning, forsiden": [
+          1,
+          139,
+          216,
+          112
+        ]
+      },
+      "blankBack": {
+        "1 recto, 2. overklæbning, forsiden": true
+      },
+      "select": {
+        "1 recto": "0,1618,8551,11000"
+      }
+    },
+    {
+      "id": "hyrdinden-og-skorsteensfeieren-trykmanuskript",
+      "tei": "data/works/hyrdinden-og-skorsteensfeieren/renskrift_Abraham_3-1.xml",
+      "title": {
+        "da": "”Hyrdinden og Skorsteensfeieren”",
+        "en": "“Hyrdinden og Skorsteensfeieren” (The Shepherdess and the Chimney Sweep)"
+      },
+      "name": {
+        "da": "Trykmanuskriptet til ”Hyrdinden og Skorsteensfeieren”",
+        "en": "The printer's copy of “Hyrdinden og Skorsteensfeieren”"
+      },
+      "work": {
+        "da": "H.C. Andersen: ”Hyrdinden og Skorsteensfeieren”",
+        "en": "H.C. Andersen: “Hyrdinden og Skorsteensfeieren” (The Shepherdess and the Chimney Sweep)"
+      },
+      "shelfmark": "Det Kgl. Bibliotek, Abrahams’ske Autograf- og Manuskriptsamling 3, nr. 1",
+      "size": [
+        210,
+        270
+      ],
+      "sizeSource": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)",
+      "loose": {
+        "2 verso, overklæbende": {
+          "at": [
+            0,
+            "bottom"
+          ],
+          "description": {
+            "da": "Overklæbning nederst på bl. 2v med den omskrevne slutning, i dag løsnet; den har været fastgjort med seks klatter lak. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen (”nederst på bl. 2v”).",
+            "en": "A slip at the foot of leaf 2v with the rewritten ending, now loose; it was fixed with six dabs of wax. Photographed on its own, so its place follows the manuscript description (“at the foot of 2v”)."
+          }
+        }
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "psychen-renskrift",
+      "why": "Knuthenborg: Nils 31-12-2026, ingen 3D-model for manuskripter fra Knuthenborg og amerikanske samlinger (ophavsret hos institutionen)"
+    },
+    {
+      "id": "iisjomfruen-kladde",
+      "why": "De fleste fotografier i TEI'en (Collin_ms-2_036_lll_082_*) er kun 105-1250 px brede; sedlerne kan ikke findes pålideligt. Kræver de fulde KB-fotografier."
+    },
+    {
+      "id": "paradisets-have-kladde",
+      "why": "Ingen af sedlerne kunne placeres: fotografierne af 2r/2v (76A4265_cut, 76A4266_cut) findes ikke på billedserveren, og seddelfotografierne passer ikke på sidefotografierne."
+    }
+  ]
+}

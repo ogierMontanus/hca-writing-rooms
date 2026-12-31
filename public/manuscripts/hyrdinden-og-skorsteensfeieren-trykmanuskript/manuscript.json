@@ -1,0 +1,981 @@
+{
+ "format": 1,
+ "id": "hyrdinden-og-skorsteensfeieren-trykmanuskript",
+ "title": {
+  "da": "”Hyrdinden og Skorsteensfeieren”",
+  "en": "“Hyrdinden og Skorsteensfeieren” (The Shepherdess and the Chimney Sweep)"
+ },
+ "name": {
+  "da": "Trykmanuskriptet til ”Hyrdinden og Skorsteensfeieren”",
+  "en": "The printer's copy of “Hyrdinden og Skorsteensfeieren”"
+ },
+ "summary": {
+  "da": "2 blade med 1 overklæbning.",
+  "en": "2 leaves with 1 pasted slip."
+ },
+ "shelfmark": "Det Kgl. Bibliotek, Abrahams’ske Autograf- og Manuskriptsamling 3, nr. 1",
+ "units": "mm",
+ "thickness": {
+  "value": 0.1,
+  "status": "assumed"
+ },
+ "about": {
+  "work": {
+   "da": "H.C. Andersen: ”Hyrdinden og Skorsteensfeieren”",
+   "en": "H.C. Andersen: “Hyrdinden og Skorsteensfeieren” (The Shepherdess and the Chimney Sweep)"
+  },
+  "paragraphs": [],
+  "stages": [
+   {
+    "title": {
+     "da": "Under overklæbningen",
+     "en": "Beneath the slip"
+    },
+    "place": {
+     "da": "Blad 2 verso",
+     "en": "Leaf 2 verso"
+    },
+    "text": {
+     "da": "Teksten, som Andersen dækkede til.",
+     "en": "The text that Andersen covered."
+    },
+    "show": {
+     "piece": "slip-2v",
+     "lifted": true
+    }
+   },
+   {
+    "title": {
+     "da": "Skrevet om på lappen",
+     "en": "Rewritten on the slip"
+    },
+    "place": {
+     "da": "Blad 2 verso",
+     "en": "Leaf 2 verso"
+    },
+    "text": {
+     "da": "Den nye tekst, klæbet hen over den gamle.",
+     "en": "The new text, pasted over the old."
+    },
+    "show": {
+     "piece": "slip-2v",
+     "lifted": false,
+     "marked": true
+    }
+   }
+  ],
+  "notes": [
+   {
+    "da": "Modellen er lavet maskinelt ud fra transskriptionens sideskift og fotografierne. Hver lap er fundet ved at sammenligne fotografiet med lappen på plads med fotografiet af siden under den; lappens omrids er kanten af det område, hvor de to fotografier er forskellige.",
+    "en": "The model was made by machine from the transcription's page breaks and the photographs. Each slip was found by comparing the photograph with the slip in place with the photograph of the page beneath it; the slip's outline is the edge of the area where the two differ."
+   },
+   {
+    "da": "Bladenes mål er efter manuskriptbeskrivelsen.",
+    "en": "The size of the leaves follows the manuscript description."
+   },
+   {
+    "da": "Lapperne drejer i modellen om ryggen sammen med bladet. I virkeligheden sidder de fleste i en fals eller var fæstnet med lim eller lak.",
+    "en": "In the model the slips turn at the spine with their leaf. In reality most hang on a guard or were fixed with glue or wax."
+   }
+  ],
+  "credit": {
+   "da": "Faksimiler: Det Kgl. Bibliotek, hentet fra billedserveren img.andersen.sdu.dk. Ikke gennemset af en redaktør.",
+   "en": "Facsimiles: Royal Danish Library, fetched from the image server img.andersen.sdu.dk. Not reviewed by an editor."
+  }
+ },
+ "pieces": [
+  {
+   "id": "leaf1",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 1",
+    "en": "Leaf 1"
+   },
+   "outline": [
+    [
+     0.0,
+     0.15
+    ],
+    [
+     14.77,
+     0.15
+    ],
+    [
+     23.38,
+     0.15
+    ],
+    [
+     32.0,
+     0.15
+    ],
+    [
+     40.62,
+     0.0
+    ],
+    [
+     49.08,
+     0.0
+    ],
+    [
+     57.69,
+     0.0
+    ],
+    [
+     66.31,
+     0.0
+    ],
+    [
+     74.92,
+     0.0
+    ],
+    [
+     83.54,
+     0.0
+    ],
+    [
+     92.0,
+     0.0
+    ],
+    [
+     100.62,
+     0.0
+    ],
+    [
+     109.23,
+     0.0
+    ],
+    [
+     117.85,
+     0.0
+    ],
+    [
+     126.31,
+     0.0
+    ],
+    [
+     134.92,
+     0.0
+    ],
+    [
+     143.54,
+     0.0
+    ],
+    [
+     152.15,
+     0.0
+    ],
+    [
+     160.77,
+     0.0
+    ],
+    [
+     169.23,
+     0.0
+    ],
+    [
+     177.85,
+     0.0
+    ],
+    [
+     186.46,
+     0.0
+    ],
+    [
+     195.08,
+     0.0
+    ],
+    [
+     209.85,
+     0.0
+    ],
+    [
+     209.85,
+     18.77
+    ],
+    [
+     209.85,
+     29.69
+    ],
+    [
+     209.85,
+     40.62
+    ],
+    [
+     210.0,
+     51.38
+    ],
+    [
+     210.0,
+     62.31
+    ],
+    [
+     209.85,
+     73.23
+    ],
+    [
+     210.0,
+     84.0
+    ],
+    [
+     210.0,
+     94.92
+    ],
+    [
+     209.85,
+     105.85
+    ],
+    [
+     210.0,
+     116.62
+    ],
+    [
+     210.0,
+     127.54
+    ],
+    [
+     210.0,
+     138.46
+    ],
+    [
+     210.0,
+     149.38
+    ],
+    [
+     210.0,
+     160.15
+    ],
+    [
+     210.0,
+     171.08
+    ],
+    [
+     210.0,
+     182.0
+    ],
+    [
+     210.0,
+     192.77
+    ],
+    [
+     210.0,
+     203.69
+    ],
+    [
+     210.0,
+     214.62
+    ],
+    [
+     210.0,
+     225.38
+    ],
+    [
+     210.0,
+     236.31
+    ],
+    [
+     210.0,
+     247.23
+    ],
+    [
+     210.0,
+     263.54
+    ],
+    [
+     195.08,
+     263.69
+    ],
+    [
+     186.46,
+     263.69
+    ],
+    [
+     177.85,
+     263.54
+    ],
+    [
+     169.23,
+     263.69
+    ],
+    [
+     160.77,
+     263.69
+    ],
+    [
+     152.15,
+     263.69
+    ],
+    [
+     143.54,
+     263.69
+    ],
+    [
+     134.92,
+     263.69
+    ],
+    [
+     126.31,
+     263.69
+    ],
+    [
+     117.85,
+     263.54
+    ],
+    [
+     109.23,
+     263.54
+    ],
+    [
+     100.62,
+     263.69
+    ],
+    [
+     92.0,
+     263.69
+    ],
+    [
+     83.54,
+     263.69
+    ],
+    [
+     74.92,
+     263.69
+    ],
+    [
+     66.31,
+     263.69
+    ],
+    [
+     57.69,
+     263.69
+    ],
+    [
+     49.08,
+     263.85
+    ],
+    [
+     40.62,
+     263.85
+    ],
+    [
+     32.0,
+     263.69
+    ],
+    [
+     23.38,
+     263.69
+    ],
+    [
+     14.77,
+     263.54
+    ],
+    [
+     0.15,
+     263.69
+    ],
+    [
+     0.15,
+     247.23
+    ],
+    [
+     0.15,
+     236.31
+    ],
+    [
+     0.0,
+     225.38
+    ],
+    [
+     0.0,
+     214.62
+    ],
+    [
+     0.0,
+     203.69
+    ],
+    [
+     0.0,
+     192.77
+    ],
+    [
+     0.31,
+     182.0
+    ],
+    [
+     0.15,
+     171.08
+    ],
+    [
+     0.15,
+     160.15
+    ],
+    [
+     0.15,
+     149.38
+    ],
+    [
+     0.15,
+     138.46
+    ],
+    [
+     0.15,
+     127.54
+    ],
+    [
+     0.15,
+     116.62
+    ],
+    [
+     0.15,
+     105.85
+    ],
+    [
+     0.0,
+     94.92
+    ],
+    [
+     0.0,
+     84.0
+    ],
+    [
+     0.0,
+     73.23
+    ],
+    [
+     0.0,
+     62.31
+    ],
+    [
+     0.0,
+     51.38
+    ],
+    [
+     0.0,
+     40.62
+    ],
+    [
+     0.0,
+     29.69
+    ],
+    [
+     0.0,
+     18.77
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    210,
+    270
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0001.tif/75,106,8531,10814/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0002.tif/94,94,8612,10794/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "derived",
+    "position": "derived",
+    "order": "derived"
+   },
+   "documentedSize": {
+    "width": [
+     210,
+     210
+    ],
+    "height": [
+     270,
+     270
+    ],
+    "source": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+   }
+  },
+  {
+   "id": "leaf2",
+   "kind": "leaf",
+   "label": {
+    "da": "Blad 2",
+    "en": "Leaf 2"
+   },
+   "outline": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     14.83,
+     0.0
+    ],
+    [
+     23.38,
+     0.0
+    ],
+    [
+     31.94,
+     0.0
+    ],
+    [
+     40.5,
+     0.0
+    ],
+    [
+     49.06,
+     0.0
+    ],
+    [
+     57.77,
+     0.0
+    ],
+    [
+     66.33,
+     0.0
+    ],
+    [
+     74.89,
+     0.0
+    ],
+    [
+     83.45,
+     0.0
+    ],
+    [
+     92.01,
+     0.0
+    ],
+    [
+     100.57,
+     0.0
+    ],
+    [
+     109.28,
+     0.0
+    ],
+    [
+     117.84,
+     0.0
+    ],
+    [
+     126.4,
+     0.0
+    ],
+    [
+     134.96,
+     0.0
+    ],
+    [
+     143.52,
+     0.0
+    ],
+    [
+     152.07,
+     0.0
+    ],
+    [
+     160.79,
+     0.0
+    ],
+    [
+     169.34,
+     0.0
+    ],
+    [
+     177.9,
+     0.0
+    ],
+    [
+     186.46,
+     0.0
+    ],
+    [
+     195.02,
+     0.0
+    ],
+    [
+     210.0,
+     0.0
+    ],
+    [
+     210.0,
+     18.65
+    ],
+    [
+     210.0,
+     29.5
+    ],
+    [
+     210.0,
+     40.2
+    ],
+    [
+     210.0,
+     51.05
+    ],
+    [
+     210.0,
+     61.75
+    ],
+    [
+     210.0,
+     72.6
+    ],
+    [
+     210.0,
+     83.45
+    ],
+    [
+     210.0,
+     94.15
+    ],
+    [
+     210.0,
+     105.0
+    ],
+    [
+     210.0,
+     115.85
+    ],
+    [
+     210.0,
+     126.55
+    ],
+    [
+     210.0,
+     137.4
+    ],
+    [
+     210.0,
+     148.1
+    ],
+    [
+     210.0,
+     158.95
+    ],
+    [
+     210.0,
+     169.8
+    ],
+    [
+     210.0,
+     180.5
+    ],
+    [
+     210.0,
+     191.35
+    ],
+    [
+     210.0,
+     202.21
+    ],
+    [
+     210.0,
+     212.9
+    ],
+    [
+     210.0,
+     223.76
+    ],
+    [
+     209.85,
+     234.45
+    ],
+    [
+     209.85,
+     245.31
+    ],
+    [
+     209.69,
+     261.97
+    ],
+    [
+     195.02,
+     262.12
+    ],
+    [
+     186.46,
+     262.42
+    ],
+    [
+     177.9,
+     262.27
+    ],
+    [
+     169.34,
+     262.88
+    ],
+    [
+     160.79,
+     262.42
+    ],
+    [
+     152.07,
+     262.58
+    ],
+    [
+     143.52,
+     262.27
+    ],
+    [
+     134.96,
+     261.97
+    ],
+    [
+     126.4,
+     261.66
+    ],
+    [
+     117.84,
+     261.81
+    ],
+    [
+     109.28,
+     261.66
+    ],
+    [
+     100.57,
+     261.35
+    ],
+    [
+     92.01,
+     261.81
+    ],
+    [
+     83.45,
+     261.81
+    ],
+    [
+     74.89,
+     261.97
+    ],
+    [
+     66.33,
+     261.97
+    ],
+    [
+     57.77,
+     261.97
+    ],
+    [
+     49.06,
+     261.97
+    ],
+    [
+     40.5,
+     261.97
+    ],
+    [
+     31.94,
+     261.97
+    ],
+    [
+     23.38,
+     261.81
+    ],
+    [
+     14.83,
+     261.66
+    ],
+    [
+     0.0,
+     261.51
+    ],
+    [
+     0.0,
+     245.31
+    ],
+    [
+     0.0,
+     234.45
+    ],
+    [
+     0.0,
+     223.76
+    ],
+    [
+     0.0,
+     212.9
+    ],
+    [
+     0.0,
+     202.21
+    ],
+    [
+     0.0,
+     191.35
+    ],
+    [
+     0.0,
+     180.5
+    ],
+    [
+     0.0,
+     169.8
+    ],
+    [
+     0.0,
+     158.95
+    ],
+    [
+     0.0,
+     148.1
+    ],
+    [
+     0.0,
+     137.4
+    ],
+    [
+     0.0,
+     126.55
+    ],
+    [
+     0.0,
+     115.85
+    ],
+    [
+     0.0,
+     105.0
+    ],
+    [
+     0.0,
+     94.15
+    ],
+    [
+     0.0,
+     83.45
+    ],
+    [
+     0.0,
+     72.6
+    ],
+    [
+     0.0,
+     61.75
+    ],
+    [
+     0.0,
+     51.05
+    ],
+    [
+     0.0,
+     40.2
+    ],
+    [
+     0.0,
+     29.5
+    ],
+    [
+     0.0,
+     18.65
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    210,
+    270
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0003.tif/0,112,8585,10800/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0006.tif/81,125,8527,10802/1400,/0/default.jpg"
+   },
+   "status": {
+    "outline": "derived",
+    "position": "derived",
+    "order": "derived"
+   },
+   "documentedSize": {
+    "width": [
+     210,
+     210
+    ],
+    "height": [
+     270,
+     270
+    ],
+    "source": "Manuskriptbeskrivelsen til udgaven (ikke udgivet)"
+   }
+  },
+  {
+   "id": "slip-2v",
+   "kind": "pasted",
+   "label": {
+    "da": "Overklæbning på 2 verso",
+    "en": "Slip pasted on 2 verso"
+   },
+   "attach": {
+    "to": "leaf2",
+    "side": "verso",
+    "layer": 1,
+    "hinge": "spine"
+   },
+   "status": {
+    "outline": "measured",
+    "position": "derived",
+    "order": "derived"
+   },
+   "outline": [
+    [
+     -8.56,
+     182.51
+    ],
+    [
+     -9.05,
+     187.48
+    ],
+    [
+     -9.21,
+     217.76
+    ],
+    [
+     -8.72,
+     264.55
+    ],
+    [
+     -8.56,
+     269.36
+    ],
+    [
+     -8.4,
+     269.68
+    ],
+    [
+     -8.08,
+     269.84
+    ],
+    [
+     20.76,
+     270.0
+    ],
+    [
+     208.24,
+     269.84
+    ],
+    [
+     210.0,
+     269.52
+    ],
+    [
+     210.0,
+     182.51
+    ]
+   ],
+   "box": [
+    -9.21,
+    182.51,
+    210.0,
+    270.0
+   ],
+   "front": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0004_cut.tif/0,0,8549,3412/1400,/0/default.jpg"
+   },
+   "back": {
+    "image": "https://img.andersen.sdu.dk/iiif/2/99123644062405763_0005.tif/150,87,8610,3381/1400,/0/default.jpg"
+   },
+   "description": {
+    "da": "Overklæbning nederst på bl. 2v med den omskrevne slutning, i dag løsnet; den har været fastgjort med seks klatter lak. Fotograferet for sig, så dens plads er sat efter manuskriptbeskrivelsen (”nederst på bl. 2v”).",
+    "en": "A slip at the foot of leaf 2v with the rewritten ending, now loose; it was fixed with six dabs of wax. Photographed on its own, so its place follows the manuscript description (“at the foot of 2v”)."
+   }
+  }
+ ]
+}

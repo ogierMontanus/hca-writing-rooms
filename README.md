@@ -91,6 +91,10 @@ A piece with `"lost": true` is a leaf that is not preserved; `missing` on a leaf
 
 The sizes of the first draft are estimated from the photographs (the envelope as scale), and the outline of the slip was marked by eye. The gathering of the first draft (one bifolium) is not modelled.
 
+## Manuscripts with pasted slips
+
+Eighteen more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tandpine-renskrift`, …), made by `tools/make_pasted.py` from the TEI in `manus-data` and the photographs on the image server; A4 print PDFs by `tools/make_print.py`. Not yet reviewed by an editor. Method, settings, guesses and what was left out: [docs/pasted-slips.md](docs/pasted-slips.md).
+
 ## Image server
 
 The facsimiles come from the image server of the H.C. Andersen Centre, `img.andersen.sdu.dk`, which follows the [IIIF Image API 2](https://iiif.io/api/image/2.1/). They are fetched by the visitor's browser and are not stored in this repository. The server allows requests from other sites.
@@ -147,6 +151,7 @@ Under "Leaves and parts" the viewer links each side of each leaf and pasted sect
 | `public/rooms/rolighed-1875-*.jpg` | Out of copyright (1875) |
 | Facsimiles of "Psychen" (not in this repository) | Royal Danish Library, on `img.andersen.sdu.dk`; no licence stated here |
 | Facsimiles of "Kometen" (not in this repository) | On `img.andersen.sdu.dk`; rights not checked |
+| Facsimiles of the manuscripts with pasted slips (not in this repository) | Royal Danish Library and H.C. Andersens Hus, on `img.andersen.sdu.dk`; rights not checked |
 | Photographs in the Nyhavn room (not in this repository) | Museum Odense; no licence found |
 
 ## Accuracy

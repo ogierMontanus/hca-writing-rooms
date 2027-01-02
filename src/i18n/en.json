@@ -40,5 +40,5 @@
   "foldViews": "How the letter came down to us",
   "folded": "folded",
   "open": "unfolded",
-  "hintFolded": "Click “Unfold” to open the letter step by step."
+  "hintFolded": "Click “{unfold}” to open the letter step by step."
 }

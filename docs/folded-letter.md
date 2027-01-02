@@ -4,7 +4,7 @@ The first fair copy of "Den sidste Perle" (Museum Odense, HCA/2024/10; `?ms=den-
 double leaf that Andersen folded and sent to N.C.L. Abrahams at the end of October 1852. The viewer opens it folded
 up; "Fold ud" unfolds it one view at a time, and each view tells part of how the manuscript came down to us,
 backwards in time: the auctions of 2024 and 1986, the note by Arthur Abrahams, the letter folding, Andersen's letter.
-Leaves can only be turned once it lies open. The data file is written by `tools/make_den_sidste_perle.py`.
+Leaves can only be turned once it lies open. Until then the "Fold ud" button is framed in red, and the caption and the hint over the stage link to the next step. The data file is written by `tools/make_den_sidste_perle.py`.
 
 ## The data
 

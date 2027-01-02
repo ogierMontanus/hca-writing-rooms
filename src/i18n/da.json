@@ -40,5 +40,5 @@
   "foldViews": "Brevets overlevering",
   "folded": "foldet sammen",
   "open": "foldet ud",
-  "hintFolded": "Klik på ”Fold ud” for at folde brevet ud trin for trin."
+  "hintFolded": "Klik på ”{unfold}” for at folde brevet ud trin for trin."
 }

@@ -33,6 +33,11 @@ export class ManuscriptViewer extends EventTarget {
   private tip = h("p", { class: "mv-tip", hidden: true });
   private today = h("div", { class: "mv-today", hidden: true });
   private caption = h("div", { class: "mv-caption", hidden: true, "aria-live": "polite" });
+  private captionTitle = h("h2");
+  private captionText = h("p");
+  /** "Unfold" as a link in the two texts over the stage. Kept for good, so that focus survives a step. */
+  private captionUnfold = this.unfoldLink("unfold-caption");
+  private tipUnfold = this.unfoldLink("unfold-tip");
   private message = h("p", { class: "mv-message", role: "alert" });
   private status = h("p", { class: "mv-status", role: "status" });
   private bar = h("div", { class: "mv-bar" });
@@ -43,8 +48,9 @@ export class ManuscriptViewer extends EventTarget {
   constructor(container: HTMLElement, private options: ViewerOptions) {
     super();
     this.lang = options.lang ?? "da";
-    this.root.append(h("div", { class: "mv-main" }, this.stage, h("div", { class: "mv-foot" }, this.status, this.bar)), this.panel);
-    this.stage.append(this.message, this.tip, this.today, this.caption);
+    this.root.append(h("div", { class: "mv-main" }, this.stage, this.caption, h("div", { class: "mv-foot" }, this.status, this.bar)), this.panel);
+    this.stage.append(this.message, this.tip, this.today);
+    this.caption.append(this.captionTitle, this.captionText, this.captionUnfold);
     this.message.textContent = this.t.loading;
     this.root.addEventListener("keydown", this.key);
     container.append(this.root);
@@ -131,6 +137,10 @@ export class ManuscriptViewer extends EventTarget {
     return b;
   }
 
+  private unfoldLink(key: string): HTMLButtonElement {
+    return h("button", { type: "button", class: "mv-link", "data-action": key, onclick: () => this.scene?.fold(-1) });
+  }
+
   /** Writes all texts anew; called at the start and when the language changes. */
   private build(): void {
     const { m, scene, t } = this;
@@ -140,6 +150,7 @@ export class ManuscriptViewer extends EventTarget {
     this.root.setAttribute("aria-label", this.say(m.title));
     this.stage.setAttribute("aria-label", t.viewLabel);
     this.buttons.clear();
+    this.captionUnfold.textContent = this.tipUnfold.textContent = t.unfold;
 
     const lifts = scene.state.pasted.map((p) => {
       const b = this.button(`lift:${p.id}`, "", () => scene.lift(p.id));
@@ -235,11 +246,17 @@ export class ManuscriptViewer extends EventTarget {
       enable("unfold", s.canFold(-1)); enable("fold-up", s.canFold(1));
       const view = m.folding.views.find((v) => v.at === s.foldGoal), key = view ? `${this.lang}:${view.at}` : "";
       if (this.caption.dataset.shown !== key) {
-        this.caption.replaceChildren(...(view ? [h("h2", {}, this.say(view.title)), h("p", {}, this.say(view.text))] : []));
+        setText(this.captionTitle, view ? this.say(view.title) : "");
+        setText(this.captionText, view ? this.say(view.text) : "");
         this.caption.dataset.shown = key;
       }
       // Once the letter lies open and the reader turns a leaf, the caption gives way
       this.caption.hidden = !view || (s.foldGoal === 0 && s.position > 0);
+      // While there is more to unfold, the button is framed in red and the caption links to the next step
+      const more = s.canFold(-1);
+      this.buttons.get("unfold")!.classList.toggle("mv-call", more);
+      this.captionUnfold.hidden = !more;
+      if (!more && focused === this.captionUnfold) this.stage.focus({ preventScroll: true });
       for (const el of this.panel.querySelectorAll<HTMLElement>("[data-fold]")) el.classList.toggle("is-current", el.dataset.fold === String(s.foldGoal));
     }
     for (const p of s.pasted) {
@@ -270,9 +287,14 @@ export class ManuscriptViewer extends EventTarget {
       h("p", {}, `${this.say(moved.label)}: `, h("strong", {}, this.say(moved.today!.place))), h("button", { type: "button", "data-action": "today", onclick: () => this.showToday(moved) }, t.todayPhoto));
     this.today.dataset.shown = shown;
     const name = m.pieces.find((p) => p.id === this.hovered);
-    const tip = name ? this.say(name.label) : s.fold > 0 ? t.hintFolded : t.hint;
     this.tip.hidden = this.loading;
-    setText(this.tip, tip);
+    if (!name && s.canFold(-1)) {
+      const [before = "", after = ""] = t.hintFolded.split("{unfold}");
+      if (this.tip.textContent !== before + t.unfold + after) this.tip.replaceChildren(before, this.tipUnfold, after);
+    } else {
+      setText(this.tip, name ? this.say(name.label) : t.hint);
+      if (focused === this.tipUnfold) this.stage.focus({ preventScroll: true });
+    }
     for (const el of this.panel.querySelectorAll<HTMLElement>("[data-piece]")) el.classList.toggle("is-hovered", el.dataset.piece === this.hovered);
     scene.setPointed([...(name ? [name.id] : []), ...(focused instanceof HTMLElement && focused.dataset.action?.startsWith("lift:") ? [focused.dataset.action.slice(5)] : [])]);
   }

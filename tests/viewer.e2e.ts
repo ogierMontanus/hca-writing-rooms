@@ -250,3 +250,27 @@ test("leads back to the entrance and to the work's manuscripts", async ({ page }
   await expect(page).toHaveURL(/#vaerker\/kometen$/);
   await expect(page.locator('[data-section="kometen"] h2')).toBeInViewport();
 });
+
+test("a folded letter frames Unfold in red and links to it from both texts", async ({ page }) => {
+  await open(page, "?ms=den-sidste-perle-renskrift1");
+  const unfold = act(page, "unfold"), caption = act(page, "unfold-caption"), tip = act(page, "unfold-tip");
+  await expect(unfold).toHaveClass(/mv-call/);
+  await expect(page.locator(".mv-tip")).toHaveText("Klik på ”Fold ud” for at folde brevet ud trin for trin.");
+  const first = await page.locator(".mv-caption h2").textContent();
+  await caption.click();
+  await expect(page.locator(".mv-caption h2")).not.toHaveText(first!);
+  await expect(caption).toBeFocused();
+  const second = await page.locator(".mv-caption h2").textContent();
+  await tip.click();
+  await expect(page.locator(".mv-caption h2")).not.toHaveText(second!);
+  await page.evaluate(() => (window as any).viewer.scene.foldTo(0));
+  await expect(unfold).not.toHaveClass(/mv-call/);
+  await expect(caption).toBeHidden();
+  await expect(tip).toHaveCount(0);
+});
+
+test("on a narrow screen the caption of a folded letter is not covered", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await open(page, "?ms=den-sidste-perle-renskrift1");
+  await act(page, "unfold-caption").click({ trial: true });   // fails if the canvas lies over the link
+});

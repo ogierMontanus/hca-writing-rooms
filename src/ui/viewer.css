@@ -6,20 +6,25 @@
 .mv[hidden], .mv [hidden] { display: none; }
 .mv *, .mv *::before { box-sizing: border-box; }
 .mv-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
-.mv-stage { position: relative; min-height: 0; overflow: hidden; background: #53585a; outline: none; }
+.mv-stage { grid-area: 1 / 1; position: relative; min-height: 0; overflow: hidden; background: #53585a; outline: none; }
 .mv-stage canvas { position: absolute; inset: 0; display: block; touch-action: none; }
 .mv-stage:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid #fff; pointer-events: none; }
 .mv-tip, .mv-message { position: absolute; z-index: 1; margin: 0; padding: .35rem .7rem; color: #fff; background: #23282ae0; border-radius: 3px; pointer-events: none; }
 .mv-tip { left: .75rem; bottom: .75rem; max-width: calc(100% - 1.5rem); font-size: .875rem; }
 .mv-today { position: absolute; z-index: 1; left: .75rem; top: .75rem; max-width: calc(100% - 1.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .5rem .6rem .5rem .9rem; background: #fff; border-left: 6px solid var(--now); border-radius: 3px; }
 .mv-today p { margin: 0; }
-.mv-caption { position: absolute; z-index: 1; left: .75rem; top: .75rem; width: min(24rem, calc(100% - 1.5rem)); padding: .6rem .9rem .7rem; background: #fffffff2; border-left: 6px solid var(--teal); border-radius: 3px; font-size: .9375rem; }
+/* Shares the stage's cell, above the canvas; on a narrow screen it has a row of its own below the stage. */
+.mv-caption { grid-area: 1 / 1; place-self: start; z-index: 1; margin: .75rem; width: min(24rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); overflow: auto; padding: .6rem .9rem .7rem; background: #fffffff2; border-left: 6px solid var(--teal); border-radius: 3px; font-size: .9375rem; }
 .mv-caption h2 { margin: 0 0 .3rem; font-size: 1.0625rem; }
 .mv-caption p { margin: 0; }
+/* A text button that reads as a link, inside the caption and the tip. */
+.mv button.mv-link { min-height: 0; padding: 0; font: inherit; color: var(--teal); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+.mv .mv-caption button.mv-link:not([hidden]) { display: block; margin-top: .4rem; font-weight: 600; }
+.mv .mv-tip button.mv-link { color: #fff; font-weight: 600; pointer-events: auto; }
 .mv-stages li.is-current h3 { color: var(--teal); }
 .mv-message { left: 50%; top: 45%; transform: translate(-50%, -50%); width: max-content; max-width: 85%; }
 
-.mv-foot { padding: .6rem .75rem .75rem; border-top: 1px solid var(--line); }
+.mv-foot { grid-row: 2; padding: .6rem .75rem .75rem; border-top: 1px solid var(--line); }
 .mv-status { margin: 0 0 .5rem; font-size: .875rem; color: var(--quiet); }
 .mv-bar { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .mv-group { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -32,6 +37,8 @@
 .mv button[aria-disabled="true"] { color: #6d7678; background: transparent; border-color: var(--line); cursor: default; }
 .mv button[aria-pressed="true"] { color: #fff; background: var(--teal); border-color: var(--teal); }
 .mv button.mv-blue[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+/* The red box round "Unfold" while the letter is not yet open. */
+.mv button.mv-call { border-color: #c8102e; box-shadow: 0 0 0 3px #c8102e; }
 
 .mv-panel { overflow: auto; padding: 1.25rem 1.4rem 2rem; border-left: 1px solid var(--line); }
 .mv-panel p { margin: 0 0 .75rem; }
@@ -60,9 +67,10 @@
 
 @media (max-width: 860px) {
   .mv { display: block; height: auto; }
-  .mv-main { grid-template-rows: 56vh auto; }
+  .mv-main { grid-template-rows: 56vh auto auto; }
   .mv-today { left: 0; top: 0; max-width: 100%; border-radius: 0; font-size: .875rem; }
   .mv-today button { min-height: 2rem; }
-  .mv-caption { position: static; width: auto; border-radius: 0; font-size: .875rem; }
+  .mv-caption { grid-area: 2 / 1; place-self: stretch; margin: 0; width: auto; max-height: none; border-radius: 0; font-size: .875rem; }
+  .mv-caption ~ .mv-foot { grid-row: 3; }
   .mv-panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }

@@ -104,6 +104,14 @@
       "ehdm": "https://beta.auh.sdu.dk/opm/iisjomfruen/dossier/001.html"
     },
     {
+      "id": "keiserens-nye-klaeder",
+      "title": {
+        "da": "Keiserens nye Klæder",
+        "en": "The Emperor's New Clothes"
+      },
+      "ehdm": "https://beta.auh.sdu.dk/opm/keiserens-nye-klaeder/dossier/001.html"
+    },
+    {
       "id": "kometen",
       "title": {
         "da": "Kometen",

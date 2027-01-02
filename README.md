@@ -10,6 +10,7 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `manuscript.html?ms=iisjomfruen` | A manuscript alone; without `ms`, the first in the list |
 | `manuscript.html?ms=kometen-kladde2` | A manuscript of "Kometen", see below |
 | `manuscript.html?ms=den-sidste-perle-renskrift1` | The first fair copy of "Den sidste Perle", folded as the letter Andersen sent; unfold it step by step, see `docs/folded-letter.md` |
+| `manuscript.html?ms=keiserens-nye-klaeder-trykmanuskript` | "Keiserens nye Klæder" with the letter to Edvard Collin and the loose slip; `&view=4d` opens the 4D view, see below |
 | `timelapse.html` | Experiment: the end of "Keiserens nye Klæder" written again, stroke by stroke, see below |
 
 Above a manuscript, links lead back to the entrance and, for a work with several manuscripts, to that work's manuscripts (`index.html#vaerker/<work>`).
@@ -107,6 +108,12 @@ Twenty more manuscripts with pasted slips (`?ms=abc-bogen-renskrift`, `tante-tan
 - **Order inside a word is computed, not observed**: the ink is thinned to a skeleton and walked from the left, keeping direction at branches; dots and ticks last. Where the strokes of two lines touch, and where a strike-through lies over the letters, the ink is divided approximately.
 - **Data**: `tools/timelapse/keiserens-nye-klaeder.json` says where the lines, words and corrections are (read off the facsimile by eye, with the TEI next to each correction). `python tools/make_timelapse.py tools/timelapse/keiserens-nye-klaeder.json --cache <folder>` writes `public/timelapse/keiserens-nye-klaeder/ink.png` (segment and pen position per pixel) and `timeline.json`. Needs numpy, scipy, scikit-image and Pillow.
 - **Not done**: the added ending on the loose slip (5 recto, "Men han har jo ikke noget paa!"), the rest of the manuscript, English.
+
+## "Keiserens nye Klæder" and the 4D view
+
+`manuscript.html?ms=keiserens-nye-klaeder-trykmanuskript`: the wrapper and four leaves of the printer's copy (Museum Odense, HCA/XVIII-58, stolen in 1992; earlier photographs), with the letter to Edvard Collin of 25 March 1837 and the loose slip beside them. Written by `tools/make_keiserens.py`; then run `link_opm.py` and `link_msdesc.py`. The size of the leaves is an estimate from the manuscript description; the sizes and places of the letter and slip are assumed. Not reviewed by an editor.
+
+**4D view** ("4D-visning", or `&view=4d`): the writing timelapse below is laid on leaf 4 recto of the model; the next stage shows the letter and outlines in red the passage it asks to have deleted. The explanations follow the genesis history. It is all data: a piece with `"kind": "loose"` lies beside the manuscript and is not turned, and `writing` (type `Writing` in `src/model/manuscript.ts`) names the leaf, the timeline folder, the crop of the photograph and the stages.
 
 ## Image server
 

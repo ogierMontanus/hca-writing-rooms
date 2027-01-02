@@ -45,6 +45,15 @@ export class ManuscriptState {
   }
   private get closed(): boolean { return this.leaves.every((l) => this.get(l.id) === 0 && this.goal(l.id) === 0); }
 
+  /** Opens the manuscript at once with this many leaves turned and every pasted section down. */
+  jump(position: number): void {
+    this.held = null;
+    this.folded = this.foldTarget = 0;
+    const set = (id: string, v: number) => { this.value.set(id, v); this.target.set(id, v); };
+    for (const p of this.pasted) set(p.id, 0);
+    this.leaves.forEach((l, i) => set(l.id, i < position ? 1 : 0));
+  }
+
   get(id: string): number { return this.value.get(id) ?? 0; }
   goal(id: string): number { return this.target.get(id) ?? 0; }
 

@@ -13,7 +13,8 @@ export interface Highlight { id: string; label: Text; side: "front" | "back"; im
 
 export interface Piece {
   id: string;
-  kind: "leaf" | "pasted";
+  /** "loose": a sheet that lies beside the manuscript on the table and is not turned, e.g. a slip or a letter. */
+  kind: "leaf" | "pasted" | "loose";
   label: Text;
   description?: Text;
   /** Closed outline on the recto side of the leaf: origin at its top left corner, y pointing down. */
@@ -52,6 +53,25 @@ export interface FoldView { at: number; title: Text; text: Text }
  */
 export interface Folding { steps: FoldStep[]; views: FoldView[]; text: Text; status: Certainty }
 
+/** One stage of the 4D view: what the camera shows and what is told about it. `piece` may be the leaf that is written. */
+export interface WritingStage {
+  title: Text;
+  text: Text;
+  piece: string;
+  /** The passage of `writing.piece` is written again. */
+  write?: boolean;
+  /** `writing.mark` is outlined on the leaf, and the camera shows the leaf and `piece` together. */
+  mark?: boolean;
+  /** A button that moves the camera to another piece, e.g. a slip. */
+  also?: { piece: string; label: Text };
+}
+/**
+ * The 4D view: a passage of one leaf written again in the order the TEI reconstructs (timeline.json and ink.png, made
+ * by tools/make_timelapse.py), followed by the stages that came after it. `crop` is the part of the full photograph
+ * that the front of `piece` shows, [x, y, width, height] in pixels; `mark` is [x0, y0, x1, y1] on the same photograph.
+ */
+export interface Writing { piece: string; timeline: string; crop: Box; mark?: Box; title: Text; invite: Text; stages: WritingStage[] }
+
 /** What the model shows when the reader chooses a stage. */
 export interface View { piece: string; lifted: boolean; marked?: boolean; highlight?: string }
 export interface Stage { title: Text; place: Text; text: Text; show?: View }
@@ -80,6 +100,7 @@ export interface Manuscript {
   thickness: { value: number; status: Certainty };
   about?: About;
   folding?: Folding;
+  writing?: Writing;
   pieces: Piece[];
 }
 
@@ -113,7 +134,7 @@ export function parseManuscript(raw: unknown): Manuscript {
     const at = `piece ${p?.id ?? i}`;
     need(typeof p?.id === "string" && !ids.has(p.id), `${at}: id is missing or used twice`);
     ids.add(p?.id);
-    need(p?.kind === "leaf" || p?.kind === "pasted", `${at}: kind must be leaf or pasted`);
+    need(["leaf", "pasted", "loose"].includes(p?.kind), `${at}: kind must be leaf, pasted or loose`);
     need(isText(p?.label), `${at}: label needs da and en`);
     need(Array.isArray(p?.outline) && p.outline.length >= 4 && p.outline.every(isPair), `${at}: outline needs four or more points`);
     need(isBox(p?.box), `${at}: box must be [x0, y0, x1, y1]`);
@@ -147,6 +168,20 @@ export function parseManuscript(raw: unknown): Manuscript {
     const n = folding?.steps?.length ?? 0, views: any[] = Array.isArray(folding?.views) ? folding.views : [];
     need(views.some((v) => v?.at === n) && views.some((v) => v?.at === 0), "folding: views must include at 0 (open) and at the number of steps (folded)");
     for (const v of views) need(Number.isInteger(v?.at) && v.at >= 0 && v.at <= n && isText(v?.title) && isText(v?.text), `folding: view at ${v?.at} needs at, title and text`);
+  }
+  const w = m?.writing;
+  if (w !== undefined) {
+    const has = (id: unknown) => pieces.some((p) => p?.id === id);
+    need(pieces.find((p) => p?.id === w?.piece)?.kind === "leaf", "writing: piece must name a leaf");
+    need(typeof w?.timeline === "string", "writing: timeline is missing");
+    need(Array.isArray(w?.crop) && w.crop.length === 4 && w.crop.every(Number.isFinite), "writing: crop must be [x, y, width, height]");
+    need(w?.mark === undefined || isBox(w.mark), "writing: mark must be [x0, y0, x1, y1]");
+    need(isText(w?.title) && isText(w?.invite), "writing: title and invite need da and en");
+    need(Array.isArray(w?.stages) && w.stages.length > 0, "writing: stages must be a list");
+    for (const [i, s] of (Array.isArray(w?.stages) ? w.stages : []).entries()) {
+      need(isText(s?.title) && isText(s?.text) && has(s?.piece), `writing: stage ${i + 1} needs title, text and a known piece`);
+      need(!s?.also || (has(s.also.piece) && isText(s.also.label)), `writing: stage ${i + 1}: also needs a known piece and a label`);
+    }
   }
   const about = m?.about;
   if (about !== undefined) {

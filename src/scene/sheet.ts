@@ -85,6 +85,14 @@ export class Sheet {
     this.group.add(m);
   }
 
+  /** Shows another picture on the front, or the photograph again. */
+  setFront(map: THREE.Texture | null): void {
+    const m = this.mesh.material[this.facesUp ? 0 : 1]!;
+    m.map = map ?? this.maps[this.facesUp ? 0 : 1]!;
+    m.color.set("#ffffff");
+    m.needsUpdate = true;
+  }
+
   setPlain(plain: boolean): void {
     if (this.piece.lost) return;
     this.mesh.material.slice(0, 2).forEach((m, i) => {

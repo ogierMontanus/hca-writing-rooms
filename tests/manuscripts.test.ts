@@ -16,6 +16,8 @@ describe("every manuscript file", () => {
     "hjertesorg-renskrift": ["*"], "lille-claus-og-store-claus-kladde": ["*"], "veirmoellen-renskrift": ["*"],
     "et-godt-humeur-kladde": ["slip-2v"], "hyrdinden-og-skorsteensfeieren-trykmanuskript": ["slip-2v"],
     "paradisets-have-kladde": ["leaf7 front"],
+    // sides that were not photographed
+    "keiserens-nye-klaeder-trykmanuskript": ["cover back", "leaf4 back", "lap back"],
   };
   it.each(readdirSync("public/manuscripts"))("%s links every side to its page in the edition", (id) => {
     const skip = NOT_IN_EDITION[id] ?? [];
@@ -27,7 +29,7 @@ describe("every manuscript file", () => {
   });
 
   // The works whose manuscript description manus-data lists and has (31 December 2026); see tools/link_msdesc.py.
-  const WITH_DESCRIPTION = ["anne-lisbeth", "den-lille-havfrue", "den-store-soeslange", "hyrdinden-og-skorsteensfeieren", "iisjomfruen", "paradisets-have", "psychen", "skarnbassen"];
+  const WITH_DESCRIPTION = ["anne-lisbeth", "den-lille-havfrue", "den-store-soeslange", "hyrdinden-og-skorsteensfeieren", "iisjomfruen", "keiserens-nye-klaeder", "paradisets-have", "psychen", "skarnbassen"];
   it.each(readdirSync("public/manuscripts"))("%s refers to the description of its work only where it is published", (id) => {
     const work = WITH_DESCRIPTION.find((w) => id.startsWith(w));
     if (work) expect(load(id).msDesc).toBe(`https://beta.auh.sdu.dk/opm/${work}/msDesc/001.html`);

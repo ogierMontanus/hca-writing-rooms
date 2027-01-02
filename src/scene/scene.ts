@@ -9,7 +9,7 @@ import { Sheet, type Pose } from "./sheet";
 const GAP = 0.45;                 // visual distance between layers in mm; the paper itself is thinner
 const DURATION = 1.15;            // seconds for one full turn
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const PLAIN: Record<Piece["kind"], [string, string]> = { leaf: ["#f0e4c4", "#e2d2a8"], pasted: ["#8cc9b8", "#d5e8e1"] };
+const PLAIN: Record<Piece["kind"], [string, string]> = { leaf: ["#f0e4c4", "#e2d2a8"], pasted: ["#8cc9b8", "#d5e8e1"], loose: ["#f0e4c4", "#e2d2a8"] };
 
 export interface SceneEvents {
   change(): void;                 // anything moved or came to rest
@@ -30,6 +30,12 @@ export class ManuscriptScene {
   private hinge: number;
   private length: number;
   private height: number;
+  /** Right and lower edge of everything on the table, loose sheets included. */
+  private right: number;
+  private bottom: number;
+  /** No turning or lifting by pointer, e.g. during the 4D view. */
+  locked = false;
+  private focused: Box | null = null;
   private marked = false;
   private pointed = new Set<string>();
   private frame = 0;
@@ -42,11 +48,14 @@ export class ManuscriptScene {
   constructor(m: Manuscript, private host: HTMLElement, base: string, private on: SceneEvents,
     loaded: () => void, fail: (url: string) => void) {
     this.state = new ManuscriptState(m);
-    const points = m.pieces.flatMap((p) => [...p.outline, ...(p.missing ?? [])]);
+    const points = m.pieces.filter((p) => p.kind !== "loose").flatMap((p) => [...p.outline, ...(p.missing ?? [])]);
+    const all = m.pieces.flatMap((p) => [...p.outline, ...(p.missing ?? [])]);
     const xs = points.map((q) => q[0]);
     this.hinge = Math.min(...xs) - 0.5;
     this.length = Math.max(...xs) - this.hinge;
     this.height = Math.max(...points.map((q) => q[1]));
+    this.right = Math.max(...all.map((q) => q[0]));
+    this.bottom = Math.max(...all.map((q) => q[1]));
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true;
@@ -63,7 +72,8 @@ export class ManuscriptScene {
     lamp.shadow.mapSize.set(2048, 2048);
     lamp.shadow.radius = 5;
     lamp.shadow.bias = -0.0006; lamp.shadow.normalBias = 0.6;
-    Object.assign(lamp.shadow.camera, { left: -330, right: 330, top: 330, bottom: -330, near: 100, far: 1300 });
+    const reach = m.pieces.some((p) => p.kind === "loose") ? 620 : 330;
+    Object.assign(lamp.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 100, far: 1500 });
     this.scene.add(lamp, lamp.target);
 
     const table = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshLambertMaterial({ color: "#5d6365" }));
@@ -125,7 +135,8 @@ export class ManuscriptScene {
 
   resetView(): void {
     this.aim = null;
-    if (this.folder && this.state.foldGoal > 0) this.aimAtFold();
+    if (this.focused) this.aimAt(this.focused);
+    else if (this.folder && this.state.foldGoal > 0) this.aimAtFold();
     const { target, position } = this.aim ?? this.home();
     this.aim = null;
     this.controls.target.copy(target);
@@ -151,12 +162,28 @@ export class ManuscriptScene {
 
   /** Camera position and target the view glides to, e.g. the folded letter. */
   private aim: { target: THREE.Vector3; position: THREE.Vector3 } | null = null;
-  private view(c: THREE.Vector3, spanX: number, spanY: number) {
+  private view(c: THREE.Vector3, spanX: number, spanY: number, tilt = 0.36) {
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const d = Math.max(spanY / (2 * tan), spanX / (2 * tan * this.camera.aspect)) * 1.06;
-    return { target: c, position: new THREE.Vector3(c.x, c.y - d * 0.36, d * 0.94) };
+    return { target: c, position: new THREE.Vector3(c.x, c.y - d * tilt, d * Math.sqrt(1 - tilt * tilt)) };
   }
-  private home() { return this.view(new THREE.Vector3(this.hinge, -this.height / 2, 0), 2 * this.length + 30, this.height + 40); }
+  private home() {
+    const left = this.hinge - this.length, right = Math.max(this.hinge + this.length, this.right);
+    return this.view(new THREE.Vector3((left + right) / 2, -this.bottom / 2, 0), right - left + 30, this.bottom + 40);
+  }
+  /** Looks almost straight down at a rectangle, with a margin: for reading. */
+  private aimAt([x0, y0, x1, y1]: Box): void { this.aim = this.view(new THREE.Vector3((x0 + x1) / 2, -(y0 + y1) / 2, 0), (x1 - x0) * 1.08, (y1 - y0) * 1.08, 0.1); }
+  /** Glides to a rectangle in mm on the table, or back to the whole manuscript. */
+  focus(box: Box | null): void {
+    this.focused = box;
+    if (box) this.aimAt(box); else this.aim = this.home();
+    this.invalidate();
+  }
+  /** Opens the manuscript so that this leaf's front faces the reader. */
+  openAt(id: string): void { this.state.jump(this.state.leaves.findIndex((l) => l.id === id)); this.changed(); }
+  openAfter(turned: number): void { this.state.jump(turned); this.changed(); }
+  /** Lays another picture on the front of a piece; null gives the photograph back. */
+  setFront(id: string, map: THREE.Texture | null): void { this.sheets.get(id)?.setFront(map); this.invalidate(); }
   /** While folded the camera looks at the packet, a little to the right of it so that the caption has room. */
   private aimAtFold(): void {
     const f = this.folder, goal = this.state.foldGoal;
@@ -179,6 +206,7 @@ export class ManuscriptScene {
   setPointed(ids: string[]): void { this.pointed = new Set(ids); this.invalidate(); }
 
   private pose(p: Piece): Pose {
+    if (p.kind === "loose") return { angles: [0, 0], offset: 0, z: 0 };
     const leaves = this.state.leaves, layers = (side: string) =>
       Math.max(0, ...this.state.pasted.filter((q) => q.attach!.side === side).map((q) => q.attach!.layer));
     const above = layers("recto"), below = layers("verso"), slot = (above + below + 1) * GAP;
@@ -259,7 +287,7 @@ export class ManuscriptScene {
   }
 
   private down = (e: PointerEvent) => {
-    if (e.button !== 0 || !e.isPrimary) return;
+    if (this.locked || e.button !== 0 || !e.isPrimary) return;
     const id = this.hit(e), x = this.tableX(e);
     if (!id || x === null || !this.state.hold(id)) return;
     e.stopImmediatePropagation();

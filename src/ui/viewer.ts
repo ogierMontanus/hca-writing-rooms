@@ -3,6 +3,7 @@ import en from "../i18n/en.json";
 import { loadManuscript, type Lang, type Manuscript, type Piece, type Text, type View } from "../model/manuscript";
 import { ManuscriptScene } from "../scene/scene";
 import { h } from "./dom";
+import { WritingView } from "./writing";
 import "./viewer.css";
 
 const TEXTS: Record<Lang, typeof da> = { da, en };
@@ -27,6 +28,8 @@ export class ManuscriptViewer extends EventTarget {
   private failed: string[] = [];
   private loading = true;
   private gone = false;
+  /** The 4D view, for a manuscript with `writing`. */
+  writing: WritingView | null = null;
   private opener: Element | null = null;
 
   private stage = h("div", { class: "mv-stage", tabindex: "0", role: "application" });
@@ -68,6 +71,10 @@ export class ManuscriptViewer extends EventTarget {
         }, () => { this.loading = false; this.refresh(); done(); }, (failedUrl) => { this.failed.push(failedUrl); this.refresh(); });
       });
       if (this.gone) return;
+      if (m.writing) {
+        this.writing = new WritingView(m, this.scene!, url, () => this.lang, () => this.build());
+        this.stage.append(this.writing.invite);
+      }
       this.build();
     } catch (error) {
       console.error(error);
@@ -94,6 +101,7 @@ export class ManuscriptViewer extends EventTarget {
   }
   dispose(): void {
     this.gone = true;
+    this.writing?.dispose();
     this.scene?.dispose();
     this.root.remove();
   }
@@ -188,6 +196,15 @@ export class ManuscriptViewer extends EventTarget {
       ...(a?.credit ? [h("p", { class: "mv-credit" }, this.say(a.credit))] : []),
       h("p", { class: "mv-credit" }, t.copyright),
     );
+    const w = this.writing;
+    w?.invite.replaceChildren(h("strong", {}, this.say(m.writing!.title)), h("span", {}, this.say(m.writing!.invite)));
+    this.root.classList.toggle("is-4d", !!w?.active);
+    if (w?.active) {
+      const language = this.button("language", TEXTS[other].language, () => this.setLanguage(other), { lang: other });
+      this.bar.replaceChildren(...w.controls(), h("div", { class: "mv-group" }, language));
+      this.panel.replaceChildren(...w.panel());
+      this.panel.scrollTop = 0;
+    }
     this.refresh();
   }
 
@@ -224,6 +241,8 @@ export class ManuscriptViewer extends EventTarget {
     this.message.hidden = !this.loading && !this.failed.length;
     setText(this.message, this.failed.length ? t.imageError + this.failed.map((u) => u.split("/").pop()).join(", ") : t.loading);
     if (!this.buttons.size) return;
+    if (this.writing) this.writing.invite.hidden = this.writing.active || this.loading;
+    if (this.writing?.active) { this.caption.hidden = this.today.hidden = this.tip.hidden = true; return; }
 
     const s = scene.state, open = s.reachable(), focused = document.activeElement;
     const enable = (key: string, on: boolean) => {
@@ -280,6 +299,7 @@ export class ManuscriptViewer extends EventTarget {
   private key = (e: KeyboardEvent) => {
     const s = this.scene;
     if (!s || e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest("dialog")) return;
+    if (this.writing?.active) { if (e.key === "Escape") { this.writing.close(); e.preventDefault(); } return; }
     if (e.key === "Escape" && this.options.closable) { this.close(); return; }
     if (this.panel.contains(e.target as Node)) return;    // arrow keys scroll the text there
     const open = s.state.reachable();

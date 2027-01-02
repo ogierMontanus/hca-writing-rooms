@@ -46,5 +46,6 @@ viewer.addEventListener("languagechange", () => {
   sync();
 });
 sync();
-viewer.ready.catch(() => {});            // the viewer shows the message itself
+// `&view=4d` opens the 4D view at once; the viewer shows the message itself if loading fails.
+viewer.ready.then(() => { if (query.get("view") === "4d") viewer.writing?.open(); }, () => {});
 (window as any).viewer = viewer;         // for the tests and for trying things out in the console

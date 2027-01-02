@@ -1,0 +1,8 @@
+/* manuscript.html: the links back, above the viewer, which takes the rest of the window. */
+#app { display: flex; flex-direction: column; }
+.ms-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: .5rem .9rem; font: .9375rem/1.5 "Segoe UI", system-ui, sans-serif; background: #f6f7f7; border-bottom: 1px solid #cfd4d5; }
+.ms-nav a { color: #00705c; text-underline-offset: .2em; }
+.ms-nav a[hidden] { display: none; }
+.ms-nav a:focus-visible { outline: 3px solid #00705c; outline-offset: 2px; }
+.ms-view { flex: 1; min-height: 0; }
+@media (max-width: 860px) { .ms-view { flex: none; } }

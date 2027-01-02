@@ -236,3 +236,17 @@ test("can be embedded, closed and opened again", async ({ page }) => {
   });
   expect(log).toEqual(["true", "close", "true", "true", "0"]);
 });
+
+test("leads back to the entrance and to the work's manuscripts", async ({ page }) => {
+  await open(page, "?ms=kometen-kladde1&lang=en");
+  await expect(act(page, "next")).toBeVisible();
+  const home = page.locator('[data-nav="home"]'), group = page.locator('[data-nav="work"]');
+  await expect(home).toHaveAttribute("href", "./?lang=en");
+  await expect(group).toHaveText("← “The Comet”: all 4 manuscripts");
+  await act(page, "language").click();
+  await expect(home).toHaveAttribute("href", "./");
+  await expect(group).toContainText("alle 4 manuskripter");
+  await group.click();
+  await expect(page).toHaveURL(/#vaerker\/kometen$/);
+  await expect(page.locator('[data-section="kometen"] h2')).toBeInViewport();
+});

@@ -12,6 +12,8 @@ A web page with two rooms in 3D. The visitor walks around, finds the desk and op
 | `manuscript.html?ms=den-sidste-perle-renskrift1` | The first fair copy of "Den sidste Perle", folded as the letter Andersen sent; unfold it step by step, see `docs/folded-letter.md` |
 | `timelapse.html` | Experiment: the end of "Keiserens nye Klæder" written again, stroke by stroke, see below |
 
+Above a manuscript, links lead back to the entrance and, for a work with several manuscripts, to that work's manuscripts (`index.html#vaerker/<work>`).
+
 Add `?lang=en` before the `#` for English. In the rooms, `?ms=<id>` names the manuscript on the desk.
 
 ## Run
